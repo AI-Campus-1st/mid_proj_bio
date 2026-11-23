@@ -2,13 +2,22 @@
 
 뉴스와 DART 공시로 바이오 CDMO 5개사(삼성바이오로직스, SK바이오사이언스, 프레스티지바이오로직스, 에스티팜, 바이넥스)의 이슈를 분석한다.
 
-- 과제 안내: `중간프로젝트_가이드_뉴스공시_산업이슈_대시보드.md`
-- 기업 선정 근거: `docs/company_selection.md`
-- 데이터 구조: `docs/data_schema.md`
-- 텍스트 정제·EDA 결과: `docs/eda_report.md`
-
 > **대시보드가 답해야 하는 질문**
 > "이 산업에서 지금 무슨 일이 일어나고 있으며, 그 판단의 근거는 무엇인가."
+>
+> **도출한 결론** — 지금 CDMO 시장 현황은 **우호적**이다. 기회 기사가 위험 기사의 9배(2,186 대 234, CDMO 뉴스 4,727건)이고, 기회는 삼성바이오로직스의 폴리펩타이드 인수와 대형 수주, 에스티팜 올리고 수주, CDMO 특별법에, 위험은 미국 의약품 관세와 삼성바이오로직스 노사 갈등에 몰려 있다.
+
+## 결과물
+
+| 결과물 | 위치 |
+|---|---|
+| 대시보드 (배포) | https://mid-proj-bio-latest.onrender.com/ — Render 무료 요금제라 한동안 접속이 없으면 첫 접속이 느리다 |
+| 리포트 | [`docs/REPORT.md`](docs/REPORT.md) · [`docs/REPORT.pdf`](docs/REPORT.pdf) — 분석 목적·데이터·EDA·AI 이슈 분석·공시 Q&A·대시보드·회고 |
+| 발표자료 | [`docs/07_project-management/CDMO 이슈 대시보드 발표.pptx`](docs/07_project-management/CDMO%20이슈%20대시보드%20발표.pptx) — 24장, 사용자 흐름·화면별 설명 포함 |
+| 설계·과정 문서 | [`docs/masterplan.md`](docs/masterplan.md)에서 시작. `docs/01_product-strategy` ~ `07_project-management` (전략·요구사항·데이터·AI·디자인·기술·관리) |
+자주 찾는 문서: 기업 선정 근거 `docs/company_selection.md` · 데이터 구조 `docs/06_technical/DATABASE_SCHEMA.md` · EDA `docs/eda_report.md` · LLM 분류·검수 `docs/04_ai/AI_CLASSIFICATION.md`, `AI_EVALUATION.md` · 결정 기록 `docs/07_project-management/DECISIONS.md` · 배포 `docs/06_technical/DEPLOYMENT.md`
+
+팀: `kevin110419` · `dtt-dtdt`(한주) · `10010197` — 역할 분담은 `docs/07_project-management/TASKS.md` 1절, 세션별 작업 기록은 루트의 `<닉네임>.md`
 
 ## 수행 단계
 
@@ -32,10 +41,14 @@
 | `tests/` | 대시보드 통합 점검 — 7개 화면 × 필터 조합 자동 실행(`check_dashboard_filters.py`, API 호출 없음). 결과는 `docs/07_project-management/TEST_PLAN.md` |
 | `dashboard/` | Streamlit 대시보드 — 실행 파일(`app.py`), 공통(`core/`: 화면 부품·필터·데이터 읽기·색), 화면(`views/` S0~S6). 테마는 루트 `.streamlit/config.toml`, 테마로 안 되는 카드·버튼·결론 띠 스타일은 `core/style.py`(`DESIGN.md` 기준) |
 | `data/raw/` | 수집 원본 (JSON, JSONL, zip) |
-| `data/processed/` | 분석 산출물 — 기업 선정 점수, EDA 집계표(`eda_*.csv`) |
+| `data/processed/` | 분석 산출물 — 기업 선정 점수, EDA 집계표(`eda_*.csv`), LLM 결과(`sentiment_llm.csv`·`issues_llm.csv`·`issue_groups.csv`·`modality_llm.csv`·`title_ko.csv`, 기사 URL 키), 뉴스-공시 연결(`news_disclosure_links.csv`), 수주 계약 금액(`contract_amounts.csv`), 요약 카드(`summary_cards.json`) |
+| `data/eval/` | 표본 검수·평가 — 감성·이슈·모달리티·매칭·번역 표본과 RAG 평가 결과 |
 | `data/db/` | 통합 DB `bio_cdmo.sqlite` (git 제외, 아래 순서로 재생성) |
 | `chroma_db/` | 공시 RAG 색인 (git 제외, 약 692MB. 아래 "공시 RAG" 순서로 만들거나 팀원에게 폴더를 받는다) |
-| `docs/` | 선정 근거, 스키마 문서, EDA 리포트(차트는 `docs/figures/eda/`) |
+| `docs/` | 리포트(`REPORT.md`·`REPORT.pdf`), 01~07 섹션 문서, EDA 리포트(차트는 `docs/figures/eda/`, 리포트용 그림은 `docs/figures/report/`) |
+| `.streamlit/`, `DESIGN.md` | 대시보드 테마(`config.toml`)와 디자인 기준(스타벅스 디자인 시스템 기반) |
+| `Dockerfile`, `Dockerfile.data`, `requirements-app.txt` | 배포 이미지(앱 / 비공개 데이터)와 실행용 패키지 목록 — `docs/06_technical/DEPLOYMENT.md` |
+| `CLAUDE.md`, `<닉네임>.md` | 협업 규칙(변경 전 확인·세션 기록)과 팀원별 작업 기록 |
 
 ## 기술 스택
 
@@ -47,7 +60,8 @@
 | EDA·시계열 | `statsmodels`, `ruptures`, `scikit-learn`, `kiwipiepy`(한국어 형태소 분석) — 급증 판정은 라이브러리 대신 직접 쓴 규칙(주별 z ≥ 3, `analysis/eda.py`) |
 | 시각화 | `matplotlib`, `seaborn`, `plotly` |
 | LLM·RAG | `openai`(감성 분류·RAG), `langchain`, `chromadb` |
-| 대시보드 | `streamlit` |
+| 대시보드 | `streamlit` (실행용 패키지만 `requirements-app.txt`) |
+| 배포 | Docker, GitHub Container Registry(비공개), Render 웹 서비스 |
 
 ## 준비
 
@@ -133,6 +147,26 @@ python analysis/eda.py
 
 기간은 `collect/config.py` 의 `DB_START`, `DB_END` 로 정한다. 값을 바꾸면 `data/raw/dart/list_selected/` 를 비우고 3번부터 다시 실행한다.
 
+## 실행 순서 — LLM 분석 결과
+
+통합 DB(위 7번)가 있어야 한다. 결과는 `data/processed/` 에 기사 URL 키 CSV로 저장되어 DB를 다시 만들어도 그대로 붙고, 대시보드는 이 파일만 읽는다. LLM 단계는 `.env` 의 `OPENAI_API_KEY` 를 쓰며 **API 비용이 든다** — 각 스크립트를 먼저 `--dry-run` 으로 실행해 건수와 예상 비용을 확인한다. 같은 모델·프롬프트 버전으로 이미 끝난 기사는 건너뛰므로 끊겨도 다시 실행하면 된다. 프롬프트·결과는 `docs/04_ai/AI_CLASSIFICATION.md`, 표본 검수는 `docs/04_ai/AI_EVALUATION.md`.
+
+```bash
+python analysis/label_sentiment.py --all       # 감성(영향) 기회·위험·중립 → sentiment_llm.csv
+python analysis/extract_issues.py --all        # 이슈 추출 → issues_llm.csv
+python analysis/group_issues.py                # 같은 사건 이름 묶기 → issue_groups.csv
+python analysis/tag_modality.py --all          # 모달리티 태깅 → modality_llm.csv
+python analysis/translate_titles.py --all      # 영어 제목 번역 → title_ko.csv
+```
+
+LLM을 쓰지 않는 단계:
+
+```bash
+python analysis/match_news_disclosure.py       # 규칙 기반 뉴스-공시 연결 → news_disclosure_links.csv
+python analysis/extract_contract_amounts.py    # 수주 공시 계약 금액(정규식) → contract_amounts.csv
+python analysis/build_summary_cards.py         # 요약 화면 결론·카드 → summary_cards.json
+```
+
 ## 실행 순서 — 공시 RAG (공시 Q&A)
 
 통합 DB(위 7번)가 있어야 한다. `.env` 의 `OPENAI_API_KEY` 를 쓰며 **API 비용이 든다.** 설계는 `docs/04_ai/NEWS_DISCLOSURE_MATCHING.md` 4절, 평가 결과는 `docs/04_ai/AI_EVALUATION.md` 6절.
@@ -164,24 +198,32 @@ python rag/eval_rag.py
 streamlit run dashboard/app.py
 ```
 
-요약(S0) 화면의 결론 문장과 기회·위험 카드는 `data/processed/summary_cards.json` 을 읽는다. 카드 주제·문구는 `analysis/build_summary_cards.py` 안에 정해 두었고(팀 확인), 근거 기사·건수·기간은 실행할 때 데이터에서 뽑는다(LLM 호출 없음). 감성·이슈 결과나 DB가 바뀌면 다시 만든다.
+요약(S0) 화면의 결론 문장과 기회·위험 카드는 `data/processed/summary_cards.json` 을 읽는다. 카드 주제·문구는 `analysis/build_summary_cards.py` 안에 정해 두었고(팀 확인), 근거 기사·건수·기간은 실행할 때 데이터에서 뽑는다(LLM 호출 없음). 감성·이슈 결과나 DB가 바뀌면 다시 만든다(위 "LLM 분석 결과" 절).
+
+필터 반영 점검 — 7개 화면을 필터 17조합으로 자동 실행한다(119회, API 호출 없음. 결과는 `docs/07_project-management/TEST_PLAN.md`).
 
 ```bash
-python analysis/build_summary_cards.py
+python tests/check_dashboard_filters.py
 ```
 
-현재 구현 (2026-11-19):
+화면 구성 (2026-11-23, 모두 구현됨):
 
-| 화면 | 구현된 내용 | 준비 중 |
+| 화면 | 답하는 질문 | 구성 |
 |---|---|---|
-| 공통 | 메뉴·사이드바 필터(기간·기업·카테고리)·공통 부품·테마, 차트 아래 표 보기 | |
-| S0 요약 | 결론 문장, 지표 4개(기회·위험 기사, 연결 공시, 급증 시점), 기회 5·위험 3 카드, 월별 기회 vs 위험, 공시 Q&A 바로가기, 최근 주요 공시 | |
-| S1 이슈·트렌드 | 기사량 추이, 급증 시점 목록과 대표 기사, 부상 이슈(직전 3개월 대비) | |
-| S2 규제·정책 | 감성 지표, 정책·규제 타임라인, 월별 기회/위험/중립 기사 수, 언급 기업. 영어 기사는 한국어 번역 제목 | |
-| S3 기술·생산 | 모달리티별 언급 추이, 기업 × 모달리티 히트맵, 증설 공시 | |
-| S4 기업 비교 | 주요 분류별 공시 건수, 기업별 공시 타임라인, 수주 계약 금액 추이 | |
-| S5 뉴스-공시 연계 | 연결 지표(연결된 기사·연결 공시·연결 없는 기사 비율), 기업별 기사량과 공시 시점, 이슈별 관련 공시 | |
-| S6 공시 Q&A | 질문 → 답변과 근거 공시(공시명·제출일·DART 링크·인용 구절), 근거가 없으면 거절하고 관련 뉴스 표시, 질문 기록 | |
+| 공통 | — | 메뉴(산업 흐름·경쟁·근거 확인), 사이드바 필터(기간·5개사·CDMO 키워드 6종, 화면을 옮겨도 유지), 차트 아래 표 보기, 화면별 데이터 범위·한계 |
+| S0 요약 | 지금 주목할 기회와 위험은? | 결론 띠("지금 CDMO 시장 현황은 우호적" — 한쪽 기사가 2배 이상이면 그쪽으로 판단), 지표 4개(기회·위험 기사, 연결 공시, 급증 시점, 최근 3개월 증감), 월별 기회 vs 위험, 공시에 물어보기, 기회 5·위험 3 카드("자세히 →" 누르면 카드 조건을 필터로 넣고 해당 화면으로), 최근 주요 공시 |
+| S1 이슈·트렌드 | 가장 많이 다뤄지는 이슈, 새로 뜨는 이슈는? | 기사량 추이(월/주, 출처별/키워드별, 키워드 검색 출처 제외), 급증 시점 목록과 대표 기사·같은 시기 공시, 부상 이슈(직전 3개월 대비) |
+| S2 규제·정책 | 정책·규제 변화는 기회인가 위험인가? | 기회/위험/중립 지표, 월별 감성 추이, 판단 이유가 붙은 기사 타임라인(영어 기사는 번역 제목), 언급 기업(5개사) |
+| S3 기술·생산 | 어떤 모달리티·생산기술이 성장하나? | 모달리티별 언급 추이, 기업 × 모달리티 히트맵(기사 수/기업 내 비율), 증설 공시 |
+| S4 기업 비교 | 경쟁사의 수주·증설·투자는 어떻게 변하나? | 주요 분류별 공시 건수, 기업별 공시 타임라인, 수주 계약 금액 추이(정정 반영) |
+| S5 뉴스-공시 연계 | 뉴스의 변화가 공시로 확인되나? | 연결 지표(연결 없는 기사 비율 46.6%), 기업별 기사량과 공시 시점, 이슈별 관련 공시 |
+| S6 공시 Q&A | 공시 원문에 근거한 답은? | 질문 → 답변과 근거 공시(공시명·접수일·DART 링크·인용 구절), 근거가 없으면 "공시 근거 없음" + 관련 뉴스, 질문 기록 |
+
+## 배포
+
+배포 주소: https://mid-proj-bio-latest.onrender.com/
+
+대시보드를 Docker 이미지로 만들어 GitHub Container Registry(비공개)에 올리고, Render 웹 서비스가 그 이미지를 받아 공개 URL로 띄운다. 비공개 데이터(통합 DB·공시 색인·기사 원문이 든 산출물)는 별도 데이터 이미지(`Dockerfile.data`)에 넣고 앱 이미지(`Dockerfile`) 빌드 때 합친다. 이미지 빌드·push 와 Render 배포는 수동이다. 순서와 결정 사항은 `docs/06_technical/DEPLOYMENT.md`.
 
 ## 기업 선정 근거 재현
 
