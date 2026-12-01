@@ -1034,3 +1034,41 @@
 `git diff --stat`: 2 files, +33 −9
 
 - **비고**: pytest 62 통과·1 실패(`test_rerun_keeps_numbers`, 기존). 팀원 재리뷰·승인 대기. 리뷰의 논의 항목(실사 이력 있는 국내 공장 S03 L3 +30, 국내 29곳 모두 2등급)은 따로 정하기로 PR 답글에 적음
+
+## 2026-12-01 — PR #48 충돌 해결·묶음 판정 후 main에 합치기 (final_ptj_bio_pipeline)
+
+- **브랜치**: pipeline `fix/30-r3-rule` → `main` (Squash merge)
+- **버전**: 기준 `0265294` → merge 커밋 `7de514c` → main `dd14cdd`
+- **요청 내용**: PR #48(승인됨)을 닫을지 문의 → 팀원(10010197) 승인 리뷰의 머지 전 요청 1·2를 하고 합치기
+- **진행 사항**: main을 브랜치에 합쳐 `dmf_fda_review.csv` 충돌을 양쪽 줄 모두 남겨 해결, 제이더블유중외제약 묶음 판정 1줄 추가, 공장 목록·매칭·사르탄 마트를 다시 돌려 팀원 수치와 같은지 확인한 뒤 푸시하고 Squash merge
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 (브랜치 `0265294`) | 변경 후 |
+|------|------|------|---------|
+| `data/manual/dmf_fda_review.csv` | 수정(충돌 해결) | 178행 (공통 122 + 이 PR 56) | 208행 (공통 122 + main 국내 30 + 이 PR 56), 공장ID 중복 0 |
+| `data/manual/site_merge_review.csv` | 수정 | — | `3013821133,S2715;S2812,묶음,,회사명 다름,...` 1행 추가 |
+| `data/manual/site_registry.csv` | 수정 | S2812 대표 번호 S2812 | S2715 (main 합치며 바뀐 2줄 포함 4줄 변경) |
+| 그 밖 | main에서 들어옴 | — | `rules/korean_names.yaml`, `src/transform/korean_names.py`, 국내 검수 엑셀 등 (#50·#51·#53) |
+
+재실행 결과 (main + #48): FDA 실사 기록 있음 1,491 · 같은 회사 다른 공장만 154 · FDA 실사 기록 없음 1,035 · 공장 미확정 149, 공장 묶기 대표 번호 변경 0·사람 판정 대기 묶음 0, 사르탄 등급 {1:1, 2:63, 3:7, 4:55} — 팀원 리뷰의 수치와 같음
+
+- **비고**: pytest 53 통과·1 실패(`test_rerun_keeps_numbers`, pandas 3.1 기존). 같은 시각 팀원이 #57(경고 서한 원문 8건)을 main에 합쳐 PR #52가 `sartan_mart.py`·`test_sartan_mart.py`에서 충돌 상태가 됨 (미해결). 후속: PR #48 본문의 '남은 오답 8건 원인 확인', 팀원 #54는 새 미확정 149곳 기준으로 정리 예정
+
+## 2026-12-01 — PR #52 충돌 해결 (main의 #48·#57 반영) (final_ptj_bio_pipeline)
+
+- **브랜치**: pipeline `feat/33-edqm-cep`
+- **버전**: 기준 `462530b` → merge 커밋 `f7b38c0` (main `dd14cdd` 합침)
+- **요청 내용**: PR #48을 합친 뒤 생긴 PR #52 충돌 풀기 (원인: 같은 시각 팀원이 합친 #57 경고 서한·종결 서한 원문)
+- **진행 사항**: main을 브랜치에 합쳐 `sartan_mart.py`·`test_sartan_mart.py` 충돌을 양쪽 모두 살려 해결. 파이프라인 재실행 후 EDQM 대조를 다시 만들어 #48 영향(새 FDA 연결, 대표 번호 변경)을 반영하고, 줄 순서는 원래대로 맞춤. 푸시 후 PR에 답글
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 (`462530b`) | 변경 후 |
+|------|------|------|---------|
+| `src/transform/sartan_mart.py` | 수정(충돌 해결) | EDQM·식약처·WHO 블록, 출처 줄 warning_letters 옛 문장 | + #57 `WL_SAME_DAYS`·`same_letter`·종결 서한 문장, 출처 줄 warning_letters는 #57 문장 |
+| `tests/test_sartan_mart.py` | 수정(충돌 해결) | WHO·S03 시험 | + #57 종결 서한 시험 4개 |
+| `data/manual/regulatory_signals.csv` | 수정 | 249행 | 249행 중 5행: S1122·S1143·S1641×2 `site_fei` 채움, Procos S1525 → S1402 |
+| 그 밖 | main에서 들어옴 | — | #48(매칭 규칙·검수·등록부), #57(경고·종결 서한 원문 8건, `warning_letters.csv`, 규정 목록) |
+
+- **비고**: `edqm_cep_signals --check`·`mfds_gmp_signals --check` 같음(212·37행), 사르탄 등급 {1:1, 2:63, 3:7, 4:55}, pytest 70 통과·1 실패(`test_rerun_keeps_numbers`, 기존). PR #52는 충돌 없음(MERGEABLE)이지만 팀원 변경 요청 상태라 재리뷰·승인 대기
