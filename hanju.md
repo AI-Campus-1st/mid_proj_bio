@@ -979,3 +979,27 @@
 `git diff --stat`: 1 file, +2
 
 - **비고**: 팀원 리뷰 전이라 합치지 않음. PR #21이 합쳐지면 #27을 닫아야 함
+
+## 2026-12-01 — WHO 우려 통지 확인 결과 표시, #33 정리 (final_ptj_bio_pipeline PR #52)
+
+- **브랜치**: pipeline `feat/33-edqm-cep`
+- **버전**: 기준 `146cba1` → 결과 `8e653f8` (PR #52에 추가 커밋)
+- **요청 내용**: WHO 우려 통지 확인 결과를 화면 표시에 반영 ('수집 안 한 것'에서 "WHO 우려 통지 확인함, 해당 없음"으로). 결정: WHO PQ를 우려 통지(확인함)와 PQ 원료 등재 목록(확인 안 함)으로 나눠 표시, pipeline만 수정
+- **진행 사항**: 사용자가 WHO Notices of Concern - Medicines를 직접 확인(공개 통지 1건, Panexcell Clinical Lab 인도 CRO 2020-10-09) → 사르탄 공장 126곳과 대조해 해당 없음. 출처 줄과 미수집 표시를 고치고 PR #52 본문(WHO 절, 추가 커밋 표, `Refs #33` → `Closes #33`) 수정, #33에 정리 댓글
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `src/transform/sartan_mart.py` | 수정 | 공장별 not_collected에 "WHO PQ" | "WHO PQ 원료 등재 목록" (`WHO_PQ_NOT_COLLECTED`), `meta.sources.who_noc`에 확인 결과 문장 (`WHO_NOC_NOTE`) |
+| `tests/test_sartan_mart.py` | 수정 | — | `test_who_noc_checked_but_pq_list_still_not_collected` 추가 |
+| `data/processed/sartan_sites.json` | 산출물(미커밋) | 126곳, not_collected에 "WHO PQ" | 126곳, "WHO PQ" 0곳, who_noc 출처 추가. not_collected 외 값(점수·등급·순위) 변화 0곳 |
+
+```diff
+# src/transform/sartan_mart.py (발췌)
+-                         + ["WHO PQ", "회사명 변경 이력"],
++                         + [WHO_PQ_NOT_COLLECTED, "회사명 변경 이력"],
++                "who_noc": WHO_NOC_NOTE,
+```
+
+- **비고**: pytest 61 통과·1 실패(`test_rerun_keeps_numbers`, 기존). PR #52 본문 수정 전 백업은 scratchpad `pr52_body_backup.md`. PR #52가 합쳐지면 #33 자동 닫힘. FE 수정 없음(출처 줄은 기존 화면에 그대로 나옴)
