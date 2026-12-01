@@ -956,3 +956,26 @@
 `git diff --stat`: pipeline 2 files, +55 / BE 2 files, +95 −11 (app/llm.py 73줄, tests/test_sartan.py 33줄 변경)
 
 - **비고**: pytest pipeline 50 통과·1 실패(`test_rerun_keeps_numbers`, 기존), BE 13 통과. 실제 사르탄 126곳 × 보고서·질의서 템플릿 252개 날짜 문제 0건. LLM 실제 호출은 키가 없어 미확인. FE는 바꾸지 않음(검사 결과는 notice 문장에 표시). pipeline #55가 먼저 합쳐져야 BE에 날짜가 들어가며, `rules/` 변경이라 팀원 승인 필요
+
+## 2026-12-01 — decisions.md에 사르탄 범위·국가 범위 결정 추가 (final_pjt_bio_ptj)
+
+- **브랜치**: ptj `docs/16-scope-decision` (`origin/main`에서 새로 만듦)
+- **버전**: 기준 `4a578a1` → 결과 `07a3a37`, 링크 수정 커밋 1개 추가 ([PR #21](https://github.com/AI-Campus-1st/final_pjt_bio_ptj/pull/21), Closes #16)
+- **요청 내용**: decisions.md에 범위 결정 추가 → ptj #16, pipeline #27 닫기
+- **진행 사항**: 겹치는 열린 PR·브랜치 없음 확인. 결정 2줄을 표 끝에 추가하고 PR 생성. 닫는 시점은 사용자 결정에 따라 "PR이 합쳐질 때"로 정함: #16은 PR이 합쳐지면 자동으로 닫히고, #27에는 할 일 상태 정리 댓글만 달아 둠
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| ptj `docs/decisions.md` | 수정 | 결정 17행 (마지막 2026-11-27 LLM 초안 결정) | 19행: 2026-11-30 국가 범위 전체·전체 기간 확대, 대한민국 공장 포함 |
+
+```diff
+# docs/decisions.md (발췌)
++| 2026-11-30 | 사르탄 원료 범위는 유지하고, 제조소 국가 범위를 중국·인도에서 **전체 국가**로, 대상 DMF를 **전체 기간**으로 넓힌다 ... | ... 근거: AI-Campus-1st/final_ptj_bio_pipeline#27 |
++| 2026-11-30 | **대한민국 공장도 포함**한다. 한글 업체명·주소로 공장 키를 만들고 새 공장 번호는 S2686부터 ... | ... 근거: #27 댓글, AI-Campus-1st/final_ptj_bio_pipeline#49 |
+```
+
+`git diff --stat`: 1 file, +2
+
+- **비고**: 팀원 리뷰 전이라 합치지 않음. PR #21이 합쳐지면 #27을 닫아야 함
