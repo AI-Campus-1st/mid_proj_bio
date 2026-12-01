@@ -1003,3 +1003,34 @@
 ```
 
 - **비고**: pytest 61 통과·1 실패(`test_rerun_keeps_numbers`, 기존). PR #52 본문 수정 전 백업은 scratchpad `pr52_body_backup.md`. PR #52가 합쳐지면 #33 자동 닫힘. FE 수정 없음(출처 줄은 기존 화면에 그대로 나옴)
+
+## 2026-12-01 — PR #52 리뷰 반영: 식약처 실사 이력 있는 국내 공장의 S03 문장 수정 (final_ptj_bio_pipeline)
+
+- **브랜치**: pipeline `feat/33-edqm-cep`
+- **버전**: 기준 `8e653f8` → 결과 `462530b`
+- **요청 내용**: PR #52의 팀원(10010197) 변경 요청 반영 — 식약처 GMP 실사 이력이 붙은 국내 공장 18곳의 S03 이유 문장이 "식약처 GMP 실사 기록은 아직 수집하지 않았다"로 남아 참고 근거·미수집 표시와 맞지 않음
+- **진행 사항**: S03 '찾지 못한 범위' 문장을 `no_record_scope()` 함수로 빼고, `build()`가 식약처 실사 이력을 먼저 찾아 `build_site()`에 넘기게 함. 시험 추가, 마트 전후 비교, 커밋·푸시 후 PR에 답글
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `src/transform/sartan_mart.py` | 수정 | `build_site()` 안에서 S03 문장을 만들고, 식약처 실사 이력은 그 뒤 `build()`에서 붙임 | `no_record_scope(row, eu_gmp_certificate, mfds_gmp)` 함수, `build_site(..., mfds_gmp)` 인자, `build()`에서 실사 이력을 먼저 찾음 |
+| `tests/test_sartan_mart.py` | 수정 | — | `test_s03_reason_does_not_say_mfds_not_collected_when_inspection_found` 추가 |
+| `data/processed/sartan_sites.json` | 산출물(미커밋) | 국내 18곳 S03 "실사 기록은 아직 수집하지 않았다" | 18곳 "실사를 받은 기록은 공개 목록에서 확인(참고 근거, 점수 밖), 실사 결과(지적 사항)는 아직 수집하지 않았다". 등급·점수·순위·항목·할 일·미수집 변화 0곳 |
+
+```diff
+# src/transform/sartan_mart.py (발췌)
+-           "no_record_scope": ("FDA 실사 공개 기록을 찾지 못했다 ... 식약처 GMP 실사 기록은 아직 수집하지 않았다"
+-                               if domestic_unlinked(row) else ...)}
++           "no_record_scope": no_record_scope(row, sig["eu_gmp_certificate"], mfds_gmp)}
+-        site = build_site(row, sd, ..., eu_countries)
+-        site["mfds_gmp"] = mfds_for([cid, *g["site_id"]], mfds)
++        gmp = mfds_for([cid, *g["site_id"]], mfds)
++        site = build_site(row, sd, ..., eu_countries, gmp)
++        site["mfds_gmp"] = gmp
+```
+
+`git diff --stat`: 2 files, +33 −9
+
+- **비고**: pytest 62 통과·1 실패(`test_rerun_keeps_numbers`, 기존). 팀원 재리뷰·승인 대기. 리뷰의 논의 항목(실사 이력 있는 국내 공장 S03 L3 +30, 국내 29곳 모두 2등급)은 따로 정하기로 PR 답글에 적음
