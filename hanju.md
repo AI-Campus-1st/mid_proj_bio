@@ -924,3 +924,35 @@
 | `docs/07_project-management/CDMO 이슈 대시보드 발표.pptx` | 추가 | (없음) | 24장, 6,710,650 B (사용자가 PowerPoint에서 저장, 13:43) |
 
 - **비고**: 새 파일의 내용은 장 수만 확인하고 세부 검토는 하지 않음
+
+## 2026-12-01 — 보고서·질의서 초안에 규정 발행·개정일과 실사일자 표기 (final_ptj_bio pipeline·BE)
+
+- **브랜치**: pipeline `feat/regulation-issued-dates`, BE `feat/draft-dates` (둘 다 각 저장소 `origin/main`에서 새로 만듦)
+- **버전**: pipeline 기준 `89f2fb8` → 결과 `8ec0754` ([PR #55](https://github.com/AI-Campus-1st/final_ptj_bio_pipeline/pull/55)), BE 기준 `24f40cc` → 결과 `9dd1b07` ([PR #18](https://github.com/AI-Campus-1st/final_ptj_bio_be/pull/18))
+- **요청 내용**: 근거를 띄울 때 LLM 초안에 법령 발표(발행·개정)일과 실사일자가 꼭 표기되게 하기. 결정: 발행·개정일, 실사일자는 전체 날짜, 지시 + 코드 검사, 브랜치·PR로 진행
+- **진행 사항**: 팀원 브랜치·열린 PR·기록 파일에서 겹치는 작업 없음 확인. 규정 15개의 날짜를 원문 표지·출처 표기에서 확인해 pipeline 규정 파일에 넣고, BE 초안 프롬프트·템플릿·응답 검사를 고침
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| pipeline `rules/regulations_collected.json` | 수정 | 발췌 15개에 날짜 칸 없음 (날짜는 doc·note 문장 안에만) | 발췌마다 `issued`(YYYY-MM-DD 또는 YYYY-MM)·`issued_type`(발행/개정/제정)·`issued_basis` 추가 (+45줄) |
+| pipeline `tests/test_sartan_mart.py` | 수정 | — | `test_every_passage_has_issued_date` 추가 |
+| BE `app/llm.py` | 수정 | 규칙 4 "실사 등급에 연도", 규정 인용은 ID만 | 규칙 4·5에 실사일자(YYYY-MM-DD)·규정 발행·개정일 필수, `reg_date`·`check_dates`·`dates_notice` 추가, 템플릿도 같은 형식, 응답에 `date_issues` |
+| BE `tests/test_sartan.py` | 수정 | 11개 테스트 | 날짜 테스트 2개 추가 |
+
+규정 날짜: ICH Q7 5개 2000-11-10 발행 / CFR 211.84 2008-09-08 개정 / CFR 211.22 1978-09-29 제정 / FDA_DI 2018-12 발행 / FDA 니트로사민 2개 2024-09 발행 / EMA 제31조 2019-04-17 발행 / 식약처 별표 1의2 2022-12-29 개정 / 원료의약품 등록 규정 2024-12-30 개정 / 식약처 니트로사민 안내서 2025-06 발행 / FDCA 501 2012-07-09 개정(인용 문장 기준)
+
+```diff
+# BE app/llm.py (발췌)
+-4. FDA 실사 등급에는 연도를 붙입니다 (예: "2022년 OAI 이력").
++4. 실사 등급(OAI·VAI·NAI)을 쓸 때는 같은 줄에 FACTS의 실사일자를 YYYY-MM-DD 그대로 붙입니다 ...
++5. ... [규정ID]를 붙이고, 그 바로 뒤에 괄호로 REGULATIONS에 적힌 발행·개정일을 붙입니다 (예: [ICH_Q7_7.1] (2000-11-10 발행)) ...
+-    insp = ", ".join(f"{i['date'][:4]}년 {i['class']}" ...
++    insp = ", ".join(f"{i['date']} {i['class']}" ...
++def check_dates(text, regs, facts) -> {"regulations": [...], "inspections": [...], "unknown": [...]}
+```
+
+`git diff --stat`: pipeline 2 files, +55 / BE 2 files, +95 −11 (app/llm.py 73줄, tests/test_sartan.py 33줄 변경)
+
+- **비고**: pytest pipeline 50 통과·1 실패(`test_rerun_keeps_numbers`, 기존), BE 13 통과. 실제 사르탄 126곳 × 보고서·질의서 템플릿 252개 날짜 문제 0건. LLM 실제 호출은 키가 없어 미확인. FE는 바꾸지 않음(검사 결과는 notice 문장에 표시). pipeline #55가 먼저 합쳐져야 BE에 날짜가 들어가며, `rules/` 변경이라 팀원 승인 필요
