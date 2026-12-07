@@ -1987,3 +1987,46 @@
 ```
 
 - **비고**: 스키마 변경이라 상대방(10010197) 승인 후 머지 (CONTRIBUTING 3-4). 상대방 휴가 중. 공급사 제출 자료 저장은 이번에 넣지 않음(schema.md 6장 '정할 것'). 뒤따를 작업: pipeline `mart.site_events` 적재(#85 합의 뒤), be 공급처·결론 API와 쓰기 세션. 검증용 스크립트·SQL은 스크래치패드 `reeval_schema/`
+
+## 2026-12-07 — #85 eu_noncompliance 설명 수정, S0804 원인 조사
+
+- **브랜치**: pipeline `docs/reeval-rules` (Draft PR #85, 스크래치패드 작업 폴더 `wt/reeval`)
+- **버전**: 기준 `0cee171` → 결과 `3c038bc` (push)
+- **요청 내용**: #85의 eu_noncompliance 문구를 '현재 유효한(철회되지 않은) 부적합'으로 고치기, S0804(근거 0개인데 EU 인증서 유효) 확인
+- **진행 사항**:
+  - 문구 수정, YAML 읽기 확인 후 커밋·push. 같은 파일 group_signal의 'EU 부적합 이력' 표현은 그대로 둠(사용자 결정 대기)
+  - S0804 조사(데이터 변경 없음): FDA는 R2 지명 일치(XUNQIAO, FEI 3003999190)를 11-27 검수에서 '공장 미확정'으로 막았는데, EU 인증서(LOC-100018698)는 같은 R2 지명 일치로 자동 연결이 남아 valid·−10점. FEI 3003999190에는 OAI 2025-01-24·2026-04-24가 있어 화면에서 빠져 있음. 방향(A FDA 연결 인정 / B EU 연결 제외)은 사용자 결정 대기
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| pipeline `rules/next_actions.yaml` | 수정 | eu_noncompliance 'EU GMP 부적합 결정 이력' | '현재 유효한(철회되지 않은) EU GMP 부적합 결정' |
+
+```diff
+# rules/next_actions.yaml
+-  eu_noncompliance:     "bool  EU GMP 부적합 결정 이력"
++  eu_noncompliance:     "bool  현재 유효한(철회되지 않은) EU GMP 부적합 결정"
+```
+
+- **비고**: next_actions.yaml 변경이라 #85 병합 전 상대방 승인 필요. S0804는 판정 후 별도 작업
+
+## 2026-12-07 — S0804 EU 인증서 연결 제외 (pipeline main)
+
+- **브랜치**: pipeline `main` (스크래치패드 작업 폴더 `wt/pr84`)
+- **버전**: 기준 `2e2eb7e` → 결과 `5954fb3` (push)
+- **요청 내용**: S0804(근거 0개인데 EU 인증서 유효) 조사 결과 중 B안 — EU 연결 제외. 사용자 지시로 main에 바로 올림
+- **진행 사항**:
+  - eu_link_exclude.csv에 S0804·인증서·LOC-100018698 추가(사유: 번지 없는 인증서, XUNQIAO 지명만 맞은 R2, 같은 근거의 FDA 연결은 11-27 검수에서 공장 미확정)
+  - run_all 다시 실행. 함께 다시 쓰인 regulatory_signals.csv(행 순서만)·site_registry.csv(줄 끝만)는 확인 후 되돌림
+  - pytest 116 통과(be-venv, pandas 2.2). gen_ai/.venv(pandas 3.1)에서는 test_rerun_keeps_numbers 1건 실패 — 임시 파일만 쓰는 테스트라 이번 변경과 무관, pandas 버전 차이로 보임
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| pipeline `data/manual/eu_link_exclude.csv` | 수정 | 4행 | 5행 (S0804 추가) |
+| pipeline `README.md` | 수정 | 제외 합계 4건 | S0804 설명 추가, 합계 5건 |
+| `data/processed/sartan_sites.json` (git 제외 산출물) | 재생성 | S0804 EU valid·35점·40위, EU 유효 30 | S0804 not_found·45점·16위(2군 유지), EU 유효 29. 다른 24곳은 순위만 1칸씩 |
+
+- **비고**: 등급 분포(1·48·8·60) 그대로. S0804의 CEP 연결(업체명+도시 LINHAI)은 그대로 둠 — 같은 약한 근거라 정리할지 사용자 결정 필요. FEI 3003999190에는 OAI 2025-01-24·2026-04-24가 있으나 공장 미확정이라 화면에 안 나옴
