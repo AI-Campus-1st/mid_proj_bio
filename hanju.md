@@ -2105,3 +2105,60 @@
 ```
 
 - **비고**: #87·#88 모두 병합 가능, 채윤 승인 대기
+
+## 2026-12-07 — pipeline #77 식약처 행정처분 수집·국내 공장 대조 (PR #89)
+
+- **브랜치**: pipeline `feat/77-mfds-admin-dispositions` (origin/main `7934468`에서 새로 만듦, 사용자 승인)
+- **버전**: 기준 `7934468` → 결과 `8893c30` (push, PR #89)
+- **요청 내용**: 식약처 행정처분을 API로 수집하는 코드, VS Code 단독 실행용 py, 키 이름 DATA_DISPOSAL_KEY, 상세 화면 표시(점수 제외), BIZRNO 빼고 커밋, 커밋·PR 마무리
+- **진행 사항**: 기능 이름 getMdcinExaathrList04는 사용자가 check로 확인. 사용자가 VS Code에서 fetch → 533건. BIZRNO 뺀 사본을 브랜치에 넣음(사용자 폴더 원본은 그대로, 커밋 안 함). sartan_mart에 mfds_admin_dispositions(해외 null, 국내 목록/[]). 국내 29곳 중 5곳 회사명 일치(신풍제약·보령·일동제약·엘지화학·JW중외제약), 모두 완제·판매·임상 처분. run_all 정상, pytest 121 통과, 등급·점수 변화 없음
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `src/extract/mfds_admin_fetch.py` | 추가 | (없음) | check/fetch/filter, DATA_DISPOSAL_KEY, % 키 디코딩, BIZRNO 저장 안 함 |
+| `src/extract/mfds_admin_standalone.py` | 추가 | (없음) | VS Code 단독 수집 (data/raw에 저장) |
+| `src/transform/sartan_mart.py` | 수정 | 행정처분 없음 | read_mfds_admin·mfds_admin_for, 공장별 mfds_admin_dispositions, meta.sources.mfds_admin |
+| `tests/test_mfds_admin_fetch.py` | 추가 | (없음) | 시험 4개 |
+| `data/raw/mfds_admin_dispositions_20261207.csv` | 추가 | (없음) | 533행 × 12열 (BIZRNO 뺌) |
+| `.env.example` | 수정 | DATA_GO_KR_KEY만 | DATA_DISPOSAL_KEY= 추가 |
+
+```diff
+# src/transform/sartan_mart.py
++        # 식약처 행정처분 (국내 공장만, 참고 근거·점수 밖). null = 대조 안 함(해외), [] = 공개 중인 처분 없음
++        if site["country"] != DOMESTIC:
++            site["mfds_admin_dispositions"] = None
++        elif admin is None:
++            site["mfds_admin_dispositions"] = None
++            site["not_collected"].insert(-2, MFDS_ADMIN_NOT_COLLECTED)
++        else:
++            site["mfds_admin_dispositions"] = mfds_admin_for([row["site_name"], *g["site_name"]], admin)
+```
+
+- git diff --stat: 6 files changed, 2677 insertions(+) (원본 CSV 2231줄 포함)
+- **비고**: 사용자 pipeline 폴더(feat/33-edqm-cep)에 mfds_admin_standalone.py와 BIZRNO가 남은 원본 CSV가 커밋 안 된 채 있음. #87·#88과 sartan_mart.py가 겹쳐 병합 순서에 따라 충돌 정리 필요
+
+## 2026-12-07 — 정기 재평가 흐름 Streamlit 테스트 화면 (로컬, 커밋 안 함)
+
+- **브랜치**: 없음 (scratchpad 파일, 커밋하지 않음)
+- **버전**: 미커밋
+- **요청 내용**: 공급처 확인 화면이 아니라 정기 재평가 전체 흐름으로, 보완점 1~5 적용
+- **진행 사항**: 공급처 담기(DMF 번호·원료명·신청인 보조) → FDA 연결 확인(확인 날짜 저장) → 기준점(지난 평가일, 저장한 결론이 있으면 그 날) → 바뀐 것(#85 change_rules 초안, C-GRP·C-LAG·상태 참고 포함, 출처 링크) → 투두리스트·질의서 복사 → 결론 저장(필수 칸 검사, reeval_store.json) → 보고서 초안(.md) 내려받기. 계산은 reeval_logic.py로 분리(합의 뒤 pipeline으로 옮길 부분). agent API와 브라우저로 담기·연결 확인·빼기·저장 후 기준점 변경·보고서를 확인
+
+| 파일 | 구분 | 내용 |
+|------|------|------|
+| `scratchpad/reeval_streamlit_test.py` | 추가 | 재평가 흐름 화면 |
+| `scratchpad/reeval_logic.py` | 추가 | 바뀐 것 분류·같은 회사·보고서 |
+| `scratchpad/make_demo_json.py`, `demo_sartan_sites.json` | 추가 | #77 결과에 #87 니트로사민·#88 영문명을 붙인 테스트용 합본 |
+| `scratchpad/sartan_streamlit_test.py` | 추가 | 앞서 만든 공장별 확인 화면 |
+
+- **비고**: 데이터 편집 표(st.data_editor)는 자동 클릭으로 확인이 안 돼 체크박스·선택 상자로 바꿈. 저장은 be#24 테이블 대신 로컬 JSON 흉내
+
+## 2026-12-07 — 남은 확인 3건 분류 (사용자 지시: 안 됐으면 확인불가·내용없음으로 넘김)
+
+| 항목 | 분류 | 이유 |
+|------|------|------|
+| S2689 신풍제약 공장 확인 | 확인불가 | EU 인증서 주소(안산 단원구 산단로)와 공식 주소(원시로)가 달라 같은 공장인지 공개 자료로 확정 못 함. EU 연결 안 함 유지 |
+| S0804 CEP 연결 확인 | 확인불가 | FDA·EU 연결을 뺀 것과 같은 이유(공장 미확정). CEP 연결 근거는 따로 확인하지 못함 |
+| EDQM 2018~2019 CEP 공지 수집 | 확인불가 (미수집) | 자동 수집 금지 사이트라 사람이 받아야 하는데 받지 않음. 내용이 없다는 뜻은 아님 |
