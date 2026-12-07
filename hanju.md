@@ -2030,3 +2030,31 @@
 | `data/processed/sartan_sites.json` (git 제외 산출물) | 재생성 | S0804 EU valid·35점·40위, EU 유효 30 | S0804 not_found·45점·16위(2군 유지), EU 유효 29. 다른 24곳은 순위만 1칸씩 |
 
 - **비고**: 등급 분포(1·48·8·60) 그대로. S0804의 CEP 연결(업체명+도시 LINHAI)은 그대로 둠 — 같은 약한 근거라 정리할지 사용자 결정 필요. FEI 3003999190에는 OAI 2025-01-24·2026-04-24가 있으나 공장 미확정이라 화면에 안 나옴
+
+## 2026-12-07 — pipeline #78 국내 공장 영문명 대조(PR #88), #76 니트로사민 사건 표시(PR #87)
+
+- **브랜치**: pipeline `feat/78-domestic-name-en`, `feat/76-nitrosamine-events` (둘 다 origin/main `5954fb3`에서, 스크래치패드 `wt/i78`, `wt/i76`)
+- **버전**: 기준 `5954fb3` → #88 `609e591`, #87 `c187c9b` (push, PR 열림, 미병합)
+- **요청 내용**: #78·#76 작업 후 결과 보고, 이슈별 PR 2개
+- **진행 사항**:
+  - 팀원 변경 점검: 관련 파일을 바꾼 남은 브랜치(feat/24·49·sartan-scoring, docs/31)는 모두 병합된 PR, 열린 PR은 #85(본인)뿐
+  - #78: 하위 에이전트로 25곳 공식 영문명·공장 주소 조사(공식 사이트 우선, 보조 출처·로마자 변환은 비고 표시). 24곳 기록, S2718 못 찾음. 'Pharm.' 약어는 대조 규칙이 회사명으로 읽어 4곳을 'Pharmaceutical'로 풀어 씀. 매칭·사르탄 코드에 영문명 대조 추가
+  - #76: 12-02 로컬 초안(사건 153·연결 74, 사람 확인 판정)을 data/manual로 옮기고 사르탄 상세에 nitrosamine_events 추가(점수 밖). 인용 없는 연결은 실행 중지
+  - run_all(gen_ai/.venv) 후 sartan_mart·pytest는 be-venv(pandas 2.2)로. 함께 다시 쓰인 regulatory_signals.csv(행 순서)·site_registry.csv(줄 끝)는 되돌림
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `data/manual/domestic_name_en.csv` (#88) | 추가 | (없음) | 25행(영문명 24, 못 찾음 1) |
+| `src/transform/dmf_fda_match.py` (#88) | 수정 | FDA 미연결 국내 공장은 EU와 대조 안 함 | 영문명이 있으면 R1·R2로 EU 대조, load_name_en |
+| `rules/column_names.yaml` (#88) | 수정 | - | dmf_site_name_en, dmf_site_address_en |
+| `src/transform/sartan_mart.py` (#88) | 수정 | 국내 미연결 = 영문명 없음 | domestic_en(), 수입경보 영문명 대조, site_name_en, S03 문장 |
+| `tests/test_dmf_fda_match.py`, `tests/test_build_dmf_sites.py` (#88) | 수정 | - | 영문명 대조 시험 1, 미확인 기준 갱신 |
+| `data/manual/nitrosamine_events.csv`, `nitrosamine_site_links.csv` (#87) | 추가 | (로컬 초안) | 사건 153행, 연결 74행 |
+| `src/transform/sartan_mart.py` (#87) | 수정 | - | read_nitrosamine, nitrosamine_for, meta.sources.nitrosamine |
+| `tests/test_sartan_mart.py` (#87) | 수정 | - | 시험 2(이 공장 우선·최근 순, 인용 원문 대조) |
+| `README.md` (둘 다) | 수정 | - | 새 수동 파일 설명 각 1줄 |
+| `sartan_sites.json` (git 제외) | 재생성 | EU unchecked 26, IA 대조 안 함 25 | 2, 1 (#88). 니트로사민 표시 8곳 (#87). 등급·점수 그대로 |
+
+- **비고**: pytest #87 118 통과, #88 117 통과. #88은 열 추가라 상대방 승인 필요. 두 PR 모두 sartan_mart.py를 고쳐 먼저 병합된 쪽에 맞춰 다른 쪽 충돌 해결이 필요할 수 있음. S2689 신풍제약 EU 인증서(안산 단원구 다른 번지)는 사람 확인 필요. EDQM 2018~2019 CEP 공지는 미수집. 로컬 main(`wt/pr84`)에 같은 변경이 커밋 없이 남아 있음. sartan_sites.json에 기존 NaN 2곳(묶인 공장 site_address)
