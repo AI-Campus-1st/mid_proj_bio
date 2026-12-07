@@ -2058,3 +2058,50 @@
 | `sartan_sites.json` (git 제외) | 재생성 | EU unchecked 26, IA 대조 안 함 25 | 2, 1 (#88). 니트로사민 표시 8곳 (#87). 등급·점수 그대로 |
 
 - **비고**: pytest #87 118 통과, #88 117 통과. #88은 열 추가라 상대방 승인 필요. 두 PR 모두 sartan_mart.py를 고쳐 먼저 병합된 쪽에 맞춰 다른 쪽 충돌 해결이 필요할 수 있음. S2689 신풍제약 EU 인증서(안산 단원구 다른 번지)는 사람 확인 필요. EDQM 2018~2019 CEP 공지는 미수집. 로컬 main(`wt/pr84`)에 같은 변경이 커밋 없이 남아 있음. sartan_sites.json에 기존 NaN 2곳(묶인 공장 site_address)
+
+## 2026-12-07 — 사르탄 JSON NaN 제거 (pipeline main)
+
+- **브랜치**: pipeline `main` (스크래치패드 `wt/nanfix`, origin/main에서 분리)
+- **버전**: 기준 `5954fb3` → 결과 `7934468` (push)
+- **요청 내용**: sartan_sites.json의 NaN 고치기. 사용자 지시로 main에 바로 올림
+- **진행 사항**: NaN 2곳은 S2139·S2381 공장 주소(DMF에 제조소 주소 없음). 빈 주소·묶인 공장 주소·DMF 최초 등록일(pandas 3.1에서 NaN)을 null로, 수입경보 대조의 'NAN' 주소 비교를 빈 문자열로, json.dumps(allow_nan=False). main 코드 결과와 칸 단위 비교 → 바뀐 값은 두 주소(NaN → null)뿐. pandas 2.2·3.1 모두 NaN 0, pytest 117 통과
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `src/transform/sartan_mart.py` | 수정 | 빈 값이 NaN으로 JSON에 들어감 | none_if_nan으로 null, allow_nan=False |
+| `tests/test_build_dmf_sites.py` | 수정 | - | NaN 없음·주소 없는 공장 null 시험 1개 |
+
+```diff
+-        "site_id": row["site_id"], "site_name": row["site_name"], "site_address": row["site_address"],
++        "site_id": row["site_id"], "site_name": row["site_name"], "site_address": none_if_nan(row["site_address"]),
+-    OUT_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
++    OUT_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=1, default=str, allow_nan=False), encoding="utf-8")
+```
+
+- **비고**: push 뒤 PR #88이 충돌 상태(수입경보 주소 줄), #87은 병합 가능
+
+## 2026-12-07 — PR #88 충돌 해결 (main NaN 수정 반영)
+
+- **브랜치**: pipeline `feat/78-domestic-name-en` (PR #88)
+- **버전**: 기준 `origin/feat/78-domestic-name-en` + main `7934468` → 결과 `11a5602` (병합 커밋, push)
+- **요청 내용**: PR #88 충돌 해결
+- **진행 사항**: origin/main을 브랜치에 병합. 충돌은 sartan_mart.py 수입경보 대조의 주소 줄 하나. main의 빈 주소 처리(none_if_nan)와 #88의 국내 공장 영문명·영문주소 대조를 함께 남김. run_all 정상, pytest 118 통과(be-venv), sartan_sites.json NaN 0. push 뒤 PR #88 MERGEABLE(CLEAN)
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `src/transform/sartan_mart.py` | 수정(병합) | #88: 주소를 그대로 norm_addr | main NaN 수정 + #88 국내 영문 대조 |
+| `tests/test_build_dmf_sites.py` | 수정(자동 병합) | - | main의 NaN 시험이 들어옴 |
+
+```diff
+-        q_addr = m.norm_addr(row["site_address"])
++        q_addr = m.norm_addr(none_if_nan(row["site_address"]) or "")   # DMF에 주소가 없는 공장도 있다 (S2139 등)
+         if row["country"] == DOMESTIC:                 # 국내 공장: FDA 영문명·주소, 없으면 사람이 확인한 영문명 (#78)
+             name_en, addr_en = domestic_en(row)
+             names, q_addr = [name_en], m.norm_addr(addr_en)
+```
+
+- **비고**: #87·#88 모두 병합 가능, 채윤 승인 대기
