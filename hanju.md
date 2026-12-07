@@ -1952,3 +1952,38 @@
 
 - 2020 기준 '지금 확인' 6 → 2: 빠진 4곳은 CEP 보유자 철회·만료(발급일로 비교하던 것)라 '다음 재평가 때'로 옮김. 근거 0개 국가별: 중국 15 → 14(48%), 인도 12 → 11(24%)
 - **비고**: pipeline pytest 116 통과. 사용자 지시로 pipeline·ptj main에 push. plan_draft.md 수정 전 백업은 스크래치패드 `plan_draft_backup_1207.md`
+
+## 2026-12-07 — BE 스키마 004: 정기 재평가용 테이블·be 쓰기 권한 (be PR #24)
+
+- **브랜치**: be `feat/reeval-schema` (스크래치패드 작업 폴더 `wt/be-reeval`, be `origin/main`에서 새로 만듦)
+- **버전**: 기준 be `374bdb7` → 결과 `e1f8ce5` (push, PR #24 열림, 미병합)
+- **요청 내용**: 기획안 '새로 만드는 것'(공급처 목록, 재평가 결론, 바뀐 것, be 쓰기 권한)을 BE 스키마에 추가. PR로, 올리기 전 초안 확인
+- **진행 사항**:
+  - 팀원 변경 점검: be 열린 PR은 #23(보고서 자료 기준)뿐, db/·docs/schema.md를 바꾼 남은 브랜치(docs/10-schema, feat/1-schema-003)는 이미 main에 반영된 옛 브랜치
+  - 기존 001~003은 그대로 두고 새 파일 004로 추가. 결론 이름·필수 칸·바뀐 것 분류는 pipeline #85 초안을 따름
+  - '바뀐 것'은 비교 시작일이 공급처마다 달라 pipeline은 날짜 있는 기록 전체를 분류해 적재(`mart.site_events`), be가 사건일 > 비교 시작일로 고르도록 나눔
+  - 검증: pgserver(PostgreSQL 16) 임시 서버에서 001→002→003→004 적용, 29개 항목 기대대로. 첫 초안에서 필수 칸이 NULL이면 CHECK를 통과하던 문제를 coalesce로 고치고 다시 확인
+  - 초안을 사용자에게 보여 주고 확인받은 뒤 브랜치 생성·PR
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| be `db/init/004_reeval.sql` | 추가 | (없음) | `app.supplier_sites`, `app.reevaluations`(결론 4종·필수 칸 CHECK, 추가만), `mart.site_events`, `app_reader`에 app 두 테이블 쓰기 권한 |
+| be `docs/schema.md` | 수정 | 1~5장, '관련'에 #85 없음 | 6장 '정기 재평가: 004'(테이블·정한 것·확인·뒤따를 작업·정할 것) 추가, '관련'에 pipeline #85 |
+
+`git diff --stat`: `db/init/004_reeval.sql` +87, `docs/schema.md` +45 −1
+
+```diff
+# db/init/004_reeval.sql (발췌)
++CREATE TABLE app.reevaluations (
++  ...
++  conclusion text NOT NULL CHECK (conclusion IN ('KEEP', 'CONDITIONAL', 'AUDIT', 'HOLD')),
++  CHECK (conclusion <> 'CONDITIONAL' OR (coalesce(cardinality(requested_items), 0) > 0 AND request_date IS NOT NULL
++                                         AND reply_due_date IS NOT NULL AND next_review_date IS NOT NULL)),
++  ...
++GRANT SELECT, INSERT, UPDATE ON app.supplier_sites TO app_reader;
++GRANT SELECT, INSERT ON app.reevaluations TO app_reader;
+```
+
+- **비고**: 스키마 변경이라 상대방(10010197) 승인 후 머지 (CONTRIBUTING 3-4). 상대방 휴가 중. 공급사 제출 자료 저장은 이번에 넣지 않음(schema.md 6장 '정할 것'). 뒤따를 작업: pipeline `mart.site_events` 적재(#85 합의 뒤), be 공급처·결론 API와 쓰기 세션. 검증용 스크립트·SQL은 스크래치패드 `reeval_schema/`
