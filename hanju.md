@@ -2162,3 +2162,80 @@
 | S2689 신풍제약 공장 확인 | 확인불가 | EU 인증서 주소(안산 단원구 산단로)와 공식 주소(원시로)가 달라 같은 공장인지 공개 자료로 확정 못 함. EU 연결 안 함 유지 |
 | S0804 CEP 연결 확인 | 확인불가 | FDA·EU 연결을 뺀 것과 같은 이유(공장 미확정). CEP 연결 근거는 따로 확인하지 못함 |
 | EDQM 2018~2019 CEP 공지 수집 | 확인불가 (미수집) | 자동 수집 금지 사이트라 사람이 받아야 하는데 받지 않음. 내용이 없다는 뜻은 아님 |
+
+## 2026-12-07 — 측정 B(재평가 준비 시간) 측정지, 재평가 화면에 '볼 자료 없음' 보완 (로컬, 커밋 안 함)
+
+- **브랜치**: 없음 (로컬 초안·scratchpad, 커밋하지 않음)
+- **버전**: 미커밋
+- **요청 내용**: B 측정지 만들기, '볼 자료 없음' 보완 1~3(출처별 표시·공급사 요청 할 일·전체 현황)을 Streamlit에 반영
+- **진행 사항**: 표본 3곳(T1 근거 많음, T2 보통, T3 볼 자료 없음). 측정지와 정답 대조표를 나눔(정답은 측정 뒤에만 열기). 화면에 출처별 확인 상태(기록 있음/확인, 기록 없음/연결 안 됨/대상 아님), 공급사 요청 자료(규칙 초안 R1~R4, 승인 전), 공급사 제출 자료 입력(제출, 미검증·만료 표시), 전체 현황(사르탄 117곳 중 볼 자료 없음 28곳 24%: 인도 13·중국 10·국내 5). 보유자 이름만 맞는 CEP는 '참고'로 내림. agent API로 담기·출처별 표·요청 할 일·제출 자료·보고서 확인
+
+| 파일 | 구분 | 내용 |
+|------|------|------|
+| `reeval_timing_draft/측정B_측정지.xlsx` | 추가 (로컬, 커밋 금지: 업체명) | 안내, T1~T3 출처별 기록 칸, 도구 측정 |
+| `reeval_timing_draft/측정B_정답대조표_측정후에만열기.xlsx` | 추가 (로컬, 커밋 금지) | 도구가 계산한 2024-12-01 이후 기록, 채점 칸, 출처별 상태 |
+| `scratchpad/reeval_logic.py` | 수정 | coverage·no_public_record·supplier_requests, 보고서에 출처별 상태·요청·제출 자료 |
+| `scratchpad/reeval_streamlit_test.py` | 수정 | 전체 현황, 출처별 확인 상태, 요청 체크, 제출 자료 입력 |
+| `scratchpad/make_timing_b.py` | 추가 | 측정지 생성 |
+
+- **비고**: 공급사 요청 규칙(R1~R4)은 next_actions.yaml에 넣으려면 채윤 승인 필요. 니트로사민 위험평가 요청은 기존 규칙(N01)과 겹쳐 뺌
+
+## 2026-12-08 — 멘토링 반영 4건 구현 (pipeline#91 주 단위 스냅샷, be#27 프롬프트 줄이기, be#28 규정 원문 직접 인용, be#26 실시간 조회) (확인 전, 미커밋)
+
+- **브랜치**: 없음 (scratchpad 작업 폴더, 브랜치 없이 기준 커밋에서 분리. 브랜치·PR은 확인 뒤)
+- **버전**: pipeline 기준 `7934468`(origin/main) / be 기준 `8d92d4c`(origin/feat/report-basis, PR #23 위: 같은 app/llm.py를 고침) → 미커밋
+- **요청 내용**: 오늘 올라온 멘토링 Issue 중 dtt-dtdt 담당(pipeline#91, be#26·#27·#28)을 Issue 방향대로 수정
+- **진행 사항**: 최신 main으로 run_all 전체 실행(사르탄 117곳). 스냅샷 보관·비교를 실제 결과(12/1 → 12/8)로 시험: 새 기록 42건(모두 '옛 기록, 이번에 처음 확인'), 바뀐 값 155건, 공장 추가 4·빠짐 13. 프롬프트 전후(공장 5곳, o200k 토큰): 보고서 평균 7,299 → 4,375(40%↓), 질의서 7,209 → 3,032(58%↓), 템플릿 초안 인용 대조 원문 불일치 0건. 수입경보 실시간 조회를 실제 FDA 페이지로 1회 시험(게시일 11-25 → 12-01 갱신 감지). 테스트 pipeline 126 통과(1 실패는 test_site_registry, 이번 변경과 무관한 기존 실패) · be 30 통과
+
+| 저장소 | 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|------|---------|
+| pipeline | `src/snapshot.py` | 추가 | (없음) | save(data/snapshots/YYYY-MM-DD/에 sartan_sites.json·manifest) / diff(공장별 새로 생김·사라짐·바뀜, 기록 날짜로 '지난 수집 이후' vs '옛 기록 처음 확인' 구분, changes.md·changes.json, be·fe용 data/processed/sartan_changes.json) / 수집 일지 collection_log.csv |
+| pipeline | `src/run_all.py` | 수정 | 단계: (수집) → 정제 → 판단 → 신호 → 적재 | `--snapshot` 옵션: 끝에 snapshot-save·snapshot-diff |
+| pipeline | `tests/test_snapshot.py` | 추가 | (없음) | 비교·보관·일지 테스트 10개 |
+| pipeline | `README.md` | 수정 | run_all 설명 | snapshot.py와 `--collect --snapshot`(주 1회) 안내 2줄 |
+| be | `app/llm.py` | 수정 | FACTS 전체(출처 문장, 지적 20건 전문, 할 일 ask·detail 모두) + 규정 원문 전체, JSON 들여쓰기 | 문서별 FACTS(보고서: ask 뺌·지적 10건 160자 / 질의서: 점수 항목·DMF 뺌), 규정은 '인용할 문장'(highlights)만, JSON 압축. 규칙 5-1 직접 인용, check_quotes(원문 글자 대조·인용 없는 항목), 템플릿도 하이라이트 인용 |
+| be | `app/live.py` | 추가 | (없음) | 수입경보 66-40 실시간 조회(8초 제한, 30분 기억, 차단 시 우회 안 함), 마지막 수집 이후 게시·이름 비슷한 업체, 보유 '현재 등재'가 페이지에서 빠진 것 |
+| be | `app/api/sartan.py` | 수정 | 목록·상세·초안 API | `GET /api/sartan/sites/{id}/live` 추가 |
+| be | `scripts/measure_prompt.py` | 추가 | (없음) | git의 예전 llm.py와 지금 프롬프트 길이(토큰) 비교표, `--call`로 LLM 검사 결과까지 |
+| be | `tests/test_sartan.py`, `tests/test_live.py` | 수정·추가 | 23개 | 인용 대조·프롬프트·실시간 조회 테스트 추가 (30개) |
+| be | `README.md` | 수정 | API 표 | 초안 인용(be#28)·/live(be#26) 2줄 |
+
+```diff
+# be app/llm.py (draft 핵심)
+-        + "\n\nFACTS:\n" + json.dumps(facts_for(site, meta), ensure_ascii=False, indent=1)
+-        + "\n\nREGULATIONS:\n" + (regulations_text(regs) or ...)
++        + "\n\nFACTS:\n" + json.dumps(facts_for(site, meta, kind), ensure_ascii=False, separators=(",", ":"))
++        + "\n\nREGULATIONS:\n" + (regulations_text(regs_for_kind(kind, site, regs)) or ...)
++    c = _checks(kind, body, site, meta, regs)   # 날짜·인용 대조는 LLM 본문만, 응답에 quotes
+```
+
+- **비고**: 실제 LLM 호출 비교(be#27 완료 기준의 응답 시간·경고 수, be#28의 '원문에 없는 인용 0건')는 키가 있어야 해서 `python scripts/measure_prompt.py --call`로 사용자 확인 필요. be#25 경고 규칙이 생기면 프롬프트 반영 남음. fe 인용 강조·/live 화면은 fe 작업(10010197). 수집 주기를 data-sources.md(ptj)에 적는 것 남음. 주 1회 `--collect --snapshot` 실행은 키(.env)가 있는 사용자 PC에서
+
+## 2026-12-08 — PR #85(정기 재평가 기준 초안) 검토 의견 4가지 반영
+
+- **브랜치**: pipeline `docs/reeval-rules` (PR #85)
+- **버전**: 기준 `3c038bc` → 결과 `5c7223c` (docs/reeval-rules에 push, PR 본문에 '검토 반영' 절 추가)
+- **요청 내용**: 10010197의 PR #85 검토 댓글(12/8) 중 승인 조건 4가지 반영
+- **진행 사항**: ① CEP 종료일을 #86의 `edqm_cep.records[].end_date`·`cep_status`로 ② C-GRP '같은 회사'를 FDA 매칭 단계의 같은 회사 판단(회사명 유사도 90 이상 또는 사명 변경 대응표)으로 정의, 대상은 FDA 기록(OAI·경고 서한·수입경보)만, 필요한 칸 `sister_feis` 표시 ③ `first_seen`(#91 스냅샷 첫 수집일)으로 '평가 뒤 공개된 과거 기록' C-LATE(ref) 추가, C-LAG는 first_seen이 없을 때만, 90일 근거 후보 FDARA 902조 ④ HOLD 필수 칸에 `decision_due_date`, 선택 칸 `change_control_no`. 우선군 1에 경고 서한 넣기는 4가지 밖이라 손대지 않음. yaml 파싱 확인, pytest 108 통과·7 실패(수정 전과 같은 7개, 생성 데이터 없음)
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `rules/next_actions.yaml` | 수정 | CEP 종료일 '칸 추가 필요', C-GRP '회사명 대응표로 같은 회사', 늦게 공개된 과거 기록 규칙 없음, HOLD required [reason] | CEP는 end_date·cep_status, C-GRP는 매칭 단계 같은 회사(sister_feis), baseline.late_published·C-LATE 추가, HOLD required [reason, decision_due_date] + optional [change_control_no] |
+
+`git diff --stat`: rules/next_actions.yaml | 27 +++++++++++++++++++++------ (21 추가, 6 삭제)
+
+```diff
+# rules/next_actions.yaml (발췌)
+-  - { id: C-CEPS, ... event_date: "CEP 종료일 (지금은 note 문장 안에만 있음 → 칸 추가 필요)", when: "상태가 Suspended 또는 Withdrawn by EDQM" }
++  - { id: C-CEPS, ... event_date: "edqm_cep.records[].end_date (종료일, #86)", when: "cep_status가 Suspended 또는 Withdrawn by EDQM" }
+-      when: "회사명 대응표로 같은 회사, 다른 site, 위 now 규칙에 해당하는 기록만"
++      when: "sister_feis의 기록 중 위 C-OAI·C-WL·C-IA에 해당하는 것만"
++  late_published: "event_date <= last_review_date  그리고  first_seen > last_review_date  → C-LATE (ref)"
+-    required: [reason]
++    required: [reason, decision_due_date]
++    optional: [change_control_no]
+```
+
+- **비고**: PR 본문 '합의 후 할 일' 첫 항목(CEP 칸) 완료 표시는 PR 본문에서 함께 고침. #91에 기록별 first_seen 저장은 아직 없음(C-LATE 계산 코드 때 필요). regulatory_signals.csv 27행 차이는 별개로 남음
