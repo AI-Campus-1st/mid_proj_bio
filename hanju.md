@@ -2239,3 +2239,307 @@
 ```
 
 - **비고**: PR 본문 '합의 후 할 일' 첫 항목(CEP 칸) 완료 표시는 PR 본문에서 함께 고침. #91에 기록별 first_seen 저장은 아직 없음(C-LATE 계산 코드 때 필요). regulatory_signals.csv 27행 차이는 별개로 남음
+
+## 2026-12-08 — fe 저장소에 정기 재평가 테스트 화면(Streamlit) 올림
+
+- **브랜치**: fe `feat/reeval-streamlit-test` (새 브랜치, origin/main `2faf25c`에서 만듦)
+- **버전**: 기준 `2faf25c` → 결과 `b80ea31` (push, fe PR #15)
+- **요청 내용**: 오늘 만든 스트림릿 파일과 구동에 필요한 파일을 fe 저장소에 충돌 없게 별도 브랜치로 올리기
+- **진행 사항**: 기존 파일과 겹치지 않게 새 폴더 `streamlit_reeval/`에만 추가. 데이터 `demo_sartan_sites.json`은 업체명이 있어 올리지 않기로 결정(사용자 선택, CONTRIBUTING 0-3·3-5: fe는 공개 저장소 취급). 데이터 경로를 SARTAN_JSON 환경 변수·사이드바로 받게 하고, 없을 때 안내 문구. Streamlit AppTest로 데이터 없음(안내 오류 1건)·있음(예외 0) 확인
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `streamlit_reeval/reeval_streamlit_test.py` | 추가 | (로컬 초안 reeval_streamlit_draft/) | 초안과 같고, 데이터 경로를 SARTAN_JSON 환경 변수로도 받음, 파일 없을 때 안내 |
+| `streamlit_reeval/reeval_logic.py` | 추가 | (로컬 초안) | 초안 그대로 |
+| `streamlit_reeval/README.md` | 추가 | (로컬 초안 README) | 데이터는 저장소에 없음·지정 방법, 실행 명령을 저장소 루트 기준으로 |
+| `streamlit_reeval/requirements.txt` | 추가 | (없음) | streamlit, pandas |
+| `streamlit_reeval/.gitignore` | 추가 | (없음) | reeval_store.json, demo_sartan_sites.json, *.json |
+
+`git diff --stat`: 5 files changed, 666 insertions(+)
+
+```diff
+# streamlit_reeval/reeval_streamlit_test.py (초안 대비)
+-DEFAULT_JSON = HERE / "demo_sartan_sites.json"
++DEFAULT_JSON = Path(os.environ.get("SARTAN_JSON") or HERE / "demo_sartan_sites.json")
+```
+
+- **비고**: fe PR #15 생성(mergeable). 데이터 파일은 팀원끼리 따로 전달 필요
+
+
+## 2026-12-08 — 식약처 GMP 실사 결과 PDF 44개 → CSV (로컬 초안)
+
+- **브랜치**: `claude/dmf-fda-pii-removal-14bf97`
+- **버전**: 기준 `5fcab45` → 미커밋
+- **요청 내용**: 식약처 실사 결과 PDF 44개에서 텍스트를 뽑아 CSV로 만들기 (지적 1건 = 1행, 해외는 제조소명을 제조업체로, 파일명·제조소명·실사기간 컬럼 추가)
+- **진행 사항**: PyMuPDF로 본문을 뽑고, 표 구조는 페이지 이미지로 확인해 옮김. 가려진 칸은 "비공개", 한 칸 안의 여러 항목은 행을 나눔. 실사자 성명은 넣지 않음
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `mfds_gmp_findings_draft.csv` | 추가 (로컬, 커밋 안 함) | (없음) | 44개 파일, 208행, 11컬럼. 지적 없는 파일 17행, 요약 비공개 52행, 구분 기타 171·중요 4·비공개 16 |
+
+- **비고**: 회사명이 들어 있어 커밋하지 않음. 중복 파일 2쌍(경보제약, 동방에프티엘)은 두 파일 모두 행으로 넣음. 제이더블유중외제약 실사기간 끝 연도(2024)는 원문 표기 그대로
+
+
+## 2026-12-08 — 실사 결과 CSV와 사르탄 제조소 목록 연결 (로컬 초안)
+
+- **브랜치**: `claude/dmf-fda-pii-removal-14bf97`
+- **버전**: 기준 `5fcab45` → 미커밋
+- **요청 내용**: Jubilant(결과 파일 이름은 Generics, 목록은 Biosys)와 Divi's(Unit-1 결과만 있고 Unit-2는 없음) 확인 내용을 실사 결과 CSV와 사르탄 제조소 목록 둘 다에 반영
+- **진행 사항**: 실사 시작일(±1일)로 대조한 뒤 이름·주소를 확인해 대응표를 정함. 원본 실사 목록(pipeline data/raw/mfds_gmp_inspections_20261130.csv)에서 Jubilant Biosys 주소가 결과 PDF 주소와 같음을 확인
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `mfds_gmp_findings_draft.csv` | 수정 (로컬, 커밋 안 함) | 208행 × 11컬럼 (사용자가 엑셀로 저장: 탭 구분·CP949, "제형(제품)") | 208행 × 12컬럼. 끝에 "사르탄 공장ID" 추가. 34개 제조소에 ID, 나머지 8개 제조소는 빈칸. 형식은 그대로 유지 |
+| `sartan_sites_list_draft.md` | 수정 (로컬, 커밋 안 함) | 1절 표 37행 × 6컬럼 | 37행 × 7컬럼. "결과 파일" 추가: 있음 35, 없음 2 (S0234 Divi's Unit-2, S2701 파마코스텍) |
+
+- **비고**: S0021·S1969 Jubilant Biosys = 결과 파일 Jubilant Generics(주소 같음, 실사일 하루 차이). S0061 = Divi's Unit-1 결과. S2721 애거슨바이오는 PDF 실사 연도(2025)와 목록(2026)이 달라 "확인 필요"로 표시. 고치기 전 파일은 스크래치 폴더에 백업
+
+
+## 2026-12-08 — 실사일 불일치 정리 (Jubilant은 PDF 기준, 애거슨바이오는 2026년)
+
+- **브랜치**: `claude/dmf-fda-pii-removal-14bf97`
+- **버전**: 기준 `5fcab45` → 미커밋
+- **요청 내용**: 실사일 불일치는 PDF 기준으로 정리. 애거슨바이오는 사용자가 확인한 결과 2026년이 맞음
+- **진행 사항**: 바로 앞 기록의 "확인 필요"·"실사일 하루 차이" 메모를 지우고 아래처럼 바꿈
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `mfds_gmp_findings_draft.csv` | 수정 (로컬) | 애거슨 실사기간 2025.4.20. ~ 2025.4.23., 사르탄 공장ID에 "확인 필요"·"실사일 하루 차이" 메모 | 애거슨 실사기간 2026.4.20. ~ 2026.4.22. (PDF 표기는 오기로 적음), ID는 `S2721`, Jubilant은 `S0021, S1969 (목록 이름 Jubilant Biosys Limited)` |
+| `sartan_sites_list_draft.md` | 수정 (로컬) | S0021·S1969 실사 2023-10-16~10-18, 결과 파일 칸에 불일치 메모 | S0021·S1969 실사 2023-10-17~10-19 (PDF 기준), S2721은 2026-04-20~04-22 유지, 불일치 메모 삭제 |
+
+- **비고**: 둘 다 커밋하지 않는 로컬 파일
+
+
+## 2026-12-08 — PR 4개 댓글, pipeline #85 머지
+
+- **브랜치**: `claude/dmf-fda-pii-removal-14bf97` (기록만. 머지는 pipeline `docs/reeval-rules` → `main`)
+- **버전**: 기준 `5fcab45` → 미커밋 / pipeline main 머지 커밋 `6fb9433`
+- **요청 내용**: 내 PR 4개(pipeline #85·#87, be #24, fe #15) 확인 후 댓글, #85 Draft 해제·머지
+- **진행 사항**: 댓글 4개 게시(#85 남은 4가지 처리 계획, be#24 v4 맞춤 예고, #87·fe#15 리뷰 요청). #85를 Ready로 바꾸고 squash 머지. pipeline 이슈 #81에 측정 역할·준비물 요청 댓글
+
+### 원본 대비 변경사항
+
+| 대상 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| pipeline PR #85 | 머지 | Draft, 승인됨 | main에 squash 머지 (`6fb9433`) |
+| 이 저장소 파일 | - | - | 변경 없음 (이 기록만 추가) |
+
+- **비고**: 댓글로 약속한 남은 일 — be#24 스키마 v4 맞춤(HOLD decision_due_date 필수, change_control_no 선택, first_seen 검토), regulatory_signals.csv 27행 재생성 PR, 경고 서한 우선군 1 후속 이슈
+
+
+## 2026-12-08 — be#24 스키마 004를 pipeline #85 v4에 맞춤
+
+- **브랜치**: be `feat/reeval-schema` (기록은 `claude/dmf-fda-pii-removal-14bf97`)
+- **버전**: 기준 be `e1f8ce5` → 결과 `6094b85` (push 완료)
+- **요청 내용**: #85 v4 머지에 맞춰 be#24 스키마 수정, first_seen도 지금 넣기
+- **진행 사항**: HOLD 필수 칸에 결정 예정일 추가, 변경관리 번호 선택 칸 추가, mart.site_events에 first_seen 추가. schema.md 6장 갱신. PostgreSQL 16 임시 서버(pgserver)에서 001→004 적용 후 확인 33개 통과. PR 본문 갱신
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `db/init/004_reeval.sql` | 수정 | HOLD 필수: 사유 | HOLD 필수: 사유·`decision_due_date`, 선택 `change_control_no`. `mart.site_events.first_seen` 추가, C-LATE·C-LAG 주석 |
+| `docs/schema.md` | 수정 | #85 초안 기준, 확인 29개 | v4 머지 기준, C-LATE·C-LAG 조건, 확인 33개, "#85 확정" 체크 |
+
+```diff
+# db/init/004_reeval.sql
+-  CHECK (conclusion <> 'HOLD'        OR coalesce(length(btrim(reason)), 0) > 0)
++  CHECK (conclusion <> 'HOLD'        OR (coalesce(length(btrim(reason)), 0) > 0 AND decision_due_date IS NOT NULL))
++  first_seen      date,   -- 주 단위 수집(#91) 스냅샷에 처음 나온 날. C-LATE에만 씀
+```
+
+`git diff --stat`: 2 files changed, 20 insertions(+), 11 deletions(-)
+
+- **비고**: 스키마 변경이라 채윤 승인 후 머지(CONTRIBUTING 3-4). 재리뷰 요청 댓글은 아직 안 올림
+
+
+## 2026-12-08 — 식약처 GMP 실사 결과 CSV를 pipeline에 올림 (PR #94)
+
+- **브랜치**: pipeline `data/mfds-gmp-findings` (새로 만듦, 사용자 확인) / 기록은 `claude/dmf-fda-pii-removal-14bf97`
+- **버전**: 기준 pipeline `6fb9433`(origin/main) → 결과 `b1fd222` (push 완료), PR #94
+- **요청 내용**: 실사 결과 CSV를 pipeline에 올리기. 새 브랜치+PR, UTF-8 쉼표 구분으로 변환
+- **진행 사항**: 로컬 mfds_gmp_findings_draft.csv(탭·CP949)를 UTF-8 BOM·쉼표로 바꿔 data/manual/에 추가, 다시 읽어 원본과 같은지 대조. 실사자 성명·연락처 패턴 검사 해당 없음. README data/manual 목록에 한 줄. PR #94 생성 (충돌 없음)
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `data/manual/mfds_gmp_findings_20261208.csv` | 추가 | (없음) | 208행 × 12컬럼, UTF-8 BOM·쉼표·LF |
+| `README.md` | 수정 | data/manual 목록 | mfds_gmp_findings_20261208.csv 설명 한 줄 |
+
+`git diff --stat`: 2 files changed, 210 insertions(+)
+
+- **비고**: 결과 PDF(실사자 표 포함)는 올리지 않음. 코드에서 읽는 것(C-MFDS 표시)은 뒤따를 작업
+
+
+## 2026-12-08 — regulatory_signals.csv 27행 차이 확인, 경고 서한 우선군 1 이슈 (#95)
+
+- **브랜치**: pipeline `data/regulatory-signals-refresh` (로컬만, push 안 함) / 기록은 `claude/dmf-fda-pii-removal-14bf97`
+- **버전**: 기준 pipeline `6fb9433` → 커밋 없음
+- **요청 내용**: #85 리뷰에서 남은 27행 차이 확인과 경고 서한 후속 이슈
+- **진행 사항**: run_all 전체 실행(사르탄 117곳, 등급 {1:1, 2:48, 3:8, 4:60}). regulatory_signals.csv 246행 모두 같고 순서만 다름(27줄 이동), 재실행해도 순서 같음 → PR 없이 #85에 설명 댓글. 경고 서한(warning_letter_within_5y)을 priority level 1에 넣는 이슈 #95 생성(담당 dtt-dtdt)
+
+### 원본 대비 변경사항
+
+| 대상 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| pipeline 파일 | - | - | 변경 커밋 없음 (작업 폴더에서 재생성만, site_registry.csv 줄바꿈 변화는 되돌림) |
+| pipeline #85 | 댓글 | - | 27행 = 순서 차이 설명 |
+| pipeline #95 | 이슈 추가 | (없음) | 우선군 1에 5년 안 경고 서한 추가 |
+
+- **비고**: 로컬 브랜치 data/regulatory-signals-refresh는 쓰지 않음(지울지 사용자 확인 필요)
+
+
+## 2026-12-08 — 쓰지 않는 브랜치 정리, 임베딩 1024차원 시험 코드
+
+- **브랜치**: `claude/dmf-fda-pii-removal-14bf97`
+- **버전**: 기준 `5fcab45` → 미커밋
+- **요청 내용**: 쓰지 않는 로컬 브랜치 삭제, 3-large를 1024차원으로 다시 시험하는 코드
+- **진행 사항**: pipeline 로컬 브랜치 data/regulatory-signals-refresh와 작업 폴더 삭제. 임베딩 모델은 OpenAI text-embedding-3-large + dimensions=1024 + 키워드 검색으로 잠정 결정(EC2 무료 1GB라 bge-m3 제외, 채윤 합의 전). embedding_draft/test_openai.py에 --dims 옵션 추가, 가짜 API로 확인(1024 전달, 캐시 파일 분리, 범위 검사)
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `embedding_draft/test_openai.py` (로컬 초안, 커밋 안 함) | 수정 | small/large 기본 차원만 | `--dims N`: 청크·질문 모두 N차원 요청, 캐시 `.openai-large.d1024.npy`로 분리, 차원 검사, 질문 임베딩 시간 평균·최대 출력 |
+
+```diff
+- resp = client.embeddings.create(model=model, input=part)
++ extra = {"dimensions": dims} if dims else {}
++ resp = client.embeddings.create(model=model, input=part, **extra)
+```
+
+- **비고**: 실제 키로 실행한 결과(N/10)는 아직 없음. 3072차원 3-large 8/10과 비교 예정
+
+
+## 2026-12-08 — 임베딩 1024차원 결과, 키워드 검색 합친 시험 코드
+
+- **브랜치**: `claude/dmf-fda-pii-removal-14bf97`
+- **버전**: 기준 `5fcab45` → 미커밋
+- **요청 내용**: 키워드 검색을 붙여 다시 시험하는 코드
+- **진행 사항**: 사용자 실행 결과 3-large 1024차원 8/10(3072차원과 같음, 질문 임베딩 평균 0.15초). embedding_draft/test_hybrid.py 추가: pg_trgm식 3글자 묶음 키워드 점수 + 임베딩을 RRF로 합쳐 임베딩만/키워드만/합침 점수 비교. 가짜 질문 벡터로 실행해 키워드만 8/10 확인(키워드 부분은 실제 계산). 잔류용매 질문은 ICH Q3C 청크가 영어뿐이라 한국어 키워드로는 못 찾음
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `embedding_draft/test_hybrid.py` (로컬 초안, 커밋 안 함) | 추가 | (없음) | test_openai.py 벡터 파일 재사용, 키워드(trigram 비율)·임베딩 RRF 합침, 질문별 O/X 표 |
+
+- **비고**: 실제 키로 합침 점수는 아직 안 돌림. 실제 Postgres pg_trgm은 DB 로캘에 따라 한글 처리 여부 확인 필요
+
+
+## 2026-12-08 — 식약처 잔류용매 가이드라인 로컬 추가 시험 코드
+
+- **브랜치**: `claude/dmf-fda-pii-removal-14bf97`
+- **버전**: 기준 `5fcab45` → 미커밋
+- **요청 내용**: 식약처 「의약품 잔류용매 기준 가이드라인」(2015.10) PDF를 pipeline에 넣기 전에 로컬에서 검색 시험
+- **진행 사항**: 합친 검색 결과는 3방식 모두 8/10(공급업체 질문은 kr_gmp_rule 별표17 5.4가 1위지만 기대 문서 밖). embedding_draft/add_doc_test.py 추가: PDF를 chunk_regulations.py 방식으로 20개 청크로 나누고(연락처 줄·맨 끝 발행인/편집위원 쪽 제거), 새 청크만 임베딩해 기존 1024차원 벡터에 붙인 jsonl·npy 저장. 가짜 API로 흐름 확인, 키워드만 9/10(잔류용매 적중)
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `embedding_draft/add_doc_test.py` (로컬 초안) | 추가 | (없음) | PDF 1개 청크·임베딩 후 기존 청크·벡터와 합쳐 저장, --dry-run |
+| `embedding_draft/test_bge_m3.py` (로컬 초안) | 수정 | 잔류용매 기대 문서 ich_q3c_r8, 낱말 "class 2" | kr_mfds_residual_solvent_guideline 추가, 낱말 "분류 2"/"분류2" 추가 |
+
+```diff
+-    ("잔류용매 허용 기준 class 2", ["ich_q3c_r8"], ["class 2"]),
++    ("잔류용매 허용 기준 class 2", ["ich_q3c_r8", "kr_mfds_residual_solvent_guideline"],
++     ["class 2", "분류 2", "분류2"]),
+```
+
+- **비고**: 실제 키로 실행 전. PDF는 커밋하지 않음. pipeline에 넣을 때는 맨 끝 발행 정보 쪽(이름) 제거가 chunk_regulations.py에도 필요
+
+
+## 2026-12-08 — pipeline에 식약처 잔류용매 가이드라인 원문 추가 (커밋 전)
+
+- **브랜치**: pipeline `docs/residual-solvent-guideline` (origin/main에서 새로 만듦, 사용자 승인) / 기록은 `claude/dmf-fda-pii-removal-14bf97`
+- **버전**: 기준 pipeline `6fb9433` → 미커밋
+- **요청 내용**: 로컬 시험에서 9/10이 나온 잔류용매 가이드라인을 pipeline 원문 자료에 추가
+- **진행 사항**: 선례(kr_mfds_impurity_methods_2026)대로 PDF 1~20쪽 글자만 .txt로 보관, 21쪽 발행 정보(발행인·편집위원 이름) 제외, 원본 SHA-256 파일 머리에 기록. regulation_sources.yaml에 fetch: manual 항목 추가, `python -m src.extract.regulation_docs kr_mfds_residual_solvent_guideline`로 목록표 1행 추가(manual_saved 20). tests/test_sartan_mart.py 3건 실패는 깨끗한 main에서도 같음(data/processed 없음)
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `data/regulations/files/kr_mfds_residual_solvent_guideline.txt` | 추가 | (없음) | 36,428바이트, PDF 1~20쪽 글자 |
+| `data/regulations/regulation_sources.yaml` | 수정 | 52개 | 53개 (kr_mfds_impurity_methods_2026 다음에 추가) |
+| `data/regulations/regulation_index.csv` | 수정 | 52행 | 53행 (manual_saved) |
+
+`git diff --stat`: 2 files changed, 10 insertions(+) (+ 새 파일 1개)
+
+- **비고**: 커밋·push·PR은 사용자 확인 후. 원본 PDF는 올리지 않음. regulation_chunks.jsonl은 로컬 embedding_draft에서 다시 만들어야 반영됨
+
+
+## 2026-12-08 — 잔류용매 가이드라인 커밋·PR (pipeline #101)
+
+- **브랜치**: pipeline `docs/residual-solvent-guideline`
+- **버전**: 기준 pipeline `6fb9433` → 결과 `e2bb111`
+- **요청 내용**: 바로 앞 항목의 초안대로 커밋·PR
+- **진행 사항**: 커밋 e2bb111 push, PR https://github.com/AI-Campus-1st/final_ptj_bio_pipeline/pull/101 생성(세션에 연결됨, 충돌 없음, CI 없음)
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| (앞 항목과 같음) | - | - | 3 files changed, 882 insertions(+) |
+
+- **비고**: 리뷰·머지 대기. 로컬 regulation_chunks.jsonl 재생성은 머지 뒤
+
+
+## 2026-12-08 — 로컬 화면 띄우기, S1592 Harman FEI 사람 검수 정정 (커밋 전)
+
+- **브랜치**: pipeline main 기준(detached 작업 폴더, 사용자가 main 직접 반영 요청) / 기록은 `claude/dmf-fda-pii-removal-14bf97`
+- **버전**: 기준 pipeline `6fb9433` → 미커밋
+- **요청 내용**: (1) 측정 준비 안내대로 pipeline·be·fe 화면 띄우기 (2) Alembic FEI 3003821360, Harman Finochem FEI 3003130103 사람 검수 반영
+- **진행 사항**: (1) sartan_mart 실행, final_pjt\BE 안에 fe·pipeline 디렉터리 연결(junction), be .env는 .env.example 복사, fe 이미지는 docker build로 따로 만들고 compose up --no-build, db init 스크립트 CRLF를 git 재체크아웃으로 LF로(내용 변경 없음), 실패한 빈 pgdata 볼륨 재생성 → localhost:8080 목록 확인. (2) 매칭 결과가 12-01 것이라 재실행하니 Alembic S0160은 이미 검수값 3003821360으로 연결됨(변경 없음). Harman S1592는 기존 검수 3004101736(Shendra, DMF 주소와 같음) → 사용자 판단으로 3003130103(Chikalthana)으로 정정. 재실행 후 S1592: FDA 실사 기록 있음, 최근 2024-03-22 VAI, 확인 우선 4군 15점
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `data/manual/dmf_fda_review.csv` (pipeline) | 수정 | S1592 맞음 3004101736, 메모 Claude 초안 12-01 | S1592 맞음 3003130103, 메모 사람 검수(dtt-dtdt, 12-08) 정정 사유 |
+
+`git diff --stat`: 1 file changed, 1 insertion(+), 1 deletion(-)
+
+- **비고**: main 직접 push는 사용자 확인 후. 로컬 docker 설정(junction, .env)은 커밋 대상 아님
+
+
+## 2026-12-08 — S1592 Harman FEI 정정 main 반영
+
+- **브랜치**: pipeline `main` (사용자 요청으로 직접 push)
+- **버전**: 기준 pipeline `6fb9433` → 결과 `e547806`
+- **요청 내용**: 바로 앞 항목의 S1592 정정을 main에 push
+- **진행 사항**: 커밋 e547806을 origin/main에 push. 임시 작업 폴더 삭제, 로컬 pipeline 폴더를 origin/main(e547806)으로 맞춤
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `data/manual/dmf_fda_review.csv` | 수정 | S1592 3004101736 | S1592 3003130103 (앞 항목과 같음) |
+
+- **비고**: PR 없음
+
+
+## 2026-12-08 — S1592 Harman FEI 되돌림 (main 직접 push)
+
+- **브랜치**: pipeline `main` (사용자 요청으로 직접 push)
+- **버전**: 기준 pipeline `e547806` → 결과 `f27c596`
+- **요청 내용**: e547806(S1592 → 3003130103) 정정이 틀렸다는 채윤 분석 확인 후, 원래 FEI로 롤백
+- **진행 사항**: 근거 확인 — DMF 주소(A-100…A-120 & D-1, Shendra, 431154)가 FDA DECRS 3004101736 주소와 번지·공단·우편번호 일치, 3003130103은 E-7… Chikalthana 431006. Dashboard 도시명은 FEI별 등록 주소라 실사 시점과 무관(3004101736은 2025 실사도 Aurangabad). git revert로 f27c596 만들어 main push. 로컬 재실행 후 S1592: FEI 3004101736, 최근 2025-09-12 NAI, 4군 -5점
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `data/manual/dmf_fda_review.csv` | 수정 | S1592 3003130103 (e547806) | S1592 3004101736, 메모 원래대로 (6fb9433과 같음) |
+
+- **비고**: e547806·f27c596 모두 CONTRIBUTING 3-1(main 직접 push 금지)에 어긋남 — 사용자 지시로 진행. #81 측정 T06은 정정 전 데이터 기준이면 3004101736
