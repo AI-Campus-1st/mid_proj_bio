@@ -2617,3 +2617,23 @@
 `git diff --stat c187c9b 52f822e`: 3 files changed, 21 insertions(+), 4 deletions(-)
 
 - **비고**: 74건 판정은 사용자 확인 중(판정이 바뀌면 표기 다시 고침). PR MERGEABLE(CLEAN), 채윤 재리뷰 대기
+
+
+## 2026-12-09 — pipeline #87 니트로사민 연결 74건 사용자 확인 표기
+
+- **브랜치**: pipeline `feat/76-nitrosamine-events`
+- **버전**: 기준 `f36b06d` → 결과 `34c6318`
+- **요청 내용**: 74건 판정 사용자 확인 완료 ("74건 다 맞아"), N010은 화면에서 뺀 지금 상태(미확정) 유지
+- **진행 사항**: 판정 값은 그대로 두고 확인 주체 표기만 변경. pytest 120 통과·1 실패(test_site_registry, main에서도 실패). push, PR 본문 5번째 줄 수정, 댓글
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `data/manual/nitrosamine_site_links.csv` | 수정 | 검수_메모 74줄 머리 `검수 초안·확인(Claude, 사용자 위임, 2026-12-02):` | `검수(Claude 초안 2026-12-02, 사용자 확인 2026-12-09):` (행 수 74 그대로, 판정 값 변화 없음) |
+| `README.md` | 수정 | 74건(Claude 검수 초안, 사람 미확인: …) | 74건(Claude 검수 초안, 사용자 확인 2026-12-09: …) |
+| `src/transform/sartan_mart.py` | 수정 | 주석 "사람 미확인", meta "Claude가 공장과 대조한 것(검수 초안, 사람 미확인)" | 주석 "사용자 확인 2026-12-09", meta "Claude가 공장과 대조하고 사용자가 확인한 것" |
+
+`git diff --stat f36b06d 34c6318`: 3 files changed, 77 insertions(+), 77 deletions(-)
+
+- **비고**: PR MERGEABLE(CLEAN), 채윤 재리뷰 대기
