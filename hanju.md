@@ -2543,3 +2543,77 @@
 | `data/manual/dmf_fda_review.csv` | 수정 | S1592 3003130103 (e547806) | S1592 3004101736, 메모 원래대로 (6fb9433과 같음) |
 
 - **비고**: e547806·f27c596 모두 CONTRIBUTING 3-1(main 직접 push 금지)에 어긋남 — 사용자 지시로 진행. #81 측정 T06은 정정 전 데이터 기준이면 3004101736
+
+
+## 2026-12-09 — 잔류용매 가이드라인 pdfplumber 재추출 (pipeline #101 리뷰 반영)
+
+- **브랜치**: pipeline `docs/residual-solvent-guideline`
+- **버전**: 기준 pipeline `e2bb111` → 결과 `697d734`
+- **요청 내용**: 채윤 리뷰(띄어쓰기 빠짐·2015년판 주의·날짜 표기) 반영, pdfplumber로 다시 뽑아 고치기
+- **진행 사항**: venv에 pdfplumber 0.11.11 설치(추출용, pipeline 요구사항에는 안 넣음). 원본 PDF(SHA-256 987f1ccb…)의 1~20쪽을 `extract_text(x_tolerance=1)`로 다시 추출, 21쪽(발행인·편집위원 이름) 계속 제외. yaml 제목·note, 파일 머리 수정 뒤 `regulation_docs`로 index 행 재생성. 검색 10문제 재시험(사용자 실행) 9/9/9 유지. 커밋 push, PR에 답글
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `data/regulations/files/kr_mfds_residual_solvent_guideline.txt` | 수정 | PyMuPDF 추출, 36,428바이트, 한글 글자당 공백 0.09 | pdfplumber 추출, 38,870바이트, 공백 0.36, 표 2 한 줄에 한 행, 깨진 글자 0 |
+| `data/regulations/regulation_sources.yaml` | 수정 | 제목 "2015.10", note "PyMuPDF" | 제목 "표지 2015.10·개정 승인 2015.12", note에 pdfplumber 교체와 "수치는 ich_q3c_r8 우선" |
+| `data/regulations/regulation_index.csv` | 수정 | 36428 / caa1246b… | 38870 / 57ec4db8…, 제목 같이 바뀜 |
+| `embedding_draft/add_doc_test.py` (로컬, 커밋 안 함) | 수정 | `--pdf`는 PDF만 | txt도 받음, 기본 제목 날짜 수정 |
+
+```diff
+# kr_mfds_residual_solvent_guideline.txt 머리
+- 출처: …, 2015. 10. (표지)
++ 출처: …, 표지 2015. 10. · 개정 승인 2015. 12.
++ 주의: 2015년판이라 지금 ICH Q3C(R8)와 분류·값이 다른 용매가 있음 (…). 수치는 ich_q3c_r8 우선, 이 파일은 한국어 검색·용어용
+- 추출 방법: 2026-12-08, PyMuPDF로 PDF 글자를 그대로 추출 (…)
++ 추출 방법: 2026-12-09, pdfplumber 0.11.11로 쪽마다 page.extract_text(x_tolerance=1) (…, PR #101 리뷰)
+```
+
+`git diff --stat e2bb111 697d734`: 3 files changed, 487 insertions(+), 780 deletions(-)
+
+- **비고**: 채윤 승인 대기. PR 본문 추출 방법 문구도 pdfplumber로 고침(사용자 확인). 로컬 청크 시험에서 띄어쓰기가 살아난 목차 줄이 따로 덩어리가 됨(로컬 chunker 문제, PR 파일과 무관)
+
+
+## 2026-12-09 — pipeline #102 승인, #88 머지
+
+- **브랜치**: pipeline `main` (#88 squash 머지), #102 `fix/98-alias-review-r3`(채윤, 리뷰만)
+- **버전**: pipeline main 기준 `f27c596` → 결과 `2bba24d`
+- **요청 내용**: #102 충돌 해결책·승인 코멘트 초안 → 초안대로 승인, #88 머지
+- **진행 사항**: #102를 PR 브랜치에서 `match`·`sartan_mart`로 다시 돌려 숫자 확인(117→116곳, 4군 60→59, S0011 -10→0), S1803 EDQM CEP 4건이 S1641에 따라오는 것 확인, 열린 PR 9개와 시험 병합(#88만 `tests/test_dmf_fda_match.py` 끝 충돌, 둘 다 남기면 시험 15개 통과). #102 승인(APPROVE) 남김. #88은 승인·충돌 없음 확인 뒤 head 11a5602 고정으로 squash 머지 → 2bba24d
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| pipeline main | 머지 | `f27c596` | `2bba24d` (#88: 국내 공장 25곳 영문명으로 EU 인증·수입경보 대조) |
+
+- **비고**: 머지 뒤 main과 충돌하는 열린 PR: #102(시험 파일 끝, 채윤 rebase 때 둘 다 남기기), #93(`sartan_mart.py`, 채윤), #87(README, 한주). 로컬 pipeline 폴더는 아직 f27c596
+
+
+## 2026-12-09 — pipeline #87 리뷰 반영과 main 충돌 해결
+
+- **브랜치**: pipeline `feat/76-nitrosamine-events`
+- **버전**: 기준 `c187c9b` → 결과 `52f822e`(리뷰 반영) → `f36b06d`(origin/main 2bba24d 병합)
+- **요청 내용**: #87 채윤 리뷰(판정 주체 표기, 판정 값 검사) 반영, #88 머지로 생긴 README 충돌 해결, 테스트 결과 올리기
+- **진행 사항**: 리뷰 반영 커밋, origin/main 병합(README 한 줄 충돌, #88 줄 위·#87 줄 아래로 둘 다 남김), pytest 120 통과·1 실패(test_site_registry, main에서도 실패), 로컬 pipeline에서 match→sartan_mart 실행(117곳, 니트로사민 사건 공장 8곳). push, PR 본문 5번째 줄 수정, 결과 코멘트. 로컬 pipeline 폴더는 main 2bba24d로 되돌리고 데이터 다시 만듦
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `README.md` | 수정 | 니트로사민 줄 "사람 확인 판정" | "Claude 검수 초안, 사람 미확인", #88 `domestic_name_en.csv` 줄 아래에 둠 |
+| `src/transform/sartan_mart.py` | 수정 | 판정 값 검사 없음, 주석·meta "사람" | `NITRO_VERDICTS` 밖 값이면 sys.exit, 주석·docstring·meta "Claude 검수 초안, 사람 미확인" |
+| `tests/test_sartan_mart.py` | 수정 | (없음) | `test_nitrosamine_unknown_verdict_stops` 추가 |
+
+```diff
+# src/transform/sartan_mart.py
++NITRO_VERDICTS = {"맞음", "회사", "아님", "미확정"}
++    bad = sorted(set(ln["검수_판정"]) - NITRO_VERDICTS)
++    if bad:
++        sys.exit(f"[니트로사민] 알 수 없는 검수_판정 값 (맞음·회사·아님·미확정만): {bad}")
+```
+
+`git diff --stat c187c9b 52f822e`: 3 files changed, 21 insertions(+), 4 deletions(-)
+
+- **비고**: 74건 판정은 사용자 확인 중(판정이 바뀌면 표기 다시 고침). PR MERGEABLE(CLEAN), 채윤 재리뷰 대기
