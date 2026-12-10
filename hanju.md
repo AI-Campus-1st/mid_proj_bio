@@ -2637,3 +2637,195 @@
 `git diff --stat f36b06d 34c6318`: 3 files changed, 77 insertions(+), 77 deletions(-)
 
 - **비고**: PR MERGEABLE(CLEAN), 채윤 재리뷰 대기
+
+## 2026-12-09 — 식약처 GMP 실사 지적 사항을 사르탄 공장에 붙임 (pipeline #112, #111)
+
+- **브랜치**: pipeline `feat/111-mfds-findings-mart`
+- **버전**: 기준 `45b4598` → 결과 `5796f8f` (squash 머지)
+- **요청 내용**: #94 지적 사항 CSV를 사르탄 목록에 연결
+- **진행 사항**: `sartan_mart`가 `data/manual/mfds_gmp_findings_*.csv`를 읽어 공장마다 `mfds_gmp_findings`(실사 결과별 지적 목록)를 붙임. 같은 내용의 결과 파일은 하나만 남김. 점수·등급은 그대로
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `data/manual/mfds_gmp_findings_20261208.csv` | 수정 | 기존 지적 행 | +11 −0 (행 추가) |
+| `src/transform/sartan_mart.py` | 수정 | 식약처 실사는 '실사 받음'까지 | `mfds_gmp_findings` 필드 (+89 −8) |
+| `tests/test_sartan_mart.py` | 수정 | — | 지적 묶기·중복 제거 테스트 (+69 −2) |
+
+- **비고**: 화면 표시는 별도 PR
+
+## 2026-12-09 — 확인 1군에 5년 안 FDA 경고 서한 추가 (pipeline #115, be #36, fe #29, #95)
+
+- **브랜치**: pipeline `fix/95-priority-wl`, be·fe `fix/95-grade-meaning`
+- **버전**: pipeline `1f7e5bf` → `ee29aaa`, be `fc4f468` → `948c819`, fe `0d7060d` → `632a72c`
+- **요청 내용**: 바뀐 것 C-WL('지금 확인')과 1군 기준을 맞춤
+- **진행 사항**: 1군 조건에 `warning_letter_within_5y` 추가, be·fe 1군 설명 문구를 같게 바꿈. 116곳 등급 결과는 그대로
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| pipeline `rules/next_actions.yaml` | 수정 | 1군: OAI 5년·수입경보·EU 부적합 | + 5년 안 경고 서한 (+4 −2) |
+| pipeline `src/transform/sartan_mart.py` | 수정 | `na_sig`에 경고 서한 없음 | `warning_letter_within_5y` 1줄 |
+| pipeline `tests/test_sartan_mart.py` | 수정 | — | 경고 서한만 있어도 1군 (+11) |
+| be `app/llm.py`, fe `src/pages/SartanPage.tsx` | 수정 | 1군 설명 | 경고 서한 포함 문구 |
+
+```diff
+-    1: "중대 신호 (최근 5년 OAI·수입경보 66-40·EU 부적합)",
++    1: "중대 신호 (최근 5년 OAI·경고 서한, 수입경보 66-40, EU 부적합)",
+```
+
+## 2026-12-09 — be 공장 실시간 조회 API (be #37, be#26)
+
+- **브랜치**: be `feat/26-live-check`
+- **버전**: 기준 `948c819` → 결과 `1663dfd`
+- **요청 내용**: 멘토링 5/8, 마지막 수집 뒤 생긴 기록을 공장 열 때 확인
+- **진행 사항**: `GET /api/sartan/sites/{site_id}/live`. FDA 수입경보 66-40 Red List만 그 자리에서 다시 읽어 보유 데이터에 없는 게시·해제를 참고로 돌려줌. 8초 제한, 실패하면 `status: "error"` (우회 없음)
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `app/live.py` | 추가 | (없음) | Red List 조회·비교 (+146) |
+| `app/api/sartan.py` | 수정 | — | `/live` 라우트 (+10 −1) |
+| `tests/test_live.py` | 추가 | (없음) | 7개, 네트워크 없이 (+105) |
+| `README.md` | 수정 | — | API 표 1줄 |
+
+## 2026-12-09 — 수집일별 스냅샷과 정기 수집 기록 화면 (pipeline #120, be #38, fe #30, #91)
+
+- **브랜치**: pipeline `feat/91-snapshot`, be·fe `feat/91-collection-log`
+- **버전**: pipeline `c09c61e` → `5e4fb10`, be `948c819` → `870a610`, fe `632a72c` → `e11b70f`
+- **요청 내용**: #91 주 단위 수집 결과를 스냅샷으로 보관하고 지난 수집 대비 바뀐 것을 화면에
+- **진행 사항**: `run_all --snapshot`, `src/snapshot.py save/diff`, `collection_log.csv`·`first_seen.json`. be는 `sartan_collection_log.json`을 그대로 돌려주는 API, fe는 머리말 '정기 수집 기록' 화면
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| pipeline `src/snapshot.py` | 추가 | (없음) | 스냅샷 보관·비교 (+400) |
+| pipeline `src/run_all.py`, `README.md` | 수정 | — | `--snapshot` 단계 (+23 −7, +3 −1) |
+| pipeline `tests/test_snapshot.py` | 추가 | (없음) | +122 |
+| be `app/sartan_store.py`, `app/api/sartan.py`, `tests/test_sartan.py`, `README.md` | 수정 | — | `GET /api/sartan/collection-log` (+13, +6, +15, +1) |
+| fe `src/pages/CollectionLogPage.tsx`, `src/api/collectionLog.ts` | 추가 | (없음) | 수집 일지 화면 (+185, +55) |
+| fe `src/App.tsx`, `src/styles.css` | 수정 | — | 머리말 버튼 (+11 −4, +14) |
+
+## 2026-12-10 — 사람이 받는 자료 12/09 (pipeline #121, #91)
+
+- **브랜치**: pipeline `data/91-manual-sources-20261209`
+- **버전**: 기준 `c09c61e` → 결과 `875ec7f`
+- **요청 내용**: 1회차 주간 수집 날짜에 맞춰 수작업 자료도 다시 받음
+- **진행 사항**: EU GMP 인증서(새 1건, 사르탄 공장 아님), FDA DECRS(담당자 이름·이메일·대리인·DUNS 열 제외), EDQM CEP 다시 받음. 사르탄 결과 변화 없음
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `data/raw/eudragmdp_gmpc_20261209.csv` | 추가 | 12/07 파일 | 12/07 + 새 1건 (11,305행) |
+| `data/raw/decrs_establishments_20261209.csv` | 추가 | 11/25 파일 | 10,489행, 7개 열 (개인정보 열 제외) |
+| `data/raw/edqm_cep_search_20261209.csv` + txt 7개 | 추가 | 11/30 | 254건 |
+| `data/manual/regulatory_signals.csv` | 수정 | 246행 | 246행 (EDQM 확인일 209건, 설명 5건만 바뀜) |
+
+## 2026-12-10 — 스냅샷 비교 넓히기와 회차별 상세 보기 (pipeline #122, fe #31, #91)
+
+- **브랜치**: pipeline `feat/91-snapshot-detail`, fe `feat/91-collection-log-detail`
+- **버전**: pipeline `875ec7f` → `6157b44`, fe `e11b70f` → `7faff7f`
+- **요청 내용**: 12/09 전후 비교가 0건으로 나와 실제 변화(DMF 추가, FDA 연결 근거·주소)를 잡게
+- **진행 사항**: DMF 추가·삭제(`DMF|<번호>`), 공장 값에 `match_basis`·`fda_address`, 다시 만든 스냅샷 표시(`--note --commit`), 회차별 `changes`. fe는 일지 표 안에서 '상세 보기'로 펼침
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| pipeline `src/snapshot.py` | 수정 | 기록·공장 값 9개 비교 | DMF 추가·삭제, 값 11개, note·commit (+41 −9) |
+| pipeline `tests/test_snapshot.py` | 수정 | — | 테스트 3개 (+40) |
+| fe `src/pages/CollectionLogPage.tsx` | 수정 | 표 아래 '가장 최근 바뀐 것' 카드 | 행마다 '상세 보기 ▾' (+53 −31) |
+| fe `src/api/collectionLog.ts`, `src/styles.css` | 수정 | — | +2, +5 |
+
+## 2026-12-10 — 첫 정기 스냅샷 데이터 (pipeline #124, #91)
+
+- **브랜치**: pipeline `data/91-first-snapshot-20261210`
+- **버전**: 기준 `6157b44` → 결과 `29449ee`
+- **요청 내용**: #122 머지 뒤 첫 스냅샷을 저장소에 올림
+- **진행 사항**: 12/09 수집 전(main `2922e67`)으로 기준점 2026-12-08을 다시 만들고, 2026-12-10과 비교. 새로 생김 1(S0098 DMF 3595-1-ND(B)), 값 바뀜 2
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `data/snapshots/2026-12-08/{manifest,sartan_sites}.json` | 추가 | (없음) | 116곳, 기록 447건 |
+| `data/snapshots/2026-12-10/{changes.json,changes.md,manifest.json,sartan_sites.json}` | 추가 | (없음) | 116곳, 바뀐 것 3건 |
+| `data/snapshots/collection_log.csv` | 추가 | (없음) | 헤더 + 2행 |
+| `data/snapshots/first_seen.json` | 추가 | (없음) | +456줄 |
+
+## 2026-12-10 — 스냅샷 리뷰 반영 main 직접 push (pipeline `cc076fe`, fe `3f83643`, #91)
+
+- **브랜치**: pipeline·fe `main` (사용자 지시 "main에 바로 push", 이번 한 번)
+- **버전**: pipeline `29449ee` → `cc076fe`, fe `7faff7f` → `3f83643`
+- **요청 내용**: #122·#31 리뷰의 작은 의견 반영
+- **진행 사항**: DMF 당일 등록분을 '지난 수집 이후'로(`>=`), manifest `raw_files`는 git 추적 파일만, 테스트가 실제 `data/snapshots`를 덮어쓰지 않게(`SNAP_DIR`을 실행 때 읽음). fe 빈 상세 문구를 리뷰 문구로
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| pipeline `src/snapshot.py` | 수정 | DMF `d > 기준일`, raw 전체 | `d >= 기준일`, `_git_tracked()` (+29 −10) |
+| pipeline `tests/test_snapshot.py` | 수정 | — | 당일 등록, 추적 파일만 (+17 −4) |
+| fe `src/pages/CollectionLogPage.tsx` | 수정 | 빈 상세 문구 | 리뷰 문구 |
+
+```diff
+-      {changes.length === 0 ? <p className="muted">지난 수집 이후 바뀐 것이 없습니다.</p> : (
++      {changes.length === 0 ? <p className="muted">이번 비교에서 바뀐 기록 0건 (수집한 출처 기준)</p> : (
+```
+
+- **비고**: #91에 main 직접 push 안내 댓글(초안 `issue91_nits_comment_draft.md`)은 아직 안 올림
+
+## 2026-12-10 — 같은 스냅샷 비교를 다시 돌리면 changes.json 시각 유지 (pipeline #128, #91)
+
+- **브랜치**: pipeline `fix/91-snapshot-diff-stable-time`
+- **버전**: 기준 `79f6f0b` → 결과 `5ac98e5`
+- **요청 내용**: 정제를 다시 돌려도 git에 '수정됨'이 남지 않게
+- **진행 사항**: `diff()`가 결과가 같으면 예전 `generated_at`을 그대로 씀
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `src/snapshot.py` | 수정 | 매번 새 `generated_at` | 결과가 같으면 예전 시각 (+5) |
+| `tests/test_snapshot.py` | 수정 | — | `test_rerunning_same_diff_keeps_generated_at` (+17) |
+
+- **비고**: 로컬 pipeline에서 파마코스텍 CSV 되돌림, processed는 main으로 다시 만듦 (저장소 변경 없음). be·fe docker 다시 빌드, 8080에서 collection-log 200 확인
+
+## 2026-12-10 — 리뷰·이슈 답변 (pipeline #126·#129 승인, #127·#91 댓글)
+
+- **브랜치**: 없음 (파일 변경 없음, GitHub 리뷰·댓글만)
+- **버전**: pipeline main `5ac98e5` ~ `f749a89`
+- **진행 사항**
+  - #126 (ZHEN 표기): 재현 확인 후 승인, 작은 의견 2개 (ZHENJIANG 불필요, LISHIZHEN 추가)
+  - #127 이슈: 사르탄 공장ID만 보면 5곳, 묶음 전체면 12곳 → 댓글
+  - #129: 1차 COMMENTED (M05는 사르탄 DMF 공장ID 근거로 판단 제안) → `bbed25a` 반영 확인 후 승인. 근거 바뀐 곳 12곳, M05 빠진 곳 S0098·S0323, 등급·점수·순위·FEI 0곳
+  - #91: 채윤 님 질문 2가지 답변 (기준일, 매주 올리는 방식)
+- **비고**: `test_site_registry.py::test_rerun_keeps_numbers`는 main에서도 실패 (원인 미확인). #129 머지 뒤 fe `match_basis_from` 표시 예정
+
+## 2026-12-10 — 자료 기준일을 자동 수집 원본 수집일 중 가장 이른 날로 (pipeline #131, #91)
+
+- **브랜치**: pipeline `feat/91-snapshot-date-from-sources`
+- **버전**: 기준 `5136edf` → 결과 `57db209` (PR #131, 채윤 님 승인 대기)
+- **요청 내용**: #91 합의대로 `snapshot_date`를 yaml 고정값 대신 원본 날짜로. 날짜가 어긋나면 이전 데이터 수집일(가장 이른 날)
+- **진행 사항**: yaml에는 출처 목록만, `sartan_mart.snapshot_date()`가 가장 이른 수집일을 고름. main 대비 기준일 2026-11-25 → 2026-12-09, 등급·점수·순위·할 일·M 항목 0곳, `years_since_last` 27곳 0.1년씩
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `rules/sartan_scoring.yaml` | 수정 | `snapshot_date: "2026-11-25"` | `snapshot_date_from: [dmf, fda_inspections, fda_citations, fda_compliance, import_alert]` |
+| `src/transform/sartan_mart.py` | 수정 | yaml 날짜 그대로 | `snapshot_date()` 가장 이른 수집일, 수입경보 설명의 '기준 스냅샷(2026-11-25)' 문장 삭제 (+13 −4) |
+| `tests/test_snapshot_date.py` | 추가 | (없음) | 테스트 4개 (+29) |
+
+```diff
+# rules/sartan_scoring.yaml
+- snapshot_date: "2026-11-25"     # 경과 연수 계산 기준일 (수집일. 실행일이 아니라 같은 입력에 같은 결과)
++ snapshot_date_from: [dmf, fda_inspections, fda_citations, fda_compliance, import_alert]
+```
+
+- **비고**: pytest 183 passed, 1 failed(위 기존 실패). 12/14 정기 수집 전 머지 필요
