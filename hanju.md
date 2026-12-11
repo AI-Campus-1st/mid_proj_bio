@@ -3049,3 +3049,97 @@
 - `git diff --stat`: 5 files changed, 102 insertions(+), 28 deletions(-)
 - 산출물 비교 (`sartan_sites.json`, 기준일 2026-12-09): 군 1군 4 · 2군 27 · 3군 9 · 4군 71 그대로, meta 변화 없음, 공장 칸 중 `actions`만 바뀜 (quote 추가, A02 9·A05 1·A10 12·A13 38곳 basis 1개 추가), 한 공장 안 같은 인용 반복 0, regulations 15 → 16
 - **비고**: pytest 197 passed. 규칙 변경이라 채윤 님 승인 후 머지. be(초안이 quote 사용)는 다음 PR, 식약처 '중요' 지적 할 일은 별도 이슈
+
+## 2026-12-11 — be #46 구현 (할 일 quote 인용, 수입경보 등재일, 확인 우선군 문구, 출처 이름, 5절 제목) → be PR #47
+
+- **브랜치**: be `feat/46-action-quote-in-drafts` (scratchpad `wt/be46`에서 작업)
+- **버전**: 기준 be main `e8f4e8d` → 결과 `28da855` (push, PR AI-Campus-1st/final_ptj_bio_be#47)
+- **요청 내용**: be #46 구현하고 내용·결과 정리, before/after 비교. 5절 제목은 pipeline #146에서 정한 문구 그대로
+- **진행 사항**: `app/llm.py` 수정, 테스트 7개 추가 (pytest 56 passed, 2 skipped). 7곳 × 보고서·질의서 14개로 템플릿·LLM(gpt-4.1-mini) before/after 측정. 같은 날 pipeline #147·#148 이슈 열기, #146·be #46 댓글
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `app/llm.py` | 수정 | 할 일 FACTS에 quote 없음, 템플릿은 첫 하이라이트 인용, "확인 등급", 수입경보 `list_published`·`review_note` 그대로, GRADE_MEANING·SOURCE_LABELS 옛 값, 5절 '놓쳤을 수 있는 것' | 할 일 quote 넘김·그대로 인용 지시·템플릿 quote 사용, `off_quote`·`repeated` 검사, 순서 유지 지시, '이 공장 등재일'·'목록 확인일', 검수 메모 제외, fe와 같은 GRADE_MEANING, 출처 3개 이름, "확인 우선 N군", 5절 '군 분류만으로 판단하기 어려운 공장' |
+| `tests/test_sartan.py` | 수정 | 49개 | 56개 (quote 인용·fallback·off_quote·순서·수입경보 FACTS·확인 우선군·출처 이름) |
+
+```
+ app/llm.py           | 114 +++++++++++++++++++++++++++++++-------------
+ tests/test_sartan.py |  99 +++++++++++++++++++++++++++++++++++++++++++-
+```
+
+| 지표 (초안 14개) | LLM before | LLM after |
+|---|---|---|
+| 할 일 quote 그대로 인용 | 40/68 | 68/68 |
+| 할 일과 다른 인용 | 64 | 0 |
+| 같은 문장 반복 | 5 | 0 |
+| 원문에 없음·ID 잘못 | 5 | 0 |
+
+- **비고**: 한 번씩만 생성, 수입경보 날짜 오독은 before에서 재현 안 됨(테스트로 확인). 5절 설명 문장은 항목 없는 공장에서 어색 → #146에서 같이 정함. 로컬 초안 `be46_result_draft.md`·`pr_be46_draft.md`는 커밋하지 않음
+
+## 2026-12-11 — be PR #47 5절 제목을 pipeline #146 최종 문구로 + user flow v4.1
+
+- **브랜치**: be `feat/46-action-quote-in-drafts`
+- **버전**: be `28da855` → `27b752f` (push, PR #47 본문 8번·못 본 것 수정). user flow는 로컬 초안만
+- **요청 내용**: 지금 파일 기준으로 user flow 최신화, be #47을 #146 최종 이름으로 고쳐 push
+- **진행 사항**: 채윤 님이 #146 이름을 '추가 확인 필요 사항'으로 다시 정하고 fe #52 머지 → be 보고서 5절도 맞춤. user flow 초안 v4.1 (fe `98db125` 기준, 반영됨·리뷰 중·승인 대기 표시, 10장 7번 닫음)
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| be `app/llm.py` | 수정 | 5절 '군 분류만으로 판단하기 어려운 공장', 설명 "…함께 볼 사항이 있는 공장입니다", 항목 없음 "규칙으로 찾은 항목 없음" | '추가 확인 필요 사항', fe와 같은 설명 "…있는지 규칙으로 찾은 것입니다", "규칙으로 찾은 항목 없음 (확인할 것이 없다는 뜻은 아닙니다)" |
+| be `tests/test_sartan.py` | 수정 | 5절 제목 검사 옛 이름 | 새 이름 (pytest 56 passed) |
+| `user_flow_draft.md` (로컬, 커밋 안 함) | 수정 | v4 (264줄) | v4.1 (278줄) |
+
+- **비고**: be #47 리뷰 대기. user flow는 pjt에 아직 안 올림
+
+## 2026-12-11 — pipeline PR #149 리뷰: 옛 이름 두 곳 고쳐 push, 승인 / ptj #12 user flow 초안 댓글
+
+- **브랜치**: pipeline `docs/146-extra-check-naming` (채윤 님 PR #149, scratchpad `wt/p149`)
+- **버전**: PR 브랜치 → 결과 `78b6254` (push), PR #149 승인. ptj #12에 user flow v4.1 댓글
+- **요청 내용**: #149 확인 → 직접 고치고 승인 댓글
+- **진행 사항**: 규칙·계산 그대로, CONTRIBUTING에 해당 문구 없음 확인. 옛 이름 두 곳 수정
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `README.md` | 수정 | …할 일·놓쳤을 수 있는 것 계산 | …할 일·추가 확인 필요 사항 계산 |
+| `rules/missed_checks.yaml` | 수정 (주석) | "놓쳤을 수 있음", "확인" 쪽으로만 | "빠졌을 수 있음", "직접 확인" 쪽으로만 |
+
+- **비고**: yaml 읽힘 확인. match_rules.yaml·테스트 주석·사례집은 그대로. 머지는 채윤 님
+
+## 2026-12-11 — be PR #47 머지
+
+- **브랜치**: be `feat/46-action-quote-in-drafts` → main
+- **버전**: be main `e8f4e8d` → `b2f6387` (squash 머지, be #46 닫힘)
+- **요청 내용**: 채윤 님 승인 뒤 머지
+- **진행 사항**: 채윤 님 확인 — 템플릿 초안 222개 인용 738건 문제 0건, GRADE_MEANING·5절 문구 fe와 같음. 남은 참고: A12 문구는 pipeline #147과 같이, requirements P-04를 이번 결과로 갱신
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| be `app/llm.py`, `tests/test_sartan.py` | 수정 | main `e8f4e8d` | #47 두 커밋(`28da855`, `27b752f`) 내용 그대로 |
+
+- **비고**: PR 브랜치는 지우지 않음. 로컬 be 체크아웃·docker는 아직 옛 main
+
+## 2026-12-11 — requirements P-04 갱신 / pipeline PR #150 S13 문구
+
+- **브랜치**: pipeline `fix/s13-eu-cert-3y` (scratchpad `wt/ps13`), requirements는 로컬 초안
+- **버전**: pipeline 기준 `79e5369` → `919ee63` (push, PR AI-Campus-1st/final_ptj_bio_pipeline#150)
+- **요청 내용**: requirements P-04를 be #47 결과로 갱신, S13 "최근 2년" → "최근 3년" PR
+- **진행 사항**: P-04 달성으로 바꾸고 LLM-08 ✅. S13 문구를 EU 인증서 파일 범위(실사 종료일 기준 최근 3년)에 맞춤
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `requirements_draft.md` (로컬) | 수정 | P-04 80~88% 미달, LLM-08 ⬜ | P-04 LLM 14/14(적용 전 12/14)·템플릿 222개 0건 달성, LLM-08 ✅ |
+| pipeline `rules/sartan_scoring.yaml` | 수정 | S13 "최근 2년 내 발급된 EU GMP 인증서가 있다." | "최근 3년 내 실사(실사 종료일 기준)로 발급된 EU GMP 인증서가 있다." |
+| pipeline `src/transform/evidence.py` | 수정 (주석) | 최근 2년 발급분 | 실사 종료일 기준 최근 3년분 |
+
+- **비고**: 조건·점수·version 그대로, S13 공장 28곳 이유 문장만 바뀜. pytest 186 passed / 7 failed(원자료 없는 작업 폴더, main도 같음). 규칙 파일이라 채윤 님 승인 후 머지
+
