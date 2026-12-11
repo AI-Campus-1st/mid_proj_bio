@@ -2996,3 +2996,56 @@
 | 로컬 초안 | 추가 | (없음) | `llm123_compare_draft.md`, `issue_quote_pairs_draft.md`, `pr139_review_draft.md` (커밋 안 함) |
 
 - **비고**: ① 재시도는 120건 중 0회 발생해 효과 미확인(가짜 응답 시험만 통과). 짝 표 A02(CAPA)는 basis가 변경 관리 조항뿐이라 맞는 문장 없음 — 채윤 님 확인 필요. 짝 표는 Claude가 고른 초안
+
+## 2026-12-11 — #141·#143 리뷰, #142 짝 표 확정, requirements 초안, 수집일 점검
+
+- **브랜치**: `claude/dmf-fda-pii-removal-14bf97` (이 저장소 파일 변경 없음)
+- **버전**: 기준 `2569775`, 미커밋. pipeline main `76002d0`(#141) → `5eaf08c`(#143) 기준
+- **요청 내용**: pipeline PR #141·#143 확인·리뷰, #142 채윤 님 짝 표 의견 원문 대조와 답글, pjt #11 requirements.md 내용 채우기, 공급사 제출 자료 저장 비교, T-04·P-04·P-06 의견, 출처별 수집일 점검
+- **진행 사항**
+  - pipeline #141 승인 (N1·G3, 새로 L1 된 17곳 분류). 테스트 실패 원인을 zip으로 잘못 적음 → 실제는 `data/processed` 없음 (정정 답글은 사용자 판단으로 안 올림)
+  - pipeline #143 (M08 식약처 지적 등급 비공개): main과 빌드 비교 후 수정 요청 (`grade != 1` → `grade == 4`, priority가 처음 맞는 군이라 '중요'가 군을 바꾸는 건 4군뿐) → 반영 확인 후 승인, main 합쳐 pytest 195 passed
+  - #142: 채윤 님 제안 4곳을 ICH Q7 원문 PDF·발췌·#141 반영 빌드로 대조 → A02 2.22 4번, A05 2.50, A10 식약처 '하.', A13 16.11 확정 댓글. '같이 정할 것'(basis_query 삭제, '중요' 지적 할 일 별도 이슈, #143 뒤 시작) 댓글
+  - requirements 초안(로컬): 요구사항 52개·성능 P-01~09·사례 T-01~08. REEVAL-06은 '결론에 붙여 저장'으로 결정(스키마라 채윤 님 승인 필요), T-04는 'LLM 실패 시 템플릿으로 대신 + 60초 제한'으로 결정
+  - 출처별 수집일 점검: 행정처분·식약처 실사 지적·니트로사민 날짜가 `meta.source_dates`에 없음 확인 → 채윤 님 pipeline #144가 화면 출처 줄 날짜를 이미 넣어서 수집일 PR 초안은 보류. 니트로사민·행정처분 새 수집 자료 없음 확인
+
+### 원본 대비 변경사항
+
+| 대상 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| pipeline PR #141 | 리뷰 | 리뷰 없음 | 승인 |
+| pipeline PR #143 | 리뷰 | 리뷰 없음 | 수정 요청 → 승인 (12/11 머지) |
+| pipeline 이슈 #142 | 댓글 | 채윤 님 짝 표 의견 | 확정안 댓글 + 정할 것 답 댓글 (채윤 님 동의) |
+| 로컬 초안 | 추가 | (없음) | `requirements_draft.md`, `pr141_review_draft.md`, `pr141_reply_draft.md`, `pr143_review_draft.md`, `pr143_approve_draft.md`, `issue142_reply_draft.md`, `issue142_decisions_draft.md`, `pr_source_dates_draft.md` (커밋 안 함) |
+
+- **비고**: requirements.md는 pjt에 아직 안 올림. 남은 정할 것: P-04·P-06 반영, P-09 사용자 테스트. fe PR #39(GRADE_MEANING) 승인 안 함
+
+
+## 2026-12-11 — #142 할 일마다 인용할 규정 문장 (pipeline PR #145)
+
+- **브랜치**: pipeline `feat/142-action-quote-pairs` (이 저장소는 기록만)
+- **버전**: pipeline 기준 main `5eaf08c` → 결과 `7105c83`, PR #145
+- **요청 내용**: #142 구현 시작, 커밋·push
+- **진행 사항**: 확정 짝 표대로 할 일 13개에 quote, 발췌 2개를 원문 PDF에서 옮김(줄 단위 대조), 빌드 때 quote 검사, 테스트 2개. main과 같은 원본으로 빌드해 비교
+
+### 원본 대비 변경사항
+
+| 파일 (pipeline) | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `rules/next_actions.yaml` | 수정 | 할 일마다 `basis_query`(검색 질의) | `quote: {id, text}` 12개, `basis_query` 삭제 |
+| `rules/sartan_scoring.yaml` | 수정 | A02·A05 `[ICH_Q7_13]`, A10·A13 `[ICH_Q7_7.1]` | A02 `+ICH_Q7_2.2`, A05 `+ICH_Q7_2.5`, A10 `+MFDS_GMP_SUPPLIER`, A13 `+ICH_Q7_16`, N01 quote |
+| `rules/regulations_collected.json` | 수정 | 발췌 15개, 2.22 4번 '…' | 16개 (`ICH_Q7_2.5` 추가), 2.22 4번 채움 |
+| `src/transform/sartan_mart.py` | 수정 | actions에 quote 없음 | `actions[].quote`, `action_quote_errors()` (근거·원문·중복 틀리면 멈춤) |
+| `tests/test_sartan_mart.py` | 수정 | - | 테스트 2개 |
+
+```diff
+# src/transform/sartan_mart.py
+-                        "source": "next_actions.yaml"})
++                        "quote": a.get("quote"), "source": "next_actions.yaml"})
++    if errs := action_quote_errors(na_cfg, cfg, regs):   # 할 일 인용 문장 (#142)
++        sys.exit("[할 일 quote] " + "; ".join(errs))
+```
+
+- `git diff --stat`: 5 files changed, 102 insertions(+), 28 deletions(-)
+- 산출물 비교 (`sartan_sites.json`, 기준일 2026-12-09): 군 1군 4 · 2군 27 · 3군 9 · 4군 71 그대로, meta 변화 없음, 공장 칸 중 `actions`만 바뀜 (quote 추가, A02 9·A05 1·A10 12·A13 38곳 basis 1개 추가), 한 공장 안 같은 인용 반복 0, regulations 15 → 16
+- **비고**: pytest 197 passed. 규칙 변경이라 채윤 님 승인 후 머지. be(초안이 quote 사용)는 다음 PR, 식약처 '중요' 지적 할 일은 별도 이슈
