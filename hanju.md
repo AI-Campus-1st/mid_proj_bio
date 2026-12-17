@@ -3143,3 +3143,1744 @@
 
 - **비고**: 조건·점수·version 그대로, S13 공장 28곳 이유 문장만 바뀜. pytest 186 passed / 7 failed(원자료 없는 작업 폴더, main도 같음). 규칙 파일이라 채윤 님 승인 후 머지
 
+## 2026-12-11 — P-06 측정, pjt PR #41 (requirements.md) / 행정처분 정기 수집 이슈·PR 초안
+
+- **브랜치**: pjt `docs/11-requirements` (scratchpad `wt/preq`), pipeline 행정처분은 scratchpad `wt/padmin2` (미커밋)
+- **버전**: pjt main → 결과 `d28c4c5` (push, PR AI-Campus-1st/final_pjt_bio_ptj#41, Closes #11). pipeline 기준 `7215c3d`
+- **요청 내용**: 행정처분 정기 수집 PR (이슈·PR 올리고 리뷰 요청, 원본 CSV 커밋 안 함), P-06 측정 후 바로 pjt PR
+- **진행 사항**: 8080 화면에서 111곳 상세를 모두 열어 '확인한 출처와 범위' 표 수집일을 셈. 행정처분 작업을 최신 main으로 옮겨 시험하고 이슈·PR 초안 작성 (확인 대기)
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| pjt `docs/requirements.md` | 추가 | (없음) | 요구사항·Won't·성능 목표 P-01~P-09·상황 T-01~T-08·정할 것 (155줄) |
+| `requirements_draft.md` (로컬) | 수정 | P-06 측정 전 | P-06 100% (888/888행, 출처 줄 12/12), 정할 것에 CEP·경고 서한 수집일 불일치 |
+| `pr_admin_regular_collect_draft.md` (로컬) | 수정 | PR 초안만, 기준 `5eaf08c` | 이슈 초안 추가, 기준 `7215c3d`, 원본 CSV 커밋 안 함, be·fe는 처분 목록을 읽지 않음 |
+
+- **비고**: 행정처분 시험 189 passed / 7 failed (원자료 없는 작업 폴더, main도 같은 7개), 새 시험 3개 통과. 이슈·PR은 아직 안 올림. CEP·경고 서한 출처 설명 날짜 고정은 pipeline 정리 필요
+
+## 2026-12-11 — pipeline 이슈 #151·PR #152 식약처 행정처분 정기 수집
+
+- **브랜치**: pipeline `feat/151-mfds-admin-regular-collect` (scratchpad `wt/padmin2`)
+- **버전**: 기준 `7215c3d` → 결과 `411e2b2` (push, PR AI-Campus-1st/final_ptj_bio_pipeline#152, Closes #151, 리뷰어 채윤)
+- **요청 내용**: 초안대로 이슈·PR 올리기
+- **진행 사항**: 이슈 #151(라벨 data) 열고 그 번호로 브랜치·커밋·PR. 12/11 원본 CSV는 커밋 안 함
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `src/run_all.py` | 수정 | 수집 단계 4개 | 행정처분 단계 추가 (키 없으면 시작 전 멈춤) |
+| `src/extract/mfds_admin_fetch.py` | 수정 | 수집 때 공장 대조 | `--raw-only`, 빠진 칸 경고 |
+| `src/transform/sartan_mart.py` | 수정 | 위반 내용 칸 없으면 AttributeError | 지난 파일에서 이어 붙임, `violation_collected` 추가, 없으면 null |
+| `README.md`, `tests/` 2개 | 수정 | - | 수집 설명·단계 순서·시험 3개 추가 |
+
+- **비고**: git diff --stat 6 files, +109 −11. 시험 189 passed / 7 failed (원자료 없는 폴더, main과 같음). 12/14 정기 수집 전 머지 필요
+
+## 2026-12-11 — pipeline PR #150 머지
+
+- **브랜치**: pipeline `fix/s13-eu-cert-3y` → main
+- **버전**: pipeline main `7215c3d` → `fcfd833` (squash 머지)
+- **요청 내용**: 채윤 님 승인 뒤 #150 머지
+- **진행 사항**: 채윤 님 확인 — pytest 197 passed(원자료 환경), 군 4/27/9/71 그대로, S13 28곳 이유 문장만 바뀜
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `rules/sartan_scoring.yaml`, `src/transform/evidence.py` | 수정 | main `7215c3d` | #150 커밋 `919ee63` 내용 그대로 |
+
+- **비고**: PR 브랜치 남겨 둠. 로컬 pipeline 체크아웃과 sartan_sites.json은 아직 다시 빌드 안 함 (#152 PR 브랜치는 7215c3d 기준이지만 겹치는 파일 없음)
+
+## 2026-12-11 — pipeline #147·#148 구현 (미커밋, PR 초안)
+
+- **브랜치**: 없음 (scratchpad `wt/p147`, `wt/p148`, 기준 pipeline main `fcfd833`)
+- **버전**: 기준 `fcfd833` → 미커밋
+- **요청 내용**: #147·#148 구현하고 결과 보여주기. A12는 안 2(문구만 고침)
+- **진행 사항**: 두 작업을 따로 구현하고 같은 원자료로 main과 전후 빌드 대조. PR 초안 `pr_147_148_draft.md`
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `rules/next_actions.yaml` (#147) | 수정 | 표시 순서 order만, A12 "중대 신호 없음." | `grade1_lead_actions` 대응표, A12 "다른 할 일과 함께 표준 질의서·정기 재평가로 관리한다." |
+| `src/transform/sartan_mart.py` (#147) | 수정 | `actions.sort(key=order)` | `order_actions()`: 1군 사유 할 일 맨 앞 + `grade_reason` |
+| `rules/missed_checks.yaml` (#148) | 수정 | v2, M01~M08 | v3, M09 추가, '인증' 문구 규칙, M06 "EU GMP 인증서" |
+| `src/transform/sartan_mart.py` (#148) | 수정 | - | `missed_env()`에 eu_cert_valid·cep_valid·fda_major_text·other_cert_text |
+| `tests/test_sartan_mart.py` | 수정 | 197 passed | 각각 201 passed (시험 4개씩) |
+
+- **비고**: 군 4/27/9/71·점수 그대로. #147 순서 바뀐 곳 1군 2곳, A12 78곳 문구. #148 M09 1군 2곳(46→47곳), M06 문구 3곳. 두 변경 충돌 없음. push·PR은 확인 뒤
+
+## 2026-12-11 — pipeline PR #153 (#147)·#154 (#148) 올림
+
+- **브랜치**: pipeline `feat/147-grade1-lead-actions`, `feat/148-m09-agency-conflict`
+- **버전**: 기준 `fcfd833` → `3c23c30` (PR AI-Campus-1st/final_ptj_bio_pipeline#153), `6cdcdfe` (PR AI-Campus-1st/final_ptj_bio_pipeline#154). 리뷰어 채윤
+- **요청 내용**: 초안대로 두 PR 올리기
+- **진행 사항**: 위 '#147·#148 구현' 기록의 변경을 그대로 커밋·push (원자료 파일은 넣지 않음)
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| #153: next_actions.yaml·sartan_mart.py·test | 수정 | main `fcfd833` | 3 files, +61 −3 |
+| #154: missed_checks.yaml·sartan_mart.py·test | 수정 | main `fcfd833` | 3 files, +89 −4 |
+
+- **비고**: 규칙 파일이라 채윤 님 승인 뒤 머지. 하나가 먼저 머지되면 다른 하나는 main을 받아야 할 수 있음 (충돌 없음 확인)
+
+## 2026-12-11 — pipeline PR #153·#154 머지 / #152·pjt #41 리뷰 수정 (미push)
+
+- **브랜치**: pipeline main, `feat/151-mfds-admin-regular-collect` (scratchpad `wt/padmin2`), pjt `docs/11-requirements` (`wt/preq`)
+- **버전**: pipeline main `fcfd833` → `7da48df` (#153) → `529107d` (#154), #147·#148 닫힘. #152·#41 수정은 미커밋
+- **요청 내용**: #152·#153·#154·pjt #41 확인하고 이상 없으면 머지
+- **진행 사항**: #153+#154 합쳐 205 passed 확인 뒤 squash 머지, 머지된 main도 205 passed. #152·#41은 채윤 님이 머지 전 수정을 요청해 수정만 해 둠
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| pipeline `src/transform/sartan_mart.py` (#152) | 수정 | "2026-12-11 수집부터 API가 위반 내용을 보내지 않아" | "2026-12-11 API 응답부터 위반 내용이 오지 않아" (출처 줄이 12-11을 수집일로 읽지 않게) |
+| pipeline `tests/test_sartan_mart.py` (#152) | 수정 | - | 행정처분 출처에서 수집일로 읽히는 날짜가 하나뿐인지 시험 (고치기 전 실패, 후 통과) |
+| pjt `docs/requirements.md` (#41) | 수정 | DATA-02 9종, RULE-04 '놓쳤을 수 있는 것' 7개, P-07 190개 | 12종, '추가 확인 필요 사항' 9개, 205개 |
+
+- **비고**: #152 브랜치 201 passed. push·머지는 확인 뒤
+
+## 2026-12-11 — pipeline PR #152·pjt PR #41 리뷰 수정 push 후 머지
+
+- **브랜치**: pipeline `feat/151-mfds-admin-regular-collect`, pjt `docs/11-requirements`
+- **버전**: #152 `411e2b2` → `e728d49` → pipeline main `719457e` (squash, #151 닫힘). #41 `d28c4c5` → `efb2951` → pjt main `655576e` (squash, #11 닫힘)
+- **요청 내용**: 수정 push하고 머지
+- **진행 사항**: #152를 main(529107d)에 합쳐 시험 209 passed 확인 뒤 머지. #41 머지
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| pipeline main | 수정 | `529107d` | `719457e` (행정처분 정기 수집) |
+| pjt main `docs/requirements.md` | 추가 | (없음) | 요구사항 문서 (DATA-02 12종, RULE-04 9개, P-07 205개 반영) |
+
+- **비고**: 12/14 정기 수집 전 머지 완료. 로컬 pipeline·8080은 아직 다시 빌드 안 함
+
+## 2026-12-11 — 로컬 pipeline 최신화·sartan_sites.json 다시 빌드, 8080 반영
+
+- **브랜치**: 로컬 pipeline 체크아웃 (detached)
+- **버전**: pipeline `79e5369` → `719457e` (origin/main). 이전 json 사본 scratchpad `sartan_sites_before_1211build.json`
+- **요청 내용**: 머지된 PR(#150·#152·#153·#154)을 빌드해 8080에 반영
+- **진행 사항**: sartan_mart 다시 실행, pytest 209 passed. be는 파일 변경 시각으로 자동 재적재 (docker 재시작 없음)
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| pipeline `data/processed/sartan_sites.json` (로컬 산출물) | 수정 | #145 기준, S13 "최근 2년", 추가 확인 46곳 | 군 4/27/9/71 그대로, S13 "최근 3년 내 실사", 1군 사유 할 일 맨 앞(S0383 A03·S0475 N01), M09 2곳(47곳), A12 새 문구, 행정처분 출처 새 문장 |
+
+- **비고**: 8080 화면에서 S0383 첫 할 일 A03·M09 표시 확인
+
+## 2026-12-14 — pipeline #155 출처 문장 수집일을 원본 파일 날짜에서 만들기 (구현, 미push)
+
+- **브랜치**: 없음 (scratchpad 작업 폴더 `wt/p155`, detached). 올릴 때 `fix/155-source-note-dates` 예정
+- **버전**: 기준 pipeline main `719457e` → 미커밋
+- **요청 내용**: #155 구현하고 결과 보여줘
+- **진행 사항**: 출처 문장을 `source_notes()` 함수로 빼고, EDQM CEP·FDA 경고 서한·식약처 GMP 실사 날짜와 파일 이름을 `source_dates()`에서 만듦. 사람이 확인한 날 상수를 한곳에 모음(`WHO_NOC_CHECKED` 추가). 시험 1개 추가, pytest 210 passed. PR 초안 `pr_155_draft.md`
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `src/transform/sartan_mart.py` | 수정 | `build()` 안 출처 문장에 2026-11-30·20261130 글자 고정 | `source_notes(dates, red, admin)`가 `dates['edqm_cep']`·`dates['fda_compliance']`·`dates['mfds_gmp']`로 만듦 |
+| `tests/test_sartan_mart.py` | 수정 | (없음) | `test_source_notes_collected_dates_follow_source_files` (가짜 날짜로 출처마다 읽히는 수집일 = source_dates·상수) |
+
+```diff
+# src/transform/sartan_mart.py (발췌)
+- "edqm_cep": "EDQM CEP: 원료명 검색 결과(2026-11-30, 사람이 웹에서 복사, data/raw/edqm_cep_search_20261130.csv)를 "
++ "edqm_cep": f"EDQM CEP: 원료명 검색 결과({dates['edqm_cep']}, 사람이 웹에서 복사, data/raw/edqm_cep_search_{stamp('edqm_cep')}.csv)를 "
+- "warning_letters": "FDA 경고 서한: FDA Data Dashboard 강제 조치(의약품, FEI 기준, 2026-11-30 수집) + ..."
++ "warning_letters": f"FDA 경고 서한: FDA Data Dashboard 강제 조치(의약품, FEI 기준, {dates['fda_compliance']} 수집) + ..."
+```
+
+`git diff --stat`: sartan_mart.py 93줄(+53 −40), test_sartan_mart.py +34
+
+- 산출물 대조 (12/09 자료로 다시 빌드): 화면 출처 줄 수집일 EDQM CEP 11-30 → 12-09, FDA 경고 서한 11-30 → 12-09, 나머지 10개 그대로. sites·source_dates 등 다른 값 같음
+- **비고**: push·PR은 사용자 확인 후. 12/14 정기 수집 전에 머지 필요
+
+## 2026-12-14 — pipeline PR #156 올림 (#155)
+
+- **브랜치**: pipeline `fix/155-source-note-dates`
+- **버전**: 기준 `719457e` → 결과 `0851952` (push, PR #156, 리뷰 요청 10010197)
+- **요청 내용**: 확인 없이 바로 올려 (리뷰할 사람이 옆에 없음)
+- **진행 사항**: 위 #155 구현을 브랜치로 커밋·push, PR #156 생성 (본문은 pr_155_draft.md 그대로)
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| pipeline 원격 브랜치 | 추가 | (없음) | `fix/155-source-note-dates` `0851952` (sartan_mart.py +53 −40, test +34) |
+
+- **비고**: 머지 전. 12/14 정기 수집 전에 머지 필요
+
+## 2026-12-14 — pipeline PR #156 머지 (#155 닫힘)
+
+- **브랜치**: pipeline `fix/155-source-note-dates`
+- **버전**: `0851952` → pipeline main `d3b0d44` (squash)
+- **요청 내용**: 머지해 (리뷰 없이)
+- **진행 사항**: 충돌 없음(CLEAN) 확인 후 squash 머지, #155 자동 닫힘
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| pipeline main | 수정 | `719457e` | `d3b0d44` (출처 문장 수집일을 source_dates에서) |
+
+- **비고**: 리뷰 없이 머지 (채윤 리뷰 요청은 남아 있음). 로컬 pipeline 체크아웃은 아직 `719457e`
+
+## 2026-12-14 — 12/14 정기 수집 (run_all --collect --snapshot)
+
+- **브랜치**: 로컬 pipeline 체크아웃 (detached `d3b0d44`)
+- **버전**: pipeline `719457e` → `d3b0d44` (origin/main), 수집 결과 미커밋
+- **요청 내용**: 수집 시작해
+- **진행 사항**: 13단계 완료, 적재(load)는 --load 없어 건너뜀. pytest 209 passed, 1 skipped(군 분포 시험은 기준일 12-09일 때만). 8080 자동 반영(기준일 2026-12-14)
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `data/raw/*_20261214.csv` (DMF·FDA 3종·수입경보·행정처분) | 추가 (저장소 밖) | 12/09·12/07 파일 | DMF 9,277건, Red List 476곳, 행정처분 506건(위반 내용 칸 없음 → 503건은 12/07 값 이어 붙임, 새 처분 3건 빈칸) |
+| `data/processed/sartan_sites.json` | 수정 | 기준일 2026-12-09, 군 4/27/9/71 | 기준일 2026-12-14, 군 4/27/9/71, 공장 111곳 그대로. 사르탄 공장에 붙은 행정처분 5 → 4건 |
+| `data/snapshots/2026-12-14/`, `collection_log.csv`, `first_seen.json` | 추가·수정 | 12/10 스냅샷까지 | 12/14 스냅샷: 12/10 대비 새 기록 0, 처음 확인한 옛 기록 15, 내용 바뀜 7, 공장 값 바뀜 60, 빠짐 5 (12/10~12/11 검수·묶음 PR 반영분) |
+| `data/manual/site_registry.csv` | 수정 (미커밋) | 2,844곳 | 새 번호 6곳, active 변경 1곳 → 커밋 PR은 상대방 승인 필요 |
+| `data/manual/regulatory_signals.csv`, `data/regulations/*` 20여 개 | 수정 (미커밋) | | 신호 재생성·규정 원문 다시 받음. EMA 6개는 HTTP 429로 이전 파일 유지 (우회 안 함) |
+
+- **비고**: 수집 결과 커밋·PR은 사용자 지시 후. 로그 scratchpad `collect_1214.log`
+
+## 2026-12-14 — 행정처분 위반 내용(EXPOSE_CONT) 받을 방법 확인 스크립트
+
+- **브랜치**: `claude/dmf-fda-pii-removal-14bf97` (로컬 파일만)
+- **버전**: 미커밋
+- **요청 내용**: EXPOSE_CONT만 따로 요청하는 코드 짜고 실행
+- **진행 사항**: 필드 선택 파라미터가 없어, 같은 처분(2026008595) 1건을 서비스 버전 4개 × 기능 이름 × json/xml로 20번 요청해 봄. 성공은 getMdcinExaathrList04(json·xml)뿐이고 둘 다 EXPOSE_CONT 칸 없음, 처분 번호 거르기도 안 됨. 나머지는 기능 없음(HTTP 400)
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `mfds_admin_expose_probe.py` | 추가 (로컬, 커밋 안 함) | (없음) | 요청 방식별 EXPOSE_CONT 유무 확인 스크립트. 키·업체명·주소·사업자번호 출력 안 함 |
+
+- **비고**: 결론 — 지금 API로는 위반 내용을 받을 수 없음. 12/07 파일 값 이어 붙이기(#152) 유지
+
+## 2026-12-14 — 확인 우선군 이름 바꾸기 샘플 화면 (A안)
+
+- **브랜치**: 없음 (fe scratchpad 작업 폴더 `wt/fegrade`, fe main `b6acbb6` detached)
+- **버전**: 미커밋
+- **요청 내용**: 군 이름 바꾼 샘플 만들어줘
+- **진행 사항**: GradeBadge 표시만 바꿔 localhost:5184(be 8000 연결)에 띄움. 내부 grade 값·정렬 그대로
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| fe `src/pages/SartanPage.tsx` (샘플 폴더만) | 수정 | 배지 "확인 1군" 등, 뜻 문장 | 배지 "① 중대 기록 확인 / ② 근거 확보 필요 / ③ 지적 사항 확인 / ④ 정기 확인", 뜻 문장에 할 일 추가, 4군에 "안전하다는 뜻이 아님" |
+| `.claude/launch.json` (로컬) | 수정 | | `grade-name-sample` 설정 추가 (vite 5184) |
+
+- **비고**: 채윤 확인 전 샘플. 확정되면 be 보고서 문장·LLM 지침·요구사항 문서도 함께 바꿔야 함
+
+## 2026-12-14 — be PR #48 (C-LATE 표시) 확인·승인
+
+- **브랜치**: be `feat/changes-late-published` (10010197), 확인은 scratchpad `wt/be48`
+- **버전**: PR 커밋 `8ad3689` (main 위), 승인 리뷰만 올림
+- **요청 내용**: be48 확인 → 승인 댓글 초안 → 올려
+- **진행 사항**: 규칙 late_published와 대조, pytest 57 passed 2 skipped (SARTAN_DATA_FILE 지정, 미지정 시 1건 실패는 main도 같음). 참고 3가지(원래 now도 ref로, yaml 이름 '공개된'→'처음 수집된', 묶음 변경 시 옛 기록) 적어 Approve
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| be PR #48 리뷰 | 추가 | 리뷰 0 | dtt-dtdt APPROVED |
+| `be48_approve_draft.md` | 추가 (로컬) | (없음) | 승인 댓글 초안 |
+
+- **비고**: 머지는 안 함. pipeline #159 먼저 머지 권장
+
+
+## 2026-12-14 — pipeline PR #159 (first_seen 적재) 확인·승인
+
+- **브랜치**: pipeline `feat/load-first-seen` (10010197), 확인은 scratchpad `wt/p159`
+- **버전**: PR 커밋 `a379f47` (main `d3b0d44` 위), 승인 리뷰만 올림
+- **요청 내용**: PR #159 링크 → 승인 댓글 올려
+- **진행 사항**: snapshot.py 키 형식(`site_id|event_key`)과 대조. 새 폴더 pytest 7 실패는 main도 같은 7개 (데이터 파일 없음), test_change_events 8 passed. 로컬 12-14 자료로 read_first_seen+event_rows만 실행: 445행, 키 없는 행 0, first_seen 채움 7건(모두 12-14, PR 본문과 같음). 참고 2가지(now 기록 2건이 be#48과 함께 ref로, 연결 변경으로 붙은 옛 기록) 적어 Approve
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| pipeline PR #159 리뷰 | 추가 | 리뷰 0 | dtt-dtdt APPROVED |
+| `pr159_approve_draft.md` | 추가 (로컬) | (없음) | 승인 댓글 초안 |
+
+- **비고**: 머지는 안 함. #157 머지 뒤 머지 순서. be #48 머지는 그 뒤
+
+## 2026-12-14 — pipeline PR #157·#160·#161 확인·승인
+
+- **브랜치**: pipeline `data/snapshot-20261214`·`feat/action-say-because`·`fix/158-regulation-body-check` (10010197), 확인은 scratchpad `wt/p157`·`wt/p160`·`wt/p161`
+- **버전**: PR 커밋 #157 `8b58f06`, #160 `98c7949`, #161 `f3cd505` (모두 main `d3b0d44` 위), 승인 리뷰만 올림
+- **요청 내용**: #157·#159·#160·#161 확인 → 올려
+- **진행 사항**
+  - #157: 내 로컬 12-14 수집 결과와 대조. sartan_sites 111곳 등급·점수·할 일·근거 수준·event_key, first_seen 454키, site_registry 번호·active 모두 같음. 행정처분 원본 열에 개인 이름·BIZRNO 없음. 본문 '새 제조소 4곳'은 실제 6곳(S2845~S2850)으로 지적
+  - #160: 12-14 자료로 브랜치 빌드 → say·because 빼면 111곳 동일, 할 일 369개 모두 say·because, pytest 212 passed 1 skipped. be FACTS는 필드를 골라 넣어 초안 영향 없음. 참고: S16 근거 없는 할 일 8, R-CNIN why 문구, 1군 공장의 R-L1 이유 표시
+  - #161: 로컬 12-14 다시 받은 규정 13개 문서에 body_problems() 실행 → 로사르탄 아지도 보도자료만 걸림 (PR 재현과 같음). 참고: 줄 대조 set을 반복마다 만들어 긴 법령 문서당 약 2초
+  - 새 폴더 pytest 실패 7개는 세 PR 모두 main과 같은 데이터 의존 시험
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| pipeline PR #157·#160·#161 리뷰 | 추가 | 리뷰 0 | dtt-dtdt APPROVED 각 1 |
+| `pr157_160_161_review_draft.md` | 추가 (로컬) | (없음) | 세 PR 승인 댓글 초안 |
+
+- **비고**: 머지는 안 함. 순서 #157 → #159 → be #48, #161은 12/21 수집 전. #157 머지 뒤 로컬 pipeline의 커밋 안 한 12-14 수집 결과 정리 필요
+
+## 2026-12-14 — fe PR #57 (요약 탭 개편) 확인·승인
+
+- **브랜치**: fe `feat/summary-todo-rework` (10010197), 확인은 scratchpad `wt/fe57` + be main(`wt/be-luna`, 템플릿 모드, 8001) + pipeline#160 빌드 자료
+- **버전**: PR 커밋 `d959ca9`, 승인 리뷰만 올림
+- **요청 내용**: fe #57 확인 → 올려
+- **진행 사항**: tsc -b 통과. 미리보기(5185)로 수입경보 1군 공장 상세 확인 — 먼저 할 일 카드, 이유 링크 → 근거 탭 행 이동·강조(S16 없는 공장은 출처 표 'FDA 경고 서한' 행), 인용 더 보기·접기, 콘솔 오류 없음. 출처 행 id와 pipeline#160 evidence source 키 8개 일치. 참고 4가지(먼저 할 일과 목록 1번 중복, 영어 인용 50자 단어 중간 자름, 목록 화면 첫 할 일은 title, 1군 공장의 L1 이유) 적어 Approve
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| fe PR #57 리뷰 | 추가 | 리뷰 0 | dtt-dtdt APPROVED |
+| `fe57_review_draft.md` | 추가 (로컬) | (없음) | 승인 댓글 초안 |
+| `.claude/launch.json` | 수정 (로컬, 커밋 안 함) | 기존 설정 | `be-pr160`(8001)·`fe-pr57`(5185) 미리보기 설정 추가 |
+
+- **비고**: 머지는 안 함. 순서 pipeline#160 → fe#57. 미리보기 5185·8001 실행 중
+
+## 2026-12-14 — LLM 모델 비교(mini vs luna)와 be PR #49 (기본 모델 gpt-6-luna)
+
+- **브랜치**: be `feat/llm-model-luna` (scratchpad `wt/be-model`), 비교는 scratchpad `wt/be-luna`(be main)
+- **버전**: 기준 be main `ab811b6` → 결과 `21ebfbf` (PR #49, 리뷰어 10010197)
+- **요청 내용**: luna와 mini 답변 품질 비교 → luna로 바꾸는 PR 올려
+- **진행 사항**: 공장 10곳(1군 3·2군 1·3군 2·4군 4) × 보고서·질의서 × 2회, 모델마다 40건(12-14 자료, be main). 인용 문제 없는 초안 40/40 동일, 날짜 표기 문제 48 → 18, 시스템이 채운 규정 날짜 14 → 0, 평균 시간 보고서 32.9 → 16.2초, 건당 비용 약 $0.0037 → $0.0016 (luna 출력 토큰 약 2배). luna는 원문 앞 번호("4. ")까지 인용해 할 일과 다른 인용 3건. 기본 모델 변경 후 pytest 57 passed 2 skipped, LLM_MODEL 비우고 실제 질의서 1건 luna로 생성(인용 문제 0, 14.0초)
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| be `app/llm.py` | 수정 | OpenAI 기본 모델 `gpt-4.1-mini` | `gpt-6-luna` |
+| be `.env.example` | 수정 | `LLM_MODEL=` 설명 없음 | 비울 때 기본 모델 설명 한 줄 |
+| `pr_llm_luna_draft.md` | 추가 (로컬) | (없음) | PR 본문 초안 |
+
+```diff
+# app/llm.py
+-    model = settings.llm_model or "gpt-4.1-mini"
++    model = settings.llm_model or "gpt-6-luna"   # 12/14 비교: ...
+```
+
+- **비고**: 머지 안 함. 머지 뒤 Docker be는 `docker compose up -d --build` 필요. 비교 결과 파일은 scratchpad `wt/be-luna/mini.jsonl`·`luna.jsonl` (커밋 안 함)
+
+## 2026-12-14 — be PR #49 리뷰 반영(인용 앞 번호, 되돌리는 방법)과 머지
+
+- **브랜치**: be `feat/llm-model-luna` (scratchpad `wt/be-model`)
+- **버전**: `21ebfbf` → 리뷰 반영 `06d8005` → squash 머지 main `a7c94cb`
+- **요청 내용**: 채윤 님 리뷰 1·2 반영 → 이미 승인됐으니 바로 머지
+- **진행 사항**: check_quotes의 off_quote·repeated 비교에서 인용 앞 원문 목록 번호(LEAD_NO)와 끝 문장부호를 떼고 봄. 시험 1개 추가(고치기 전 코드에서 실패 확인), pytest 58 passed 2 skipped. 비교 초안 80건 재검사 luna 할 일과 다른 인용 3 → 0. README에 기본 모델·되돌리는 방법. 메모 위치는 사용자 선택(be README). PR 본문에 '리뷰 반영' 절 추가 후 squash 머지. 중간에 고치기 전 코드 시험용으로 `git stash`를 써서(폴더 규칙 위반) 바로 sha로 적용하고 그 항목만 지움, 다른 stash 없었음
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| be `app/llm.py` | 수정 | 할 일 인용 비교·반복 키가 인용 그대로 | 앞 목록 번호·끝 문장부호 떼고 비교 |
+| be `tests/test_sartan.py` | 수정 | 57 passed | 시험 1개 추가 (58 passed) |
+| be `README.md` | 수정 | LLM 모델 설명 없음 | '초안 LLM 모델' 절 (기본 luna, gpt-4.1-mini로 되돌리기) |
+
+```diff
+# app/llm.py
+-            key = _norm(q)
++            bare = LEAD_NO.sub("", q)
++            key = _norm(bare).strip(" .,;:")
+-            if aq and not any(quote_in_source(q, a["text"]) for a in aq):
++            if aq and not any(quote_in_source(bare, a["text"]) for a in aq):
+```
+
+- **비고**: Docker be(8080)는 아직 옛 이미지. 로컬 be 체크아웃을 main으로 받고 `docker compose up -d --build` 해야 반영됨
+
+## 2026-12-14 — 로컬 Docker be 다시 빌드 (luna 반영)
+
+- **브랜치**: be `main` (로컬 `BE/final_ptj_bio_be`)
+- **버전**: 로컬 `b2f6387` → `a7c94cb` (fast-forward)
+- **요청 내용**: be #49 머지 뒤 다시 빌드
+- **진행 사항**: `git pull --ff-only` 후 `docker compose up -d --build be` (be만 다시 만듦, db·fe·nginx 그대로). 컨테이너 llm.py에 gpt-6-luna·LEAD_NO 확인, `/health` ok, 8080으로 S0383 질의서 1건 → openai `gpt-6-luna`, 11.0초, 인용 검사 문제 0
+- **비고**: `.env` `LLM_MODEL`은 비어 있음(값 보지 않고 비어 있는지만 확인)
+
+## 2026-12-14 — 식약처 Vendor Audit 지침 찾기·정리
+
+- **브랜치**: (파일 변경 없음, 조회)
+- **버전**: -
+- **요청 내용**: 식약처 vendor audit 점검표 최신본 찾기 → 받아서 정리
+- **진행 사항**: 「주성분 제조업체 평가(Vendor Audit) 실태점검 지침」(식약처 2025.5.8, 의약품관리과-4116)을 한국제약바이오협회 공지에서 찾음 (식약처 지침서 게시판에는 없음). 직접 받기는 403이라 브라우저로 받아 `Downloads`에 저장(지침 518,904바이트, 이행 지시 250,792바이트). 문항형 점검표는 없고 SOP에 넣을 6항목·근거 [별표17] 5.4 다·처분 기준을 정리. 기존 「원자재업체 관리 방안 안내」는 이 지침으로 폐지. pipeline 수집 규정(`kr_gmp_rule` 139줄)에는 [별표17]·[별표1] 3.3 하 문장이 없음
+- **비고**: 규정 수집 추가는 데이터 변경이라 채윤 님 승인 필요
+
+## 2026-12-14 — be #51 초안 날짜 검사가 확인 우선군 뜻 문구를 실사 등급으로 세는 문제 고침
+
+- **브랜치**: 없음 (scratchpad `wt/be51`, origin/main detached)
+- **버전**: 기준 `e086a39` → 미커밋
+- **요청 내용**: 채윤 님 이슈 be#51 확인 → 고쳐서 보여주기
+- **진행 사항**: main에서 재현. `check_dates()` 실사 등급 검사 전에 `GRADE_MEANING` 문구 전체를 줄에서 지움(문구가 그대로 있을 때만). 시험 1개 추가(고치기 전 동작에서 실패 확인). pytest 59 passed, 2 skipped. be#49 비교 초안 본문('7. 자료 기준' 제외) 재검사: 실사 등급 날짜 빠짐 mini 48 → 41, luna 18 → 8. mini에 남은 군 정의 표 줄 1건은 같은 줄에 '2022년 FDA 실사 OAI'(월·일 없음)가 있어 맞게 잡힌 것. 팀원 변경 확인: 열린 PR 0, llm.py를 건드리는 진행 중 브랜치 없음
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| be `app/llm.py` | 수정 | OAI·VAI·NAI 있고 날짜 없으면 모두 셈 | 확인 우선군 뜻 문구를 지운 뒤 셈 (`_drop_grade_meaning`) |
+| be `tests/test_sartan.py` | 수정 | 58 passed | 시험 1개 추가 (59 passed) |
+
+```diff
+# app/llm.py
+-    insp_missing = [ln.strip()[:80] for ln in text.splitlines() if GRADE.search(ln) and not FULL_DATE.search(ln)]
++    insp_missing = [ln.strip()[:80] for ln in text.splitlines()
++                    if GRADE.search(_drop_grade_meaning(ln)) and not FULL_DATE.search(ln)]
+```
+
+- **비고**: 브랜치·PR은 확인받은 뒤. diff stat: llm.py +11 -1, tests +13
+
+## 2026-12-14 — be #51 수정 브랜치·PR (be#52)
+
+- **브랜치**: be `fix/51-grade-meaning-date` (scratchpad `wt/be51`)
+- **버전**: 기준 `e086a39` → 결과 `9f7319e` (push), PR be#52 열림
+- **요청 내용**: 바로 앞 be#51 수정을 브랜치·PR로 올리기
+- **진행 사항**: 브랜치 만들어 커밋·push, PR be#52 생성 (closes #51). 변경 내용은 앞 항목과 같음
+- **비고**: 채윤 님 리뷰·머지 대기. 머지 뒤 로컬 Docker be 다시 빌드 필요
+
+## 2026-12-14 — be#52 상태 확인
+
+- **브랜치**: (조회만) be PR #52 `fix/51-grade-meaning-date`
+- **버전**: `9f7319e`
+- **요청 내용**: be52 확인
+- **진행 사항**: 채윤 님(10010197) 승인 확인. 미머지, CI 없음. 리뷰 참고 의견: LLM이 확인 우선군 뜻 문구를 바꿔 옮기면 다시 잡힘(시연 뒤 검토)
+- **비고**: 파일 변경 없음. 머지 뒤 Docker be 다시 빌드 필요
+
+## 2026-12-14 — 국내 규정 발췌 12건 추가 + 보고서 담당자 작성 칸(A안) 샘플 (로컬)
+
+- **브랜치**: 없음 (브랜치 안 만듦). pipeline scratchpad `wt/preg` (detached), be scratchpad `wt/be-form` (detached)
+- **버전**: pipeline 기준 `0fe4dc8` → 미커밋 / be 기준 `e086a39` → 미커밋
+- **요청 내용**: 수집만 된 국내 규정 10건 + [별표17] 5.4 다.1)·[별표1] 3.3 하·2025 Vendor Audit 지침을 근거 데이터(JSON)에 넣고, A안처럼 보고서 초안 샘플 만들기
+- **진행 사항**: 원문에서 발췌 12건 추출(줄마다 원문 대조 검사), 2025 지침을 수동 출처로 등록, 할 일 근거 칩(action_basis)에 국내 ID 추가(quote는 그대로), be에 담당자 작성 칸(1절 빈칸·4절 확인 결과 칸·국내 근거 칩·6절 평가 결과 표·질의서 회신 자료 목록) 추가, S0508로 템플릿·luna 샘플 생성
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| pipeline `rules/regulations_collected.json` | 수정 | 발췌 16건 (국내 3) | 28건 (국내 15): MFDS_GMP_FINISHED_SUPPLIER, MFDS_GMP_QA_VENDOR, MFDS_VENDOR_AUDIT_2025, KR_PAA, MFDS_FOREIGN_SITE, MFDS_PRODUCT_APPROVAL, MFDS_KP, MFDS_LOSARTAN_AZIDO_2021, MFDS_VALSARTAN_2018, MFDS_NDEA_2018, MFDS_IMPURITY_METHODS_2026, MFDS_RESIDUAL_SOLVENT |
+| pipeline `rules/sartan_scoring.yaml` | 수정 | action_basis 국내 칩 A07·A10·A15·N01 일부 | A01·A02·A03·A05·A07·A10·A11·A12·A15·N01에 국내 ID 추가 (quote 변경 없음) |
+| pipeline `data/regulations/regulation_sources.yaml` | 수정 | 국내 출처 13 | + `kr_mfds_vendor_audit_2025` (fetch: manual) |
+| pipeline `data/regulations/regulation_index.csv` | 수정 | 53행 | 54행 (manual_saved) |
+| pipeline `data/regulations/files/kr_mfds_vendor_audit_2025.{pdf,txt}` | 추가 | (없음) | 지침 원본 PDF 12쪽, PyMuPDF 글자본 (담당자 이름 없음 확인) |
+| be `app/llm.py` | 수정 | 6절 '담당자 확인란'을 LLM·템플릿이 씀 | `with_form()`: 1절 완제의약품명·최근 평가일, 4절 할 일마다 확인 결과 □적합 □부적합 □해당없음·근거 자료, 국내 근거 칩(인용 규정 제외), 6절 '평가 결과와 후속 조치' 표+국내 근거 인용, 질의서 회신 자료 목록. LLM 지시는 5절에서 끝내게 |
+| be `tests/test_sartan.py` | 수정 | 6절 제목 검사 | 제목 변경 반영 + `test_form_adds_blanks_and_domestic_chips_without_judging` |
+| `vendor_form_sample_draft/` | 추가 | (없음) | S0508 보고서·질의서 (템플릿, gpt-6-luna) — 로컬 초안, 커밋 안 함 |
+
+- `git diff --stat`: pipeline 4 files +234/-10 (+ 파일 2개), be 2 files +119/-13
+- 검증: pipeline 데이터 빌드 OK, pytest 217 passed 1 skipped, 등급·점수·할 일 순서 바뀐 공장 0곳, regulations 16→28. be pytest 59 passed 2 skipped
+- **비고**: 규칙·데이터 변경이라 채윤 님 승인 필요 (아직 이슈·PR 없음). be 작업 폴더는 #52 전 main이라 샘플에 확인 우선군 뜻 줄이 날짜 검사에 걸림 (#52 머지 뒤 사라짐)
+
+## 2026-12-14 — be#52 리뷰 참고사항 반영 후 머지
+
+- **브랜치**: be `fix/51-grade-meaning-date` (scratchpad `wt/be51`)
+- **버전**: 기준 `9f7319e` → 결과 `56b2efe` (push) → main `b45b34d` (스쿼시 머지, 이슈 #51 닫힘)
+- **요청 내용**: be52 리뷰 참고사항(LLM이 확인 우선군 뜻 문구를 조금 바꿔 옮기면 다시 잡힘)을 고친 뒤 머지
+- **진행 사항**: 군 표시가 있는 줄에서 뜻 핵심 구절도 지우게 고침, 시험 추가, PR 본문에 '리뷰 반영' 절 추가, 머지, 로컬 be pull·Docker be 다시 빌드
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| be `app/llm.py` | 수정 | `_drop_grade_meaning`: 뜻 문구 전체가 그대로 있을 때만 지움 | 줄에 군 표시(`[1-4]군`, `확인 우선`)가 있으면 `GRADE_MEANING_CORE`(최근 5년 OAI·경고 서한 / VAI 반복 지적, 띄어쓰기·구분 기호 차이 허용)도 지움 |
+| be `tests/test_sartan.py` | 수정 | 뜻 문구 그대로인 경우만 시험 | 바꿔 옮긴 뜻 줄 3개는 빠지고, 군 표시 없는 줄·같은 줄 실사 등급은 잡히는 시험 + 등급 든 뜻마다 핵심 구절이 걸리는지 시험 |
+
+```diff
+# app/llm.py (_drop_grade_meaning)
+     for m in GRADE_MEANING.values():
+         line = line.replace(m, "")
++    if GROUP_LABEL.search(line):
++        for core in GRADE_MEANING_CORE:
++            line = core.sub("", line)
+     return line
+```
+
+- `git diff --stat`: 2 files changed, 24 insertions(+), 1 deletion(-)
+- **비고**: pytest 59 passed 2 skipped. 핵심 구절 처리를 끄면 바꿔 옮긴 줄이 다시 잡힘 확인. 1·3군 5곳 luna 보고서 새로 만들어 군 표시 줄 잡힘 0줄. Docker be `/health` ok, S0508 luna 보고서 21.3초. 남은 2줄은 할 일 설명의 'OAI 또는 Warning Letter 이후'·'VAI·OAI인데' 문구 (이 PR 밖, 후속 검토)
+
+## 2026-12-14 — 할 일 설명 조건 문구를 날짜 검사에서 빼기 (로컬, PR 전)
+
+- **브랜치**: 없음 (브랜치 안 만듦). be scratchpad `wt/be-actdate` (detached)
+- **버전**: 기준 `b45b34d` (be main, #52 머지 뒤) → 미커밋
+- **요청 내용**: be#52 뒤 S0508 보고서에 남은 날짜 검사 2줄(할 일 설명 문구) 고치기
+- **진행 사항**: be 검사 쪽에서 FACTS 할 일 제목·설명의 등급 든 구절을 지우고 보게 고침 (pipeline 규칙 문구는 그대로). 시험 추가, luna 보고서로 확인, PR 본문 초안 `pr_be_actdate_draft.md` 작성
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| be `app/llm.py` | 수정 | `check_dates`가 확인 우선군 뜻 문구만 지우고 봄 | `action_grade_phrases(facts)` 추가: 할 일 제목·설명에서 등급 든 문장 앞부분(등급 뒤 6자까지, 띄어쓰기 허용)도 지우고 봄 |
+| be `tests/test_sartan.py` | 수정 | — | `test_date_check_skips_action_condition_wording_but_keeps_real_lines` 추가 |
+| `pr_be_actdate_draft.md` | 추가 | (없음) | PR 제목·본문 초안 (로컬, 커밋 안 함) |
+
+- `git diff --stat`: 2 files changed, 46 insertions(+), 2 deletions(-)
+- **비고**: pytest 60 passed 2 skipped. A02·A13 있는 1군 4곳 luna 보고서 main 검사 4줄 → 0줄. 브랜치·PR은 사용자 확인 뒤
+
+## 2026-12-14 — 할 일 설명 조건 문구 날짜 검사 수정 브랜치·PR (be#53)
+
+- **브랜치**: be `fix/date-check-action-condition` (scratchpad `wt/be-actdate`)
+- **버전**: 기준 `b45b34d` → 결과 `da2d508` (push), PR be#53 열림
+- **요청 내용**: 바로 앞 수정을 브랜치·PR로 올리기
+- **진행 사항**: 브랜치 만들어 커밋·push, PR be#53 생성 (본문은 `pr_be_actdate_draft.md`). 변경 내용은 앞 항목과 같음
+- **비고**: 채윤 님 리뷰·머지 대기. 머지 뒤 로컬 Docker be 다시 빌드 필요
+
+## 2026-12-14 — A안 샘플 스트림릿 앱 (로컬)
+
+- **브랜치**: 없음. be scratchpad `wt/be-sample` (detached `da2d508` = be#53 + `wt/be-form`의 A안 변경을 git apply)
+- **버전**: be 기준 `da2d508` → 미커밋 / 데이터는 `wt/preg` 다시 만든 sartan_sites.json (국내 발췌 28건)
+- **요청 내용**: A안 샘플을 스트림릿으로 볼 수 있게 링크 올리기
+- **진행 사항**: `vendor_form_streamlit_draft/app.py` 작성 (공장·문서·템플릿/LLM 고르기, 초안과 검사 결과, 국내 근거 규정 15건 목록·인용 문장), `.claude/launch.json`에 `vendor-form`(8505) 추가, 실행해 템플릿·luna 초안·6절 표·규정 목록 화면 확인
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `vendor_form_streamlit_draft/app.py` | 추가 | (없음) | A안 샘플 보기 앱 (로컬 초안, 커밋 안 함). LLM 키는 be/.env에서 읽기만 하고 화면에 안 냄 |
+| `.claude/launch.json` | 수정 | 설정 13개 | + `vendor-form` (port 8505) (로컬, 커밋 안 함) |
+
+- **비고**: be-sample pytest 61 passed 2 skipped. S0508 luna 보고서 검사 0건. 로컬 주소 http://localhost:8505 (이 PC에서만)
+
+## 2026-12-14 — A안 샘플을 React fe로 미리보기 (로컬)
+
+- **브랜치**: 없음. fe scratchpad `wt/fe-aplan` (detached, fe main `6a7916c`), be scratchpad `wt/be-sample` (be#53 + A안)
+- **버전**: fe 기준 `6a7916c`, be 기준 `da2d508` → 모두 미커밋
+- **요청 내용**: 스트림릿 대신 지금 쓰는 React fe(8080과 같은 화면)를 바탕으로 A안을 반영한 미리보기 링크
+- **진행 사항**: A안 be를 8014에 따로 띄움(데이터 `wt/preg` 국내 발췌 28건, 로컬 DB, LLM은 be/.env), fe main을 vite로 5186에 띄워 /api를 8014로 연결. Docker 8080은 건드리지 않음. S0508에서 할 일 국내 근거 칩, luna 보고서의 4절 확인 결과 칸·국내 근거 칩, 6절 평가 결과 표 확인
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| scratchpad `run_be_aplan.py`·`.cmd` | 추가 | (없음) | A안 be 실행 (port 8014, 키 값 출력 안 함) |
+| scratchpad `wt/fe-aplan/vite.aplan.config.ts` | 추가 | (없음) | port 5186, /api → 8014 |
+| `.claude/launch.json` | 수정 | — | + `aplan-be`(8014), `aplan-fe`(5186) (로컬, 커밋 안 함) |
+
+- **비고**: be 서버 오류 없음. fe 코드는 바꾸지 않음 (국내 칩·6절 표가 기존 화면에 그대로 나옴). 스트림릿 앱(8505)은 쓰지 않기로
+
+## 2026-12-14 — A안 before/after 비교 (로컬)
+
+- **브랜치**: 없음
+- **버전**: before be `b45b34d` + pipeline 로컬 데이터 / after be `wt/be-sample`(be#53 + A안) + `wt/preg` 데이터 — 미커밋
+- **요청 내용**: A안 before/after 비교
+- **진행 사항**: S0508(1군)·S1122(3군) 템플릿 보고서·질의서를 전후로 만들어 diff, 비교표 `vendor_form_sample_draft/before_after/README.md` 작성
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `vendor_form_sample_draft/before_after/` | 추가 | (없음) | 전후 초안 8개 + README 비교표 (로컬, 커밋 안 함) |
+
+- **비고**: 국내 인용 S0508 3→17, S1122 2→13. 보고서 S0508 64→96줄. 남은 점: 템플릿 4절 국내 ID 중복, N01 칩 5개, 질의서에 국내 ID를 둘지 결정 필요
+
+## 2026-12-14 — A안 템플릿 국내 ID 중복 정리 (로컬)
+
+- **브랜치**: 없음. be scratchpad `wt/be-sample` (detached, 미커밋)
+- **버전**: 기준 `da2d508` + A안 → 미커밋
+- **요청 내용**: before/after 비교에서 찾은 템플릿 4절 국내 ID 중복 정리
+- **진행 사항**: 템플릿 보고서 할 일 줄에서 인용 규정 외 국내 ID를 빼고 '국내 근거' 줄에만 둠, '국내 근거' 줄은 항목에 이미 붙은 ID를 뺌. 시험 보강, after 초안·README 다시 만듦, 미리보기 be(8014) 재시작
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| be `app/llm.py` (wt/be-sample) | 수정 | 템플릿 `quote()`가 모든 근거 ID를 붙이고, 국내 근거 줄은 quote ID만 뺌 | `quote(a, kr_row=True)`: 보고서는 인용 규정 외 국내 ID 제외 / 국내 근거 줄은 항목에 이미 있는 [ID] 모두 제외 |
+| be `tests/test_sartan.py` (wt/be-sample) | 수정 | — | 이미 붙은 국내 ID는 칩 줄에 안 붙음, 템플릿 할 일 줄에 국내 ID 없음 시험 추가 |
+| `vendor_form_sample_draft/before_after/` | 수정 | after 초안·README | 다시 만듦, '정리한 것' 절 추가 |
+
+- **비고**: pytest 61 passed 2 skipped. 템플릿·luna 보고서 할 일 안 국내 ID 중복 0, luna 검사 0건. 질의서는 바꾸지 않음(국내 ID 둘지 결정 대기)
+
+## 2026-12-14 — be#53 머지 (할 일 설명 조건 문구 날짜 검사)
+
+- **브랜치**: be `fix/date-check-action-condition` → `main`
+- **버전**: be 기준 `b45b34d` → 결과 `e264c5c` (스쿼시 머지)
+- **요청 내용**: 채윤 님 승인한 be#53 머지
+- **진행 사항**: 승인(APPROVED, 막는 의견 없음)·충돌 없음 확인 후 스쿼시 머지. 로컬 be pull, `docker compose up -d --build be`, 컨테이너에 `action_grade_phrases` 반영 확인
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| be `app/llm.py`·`tests/test_sartan.py` | 수정 (머지) | 할 일 설명의 'OAI 또는 Warning Letter 이후'·'VAI·OAI인데'를 날짜 빠진 등급으로 셈 | 그 구절을 빼고 검사 |
+
+- **비고**: 리뷰 의견(막지 않음) 남음 — ① `\b`가 한글을 단어 글자로 봐서 'OAI를'·'VAI로'를 못 찾음(원래 있던 문제, 영문·숫자 경계로 바꾸자는 제안) ② 구분 기호가 바뀌면 여전히 경고(경고가 더 뜨는 쪽) ③ 시험 함수 앞 빈 줄 3개
+
+## 2026-12-14 — A안 React 미리보기 초안을 Word 문서 기준으로 (로컬)
+
+- **브랜치**: 없음. scratchpad `wt/be-sample`(be detached `da2d508`+A안), `wt/fe-aplan`(fe detached `6a7916c`) — 미커밋
+- **버전**: 미커밋
+- **요청 내용**: 보고서·질의서 초안을 md 문법이 아니라 docx 기준으로 (처음엔 스트림릿에 했다가 React 미리보기 http://localhost:5186 로 정정받음)
+- **진행 사항**: be에 Word 내려받기 경로, fe에 'Word로 내려받기' 버튼과 A4 문서 쪽 모양 미리보기. python-docx를 gen_ai/.venv·be-venv에 설치(사용자 승인)
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| be `app/docx_export.py` | 추가 | (없음) | 초안 md → Word: 제목·표·글머리표, `**`는 굵게, 규정 ID는 번호 각주 [n]과 끝의 '근거 규정' 표(문서·조항·발행/개정), A4·맑은 고딕, 머리글 '담당자 검토 전 문서' |
+| be `app/api/sartan.py` | 수정 | 초안 경로만 | `POST /api/sartan/sites/{id}/draft/docx` (화면 초안 본문을 받아 docx, LLM 재호출 없음) |
+| fe `src/api/sartan.ts` | 수정 | — | `draftDocx()` |
+| fe `src/pages/SartanSitePage.tsx` | 수정 | 초안 본문만 | 'Word로 내려받기' 버튼, 문서 제목·머리글이 있는 흰 쪽 안에 초안 |
+| fe `src/styles.css` | 수정 | — | `.doc-page` 문서 쪽 모양 |
+| `vendor_form_streamlit_draft/app.py`·`docx_export.py` | 수정·추가 | md 보기·md 내려받기 | docx 미리보기·내려받기 (먼저 만든 것, 그대로 둠) |
+| `vendor_form_sample_draft/docx/` | 추가 | (없음) | S2686 LLM 보고서·질의서 .docx |
+
+- **비고**: fe tsc 통과. S2686 luna 보고서 5쪽·질의서 2쪽을 Word로 PDF 변환해 눈으로 확인, md 기호 남은 것 없음, 날짜 검사 0건. LLM 질의서 본문에 내부 사정('한글 업체명에서 만든 영문 후보…')과 '[자료 없음, 담당자 확인]' 자리표시가 그대로 나옴 — 별도 확인 필요
+
+## 2026-12-14 — A안 질의서에서 내부 사정·자리표시 빼기 (로컬)
+
+- **브랜치**: 없음. scratchpad `wt/be-sample` — 미커밋
+- **버전**: 미커밋
+- **요청 내용**: LLM 질의서에 섞인 내부 설명('한글 업체명에서 만든 영문 후보…')과 '[… 자료 없음, 담당자 확인]' 자리표시 고치기
+- **진행 사항**: 질의서 FACTS에서 '공개 규제 이력 요약'(FDA 매칭 상태·찾지 못함 문구 포함)을 빼고 실제로 있는 공개 기록만 '요청 배경'으로. pipeline이 못 채운 자리표시는 담당자 빈칸 `________`로. 내부 표현이 나오면 경고
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| be `app/llm.py` (wt/be-sample) | 수정 | 질의서에 매칭 상태·못 찾은 이력 요약을 넣음, ask 자리표시 그대로 | `letter_background()`(FDA 실사·경고 서한·수입경보 현재 등재·EU 부적합 중 있는 것만), `letter_ask()`(자리표시→빈칸), 지시문에 '수집·대조 방법은 쓰지 말 것', `check_letter_internal()` 경고 |
+| be `tests/test_sartan.py` | 수정 | — | 시험 1개 추가 |
+| `vendor_form_sample_draft/docx/S2686_letter.docx` | 수정 | 내부 설명 포함 | 다시 만든 질의서 |
+
+- **비고**: pytest 62 passed 2 skipped. luna 질의서 S2686·S0508: 내부 표현 경고 0, 날짜 검사 0, 4번은 '________ 분야의…'. 자리표시의 원인(국내 공장에 동종 패턴 분야가 없음)은 pipeline A09 규칙 쪽이라 손대지 않음. 질의서 서두에 [별표17](우리 회사 의무) 인용이 나오는 건 이전 논의(자리 옮기기) 결정 대기
+
+## 2026-12-14 — Word 초안의 '국내 근거' 줄을 규정 이름·조항으로 (로컬)
+
+- **브랜치**: 없음. scratchpad `wt/be-sample` — 미커밋
+- **버전**: 미커밋
+- **요청 내용**: Word 4절 '국내 근거: [5,6,7,8,9]'를 문서 이름·조항으로
+- **진행 사항**: '국내 근거:' 줄은 번호 각주 대신 규정마다 한 단계 아래 글머리표로 '문서명 조항 (발행·개정일)'을 씀. 문서명 뒤의 고시 번호·발행처 괄호와 '— 부제'는 뺌. 다른 줄(인용 규정)은 번호 각주 + 끝 '근거 규정' 표 그대로
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| be `app/docx_export.py` (wt/be-sample) | 수정 | 국내 근거 줄도 [n] 각주 | `reg_label()`·`kr_rows()`: 예) 「약사법」 제38조제1항, 제42조제7항, 제69조의5제1항·제2항 (2026-05-26 개정) |
+| `vendor_form_streamlit_draft/docx_export.py` | 수정 | 같음 | be와 같은 파일로 맞춤 |
+| `vendor_form_sample_draft/docx/S2686_report.docx` | 수정 | [n] 표기 | 다시 만든 보고서 |
+
+- **비고**: Word로 PDF 변환해 확인. 불순물 분석법 자료집은 조항이 '안내문 (PDF p2)'로 나옴(발췌 데이터의 section 값). A안 be(8014) 재시작
+
+## 2026-12-14 — pipeline #162 리뷰 (해요체 문장) 승인
+
+- **브랜치**: pipeline PR `rule/formal-say-why` (head `cd6534e`) — 로컬 파일 변경 없음 (scratchpad `wt/p162`에서 확인)
+- **버전**: pipeline main `0fe4dc8`
+- **요청 내용**: pipeline 162 확인 → 리뷰 초안 → 승인으로 올리기
+- **진행 사항**: 규칙 yaml 3개 항목별 비교(문장 44개만, 조건·점수·키 변화 0), pytest 217 passed 1 skipped, PR 코드로 sartan_mart 재실행해 main과 111곳 군·점수·항목·할 일 순서 같음, '~다' 문장 1,140→78(ask만 남음), be#53 날짜 검사 동작 확인. 승인 리뷰 등록(APPROVED)
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `pr162_review_draft.md` | 추가 (로컬 초안, 커밋 안 함) | (없음) | 승인 리뷰 본문 |
+
+- **비고**: 의견(막지 않음) — 보고서 초안(템플릿·LLM)에 점수 이유·할 일 설명의 해요체가 그대로 들어가 S0508 기준 12줄 섞임. be에서 보고서 만들 때 공문체로 바꾸는 쪽으로 따로 고치겠다고 댓글에 적음 (be 이슈는 채윤 님 답 뒤)
+
+## 2026-12-14 — be 이슈 #55 (보고서 초안 공문체) 등록
+
+- **브랜치**: 없음 (이슈만)
+- **버전**: be main `e264c5c`
+- **요청 내용**: pipeline#162 댓글(채윤 님: 화면 해요체·보고서 공문체, 12/17 리허설 전) 따라 be 이슈 초안 → 올리기
+- **진행 사항**: 보고서에 들어가는 해요체 끝말을 #162 데이터에서 세어(30가지) 초안 작성, https://github.com/AI-Campus-1st/final_ptj_bio_be/issues/55 등록. 본문의 '#162'는 be 번호로 잘못 연결되지 않게 'pipeline#162'로 고쳐 다시 저장
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `be_formal_report_issue_draft.md` | 추가 (로컬 초안, 커밋 안 함) | (없음) | be#55 본문 |
+
+- **비고**: 구현은 아직. 12/17 리허설 전 머지 목표
+
+## 2026-12-14 — A안 보고서 '확인 결과' 칸을 두 줄로 (로컬)
+
+- **브랜치**: 없음. scratchpad `wt/be-sample` — 미커밋
+- **버전**: 미커밋
+- **요청 내용**: '확인 결과: □적합 □부적합 □해당없음 / 근거 자료:'를 보고서·질의서에서 두 줄로
+- **진행 사항**: 보고서 4절 할 일마다 붙는 칸을 '확인 결과: □적합 □부적합 □해당없음' / '근거 자료: ' 두 줄로 나눔. 질의서에는 이 칸이 없어 바꿀 것 없음(회신 자료 목록 표만 있음). 시험 고치고 A안 be(8014) 재시작, 5186 화면으로 돌려 둠
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| be `app/llm.py` (wt/be-sample) | 수정 | `CHECK_LINE` 한 줄 | `CHECK_LINES` 두 줄 |
+| be `tests/test_sartan.py` | 수정 | 한 줄 기대 | 두 줄 기대 |
+
+- **비고**: pytest 62 passed 2 skipped. S2686 템플릿 보고서를 Word로 PDF 변환해 두 줄로 나오는 것 확인
+
+## 2026-12-14 — A안 보고서 2·3절 고정 양식 (로컬)
+
+- **브랜치**: 없음. scratchpad `wt/be-sample` — 미커밋
+- **버전**: 미커밋
+- **요청 내용**: 내려받은 `S2686_평가보고서_초안 (1).docx`처럼 2절은 표, 3절은 나열로 (LLM마다 모양이 달라지던 문제)
+- **진행 사항**: 2·3절을 시스템이 FACTS로 직접 씀. LLM·템플릿이 쓴 2·3절은 빼고 바꿔 넣음. LLM 지시문은 2·3절 제목만 쓰게 바꿈
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| be `app/llm.py` (wt/be-sample) | 수정 | 2·3절을 LLM이 자유 모양으로 씀 (템플릿은 문단+표, 한 줄 나열) | `score_section`: 안내 한 줄 + 구분·내용 표(확인 우선군·점수·순위) + 점수 항목·점수·이유 표 / `history_section`: 항목마다 글머리표, 여러 값(CEP 등)은 한 단계 아래 / `with_form`이 1절 뒤에 넣음 / `insp_dates`를 밖으로 뺌 |
+| be `tests/test_sartan.py` | 수정·추가 | 1절 다음 바로 4절 기대 | 2·3절 순서 기대 + `test_report_sections_2_3_fixed_layout` |
+
+- **비고**: pytest 63 passed 2 skipped. S2686·S0383 템플릿 출력, 5186 화면의 LLM(gpt-6-luna) 보고서(2·3절 한 번씩, 표 모양 같음), Word→PDF 렌더 확인. 화면은 한 단계 아래 글머리표를 들여쓰지 않고 보여줌(기존 fe 동작). 점수 이유가 pipeline#162 뒤로 해요체가 되는 건 be#55에서 처리
+
+## 2026-12-14 — A안 질의서 근거 나누기·회신 자료 이름 (개선점 3·4, 로컬)
+
+- **브랜치**: 없음. scratchpad `wt/be-sample` — 미커밋
+- **버전**: 미커밋
+- **요청 내용**: 개선점 3(질의서 근거: 당사 의무는 서두로, 무관 규정은 빼기), 4(회신 자료 목록에 요청 자료 이름)
+- **진행 사항**: 질의서에서만 근거를 셋으로 나눔. 보고서·데이터·pipeline 규칙은 그대로
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| be `app/llm.py` (wt/be-sample) | 수정 | 요청 항목마다 [별표17]·Vendor Audit·품목허가 규정·약사법·보도자료가 붙음 / 서두 근거는 ICH Q7 7.1만 / 회신 표는 "요청 자료 n번" | `LETTER_OUR_DUTY`([별표17]·Vendor Audit 2025·안전규칙 [별표1] 3.3)는 서두 요청 근거로만, `LETTER_DROP`(품목허가 규정·약사법·발사르탄/로사르탄 보도자료)은 질의서에서 뺌. 인용 문장이 빠지는 규정이면 남은 근거의 하이라이트로. LLM FACTS에 '요청 근거 (당사 의무)' 추가, 지시문 서두 줄 수정. 회신 표는 `LETTER_REPLY_NAMES`의 짧은 이름 |
+| be `tests/test_sartan.py` | 수정·추가 | 회신 표 "요청 자료 1번" 기대 | 이름 기대 + `test_letter_moves_our_duty_regs_to_opening_and_drops_unrelated` |
+
+- **비고**: pytest 64 passed 2 skipped. 템플릿 질의서 111곳 전체에서 요청 항목에 당사 의무·제외 규정 남은 곳 0. 5186 S2686 LLM(gpt-6-luna) 질의서: 서두에 3개 규정, 항목엔 공급업체 규정만, 회신 표에 이름 확인. NDMA·NDEA 2018(개선점 6)은 그대로 둠
+
+## 2026-12-14 — A안 PR 초안 3개 (pipeline·be·fe)
+
+- **브랜치**: 없음 (초안만, 브랜치 미생성)
+- **버전**: pipeline main `0fe4dc8`(#162 머지 전 기준 로컬) / be `da2d508` / fe `6a7916c`
+- **요청 내용**: A안 PR 초안 (be·fe·pipeline 모두)
+- **진행 사항**: 3개 저장소 로컬 변경 범위 확인, 원격 main과 겹침 확인(pipeline #162는 action_basis 안 건드림, be #54·fe #61 겹치는 파일 없음), pipeline A안 결과를 main과 비교(111곳 군·점수·항목·할 일 순서 같음, 할 일 근거만 바뀜), Vendor Audit 글자본 개인정보 없음 확인. 초안 작성
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `pr_aplan_draft.md` | 추가 (로컬 초안, 커밋 안 함) | (없음) | pipeline·be·fe PR 제목·본문 |
+
+- **비고**: be `requirements.txt`에 python-docx 추가가 빠져 있어 PR에 넣어야 함. pipeline pytest·발췌 원문 대조는 main에 맞춘 뒤 채울 것
+
+## 2026-12-14 — A안 PR 3개 올림 (pipeline #163, be #56, fe #62)
+
+- **브랜치**: pipeline `rule/kr-regulation-basis`, be `feat/draft-docx-form`, fe `feat/draft-docx-button` (각 origin/main에서 새로 만듦, scratchpad 작업 폴더 `wt/pr-pipe`·`wt/pr-be`·`wt/pr-fe`)
+- **버전**: 기준 pipeline `2cf165e`(#162 포함) → `02c90da` / be `6ff8c3f` → 결과 커밋 push / fe `6b55c39` → 결과 커밋 push
+- **요청 내용**: "브랜치 만들고 올려" (pr_aplan_draft.md 초안대로)
+- **진행 사항**: 로컬 A안 변경을 새 main 위에 옮김(충돌 없음). 채윤 님 리뷰 요청. 머지 순서 pipeline → be → fe
+  - https://github.com/AI-Campus-1st/final_ptj_bio_pipeline/pull/163
+  - https://github.com/AI-Campus-1st/final_ptj_bio_be/pull/56
+  - https://github.com/AI-Campus-1st/final_ptj_bio_fe/pull/62
+
+| 저장소 | 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|------|---------|
+| pipeline | `rules/regulations_collected.json` | 수정 | 국내 발췌 없음(일부) | 국내 규정 발췌 12건 추가 |
+| pipeline | `rules/sartan_scoring.yaml` | 수정 | `action_basis` 국제 규정 위주 | 할 일 10종에 국내 근거 추가 |
+| pipeline | `data/regulations/regulation_sources.yaml`·`regulation_index.csv`, `files/kr_mfds_vendor_audit_2025.pdf/.txt` | 수정·추가 | (없음) | Vendor Audit 2025 지침 출처·원본 |
+| be | `app/llm.py`·`app/api/sartan.py`·`tests/test_sartan.py` | 수정 | 자유 모양 초안 | 2·3절 고정, 확인 칸, 국내 근거 줄, 6절 표, 질의서 근거 나누기·내부 표현 빼기·빈칸·회신 표 이름, Word API |
+| be | `app/docx_export.py` | 추가 | (없음) | md → Word |
+| be | `requirements.txt` | 수정 | python-docx 없음 | `python-docx==1.*` |
+| fe | `src/api/sartan.ts`·`src/pages/SartanSitePage.tsx`·`src/styles.css` | 수정 | 초안 글만 표시 | 문서 모양 미리보기, Word로 내려받기 |
+
+```
+pipeline: 6 files changed, 830 insertions(+), 10 deletions(-)
+be:       5 files changed, 620 insertions(+), 30 deletions(-)
+fe:       3 files changed, 42 insertions(+), 2 deletions(-)
+```
+
+- **비고**: pipeline pytest 217 passed 1 skipped, main(#162) 대비 111곳 군·점수·이유·할 일 순서·문장 같고 근거만 바뀜, 새 발췌 12건 하이라이트가 본문에 있음. be pytest 64 passed 2 skipped, #163 데이터로 111곳 보고서·질의서·Word 생성 오류 없음, 질의서 항목에 제외 규정 0. fe tsc·vite build 통과. 코드 주석의 'A안' 표기는 뺌. fe(공개) 본문에 공장 ID 넣지 않음. be 머지 뒤 Docker be 다시 빌드 필요. NDMA·NDEA 2018·로사르탄 보도자료 조건은 #163에서 채윤 님 답 대기
+
+## 2026-12-14 — be#55 보고서 공문체 구현 (로컬, 미커밋)
+
+- **브랜치**: 없음. scratchpad `wt/be55` (be #56 브랜치 `feat/draft-docx-form` 머리 `395e31e` 위, detached) — 미커밋
+- **버전**: 기준 `395e31e` → 미커밋
+- **요청 내용**: be 이슈 #55 내용 작업
+- **진행 사항**: 보고서를 만들 때만 점수 이유·할 일 설명·추가 확인·기준일 경과 안내의 해요체 끝말을 공문체로 바꿈. 화면 데이터는 그대로
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| be `app/llm.py` | 수정 | pipeline 문장을 그대로 보고서에 넣음 | `formal()` 끝말 대응표(이에요→이다, 예요→(이)다, ㅆ받침+어요→다, 해요→한다, 필요해요→필요하다 등), `formal_report_input()`을 `draft()`에서 보고서만 적용, `check_tone()` 남은 해요체 경고, 보고서 지시문에 공문체 줄, 5절 안내 '확인해 주세요'→'확인해야 합니다' |
+| be `tests/test_sartan.py` | 추가 | (없음) | 끝말 10가지, 보고서만 바뀌고 원본 그대로, 실제 목록 전체 문장 대응 시험 |
+
+- **비고**: pytest 76 passed 2 skipped(pipeline#163 데이터). 111곳 템플릿 보고서 해요체 0, 경고 0. gpt-6-luna S0508 보고서 118줄 중 해요체 0. 데이터 없이 돌리면 `test_template_draft_has_no_banned_terms` 1건 실패는 #56에도 있는 기존 동작(503). 보고서에 be가 쓴 합니다체 문장 4종(2절 안내, 5절 안내, 6절 안내, '확인할 것이 없다는 뜻은 아닙니다')은 #55 범위 밖이라 그대로
+
+## 2026-12-14 — be#55 PR 올림 (be #58)
+
+- **브랜치**: `fix/report-formal-tone` (be #56 `feat/draft-docx-form` 위에 쌓음)
+- **버전**: 기준 `395e31e` → 결과 `da766f0`
+- **요청 내용**: "브랜치 만들고 올려"
+- **진행 사항**: 앞 항목(be#55 보고서 공문체 구현)의 변경을 커밋·push, https://github.com/AI-Campus-1st/final_ptj_bio_be/pull/58 (base `feat/draft-docx-form`, 채윤 님 리뷰 요청, MERGEABLE)
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| be `app/llm.py` | 수정 | (앞 항목과 같음) | 공문체 변환·경고·지시문 |
+| be `tests/test_sartan.py` | 수정 | (앞 항목과 같음) | 공문체 시험 3종 |
+
+```
+2 files changed, 112 insertions(+), 3 deletions(-)
+```
+
+- **비고**: base가 #56 브랜치라 #56 머지 뒤 main으로 바꿔야 함 (그때 Closes #55가 동작). 채윤 님이 be 이슈 #57(날짜 검사가 'OAI를'·'VAI로' 못 찾음, be#53 리뷰 지적 1)을 열어 둠 — 같은 `app/llm.py`라 겹칠 수 있음
+
+## 2026-12-14 — be#57 조사가 붙은 실사 등급 날짜 검사 (로컬, 미커밋)
+
+- **브랜치**: `fix/report-formal-tone` 작업 폴더(`wt/be55`) 위에 미커밋 (이슈에 "#55와 같은 PR로 해도 괜찮아요")
+- **버전**: 기준 `da766f0` → 미커밋
+- **요청 내용**: be 이슈 #57 확인하고 작업
+- **진행 사항**: 실사 등급 패턴을 영문·숫자만 경계로 보게 바꿈. 같은 패턴을 쓰는 3곳(날짜 검사, 확인 우선군 뜻 빼기, 할 일 조건 문구 빼기, 점수 이유 실사일 덧붙이기) 실데이터로 비교
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| be `app/llm.py` | 수정 | `GRADE = re.compile(r"\b(OAI|VAI|NAI)\b")` | `re.compile(r"(?<![A-Za-z0-9])(OAI|VAI|NAI)(?![A-Za-z0-9])")` |
+| be `tests/test_sartan.py` | 추가 | (없음) | 이슈 표 5줄 + 'OAIS', A13 키, 이유 실사일 시험 |
+
+- **비고**: pytest 84 passed 2 skipped. 111곳 비교: 점수 이유 실사일 덧붙이기·템플릿 날짜 검사 결과 변화 0, 바뀐 건 A13 조건 문구 키 38곳('VAI·OAI인데' → 'VAI·OAI인데지적문구', 더 길어져 LLM이 뒷부분을 바꿔 쓰면 덜 빠질 수 있음). 데이터의 점수 이유에는 등급+한글 조사 꼴이 없음
+
+## 2026-12-14 — be#57을 #58에 더해 올림
+
+- **브랜치**: `fix/report-formal-tone`
+- **버전**: 기준 `da766f0` → 결과 `67072ba` (push)
+- **요청 내용**: "#58에 더해 올려"
+- **진행 사항**: 앞 항목(be#57 패턴 수정)을 커밋·push. #58 제목을 "보고서 초안은 공문체로 (#55) + 날짜 검사가 조사가 붙은 실사 등급도 찾게 (#57)"로, 본문에 `Closes #57`·#57 절·시험 수(84) 추가. 이슈 #57에 "#58에 같이 넣었어요" 댓글
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| be `app/llm.py` | 수정 | `\b(OAI|VAI|NAI)\b` | 영문·숫자 경계 |
+| be `tests/test_sartan.py` | 수정 | (없음) | be#57 시험 |
+
+```
+2 files changed, 32 insertions(+), 1 deletion(-)
+```
+
+- **비고**: #58 커밋 2개, MERGEABLE. base가 #56 브랜치라 #56 머지 뒤 main으로 바꿔야 Closes #55·#57이 동작
+
+## 2026-12-14 — be #56 머지, #58을 main 위로 옮기고 base 변경
+
+- **브랜치**: be main, `fix/report-formal-tone`
+- **버전**: be main `6ff8c3f` → `da634e9`(#56 squash) / #58 `67072ba` → `71c75e8` (force-with-lease push)
+- **요청 내용**: "#56 머지 → #58 브랜치를 새 main 위로 → base를 main으로" 순서대로
+- **진행 사항**: #56 채윤 님 승인(APPROVED) 확인 후 squash 머지. #58 커밋 2개(#55 `1607d9e`, #57 `71c75e8`)를 `git rebase --onto origin/main 395e31e`로 옮김(충돌 없음), pytest 84 passed 2 skipped, push 후 #58 base `feat/draft-docx-form` → `main`, 본문 안내 줄 고침
+
+| 대상 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| be main | 머지 | `6ff8c3f` | `da634e9` (#56) |
+| #58 | 브랜치·base | `feat/draft-docx-form` 위 커밋 3개 | main 위 커밋 2개, 파일 2개(+144 −4) |
+
+- **비고**: 권장 머지 순서는 pipeline #163 → be #56이었는데 #163(승인됨)은 아직 미머지 — #56은 #163 없이도 동작(국내 근거만 빔). #56 리뷰의 작은 의견 7개(to_html 미사용, 질의서 들여쓴 인용 줄, 서두 ID 위치, 각주 정렬, 표 제목 keep_with_next, 요청 배경 문장, 해요체=#58)는 후속. Docker be 다시 빌드 필요. 원격 `feat/draft-docx-form` 브랜치는 남아 있음
+
+## 2026-12-14 — pipeline #163 머지
+
+- **브랜치**: pipeline main
+- **버전**: `2cf165e` → `95773fd` (#163 squash)
+- **요청 내용**: "#163 머지해"
+- **진행 사항**: 채윤 님 승인(APPROVED)·MERGEABLE 확인, main이 PR 이후 바뀌지 않은 것 확인 후 squash 머지
+
+| 대상 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| pipeline main | 머지 | `2cf165e` | `95773fd` (국내 규정 발췌 12건, action_basis 국내 근거) |
+
+- **비고**: 데이터 반영은 다음 `run_all --from mart --load`(또는 정기 수집) 때. 채윤 님 리뷰 후속: ① N01에서 NDMA·NDEA 2018 빼기 찬성 ② 로사르탄·발사르탄 보도자료 원료 조건 이슈 요청(로사르탄 없는 곳 72곳, 발사르탄 없는 곳 35곳, S0508에도 발사르탄 보도자료) — 12/18 전 ③ Vendor Audit·[별표17] 발췌 생략 위치에 '…' ④ Vendor Audit PDF 13쪽인데 '12쪽'으로 적힘 ⑤ 잔류용매 발행일 2015-12가 Word 근거 규정 표에서 괜찮은지. 원격 `rule/kr-regulation-basis` 브랜치는 남아 있음
+
+## 2026-12-14 — pipeline 이슈 #164 (보도자료 원료 조건) 등록
+
+- **브랜치**: 없음 (이슈만)
+- **버전**: pipeline main `95773fd`
+- **요청 내용**: #163 리뷰 의견 2(보도자료 원료 조건) 이슈 초안 → 올리기
+- **진행 사항**: #163 데이터로 N01 88곳 중 로사르탄 없는 73곳·발사르탄 없는 36곳에 해당 보도자료가 붙는 것 확인(점수 항목 근거엔 없음), `action_basis_api` 원료 조건 칸 제안. https://github.com/AI-Campus-1st/final_ptj_bio_pipeline/issues/164 (담당 dtt-dtdt)
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `issue_press_release_condition_draft.md` | 추가 (로컬 초안, 커밋 안 함) | (없음) | #164 본문 |
+
+- **비고**: 12/18 시연 전 목표. NDMA·NDEA 2018 빼기(리뷰 의견 1)를 같은 PR로 할지 채윤 님 답 대기
+
+## 2026-12-14 — fe #62 리뷰 반영 후 머지
+
+- **브랜치**: fe `feat/draft-docx-button` → main
+- **버전**: 기준 `38b098a` → 리뷰 반영 `96ab61d` → fe main `58d2315` (#62 squash)
+- **요청 내용**: fe #62 리뷰 의견 반영하고 수정한 다음 머지
+- **진행 사항**: 채윤 님 리뷰 작은 의견 1~4 반영(5번 버튼 이름 비슷함은 시연 설명으로 둠), tsc·vite build 통과, A안 fe(5186)에 같은 파일 복사해 S0508 LLM 보고서로 화면 확인(하위 목록 33줄 들여쓰기, Word 버튼 만드는 중 표시·파일 이름, 잘못된 kind 때 be 설명 표시). PR에 반영 댓글(공개 저장소라 공장 ID 뺌), squash 머지
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| fe `src/pages/SartanSitePage.tsx` | 수정 | 하위 목록도 `•` 같은 단계, revoke 바로, 버튼 상태 없음 | 두 칸 이상 들여쓴 목록 `◦`·`li-sub`, revoke `setTimeout`, `saving` 상태 '만드는 중…' |
+| fe `src/api/sartan.ts` | 수정 | draftDocx 실패 때 상태 코드만 | `failure()`로 be `detail` (req와 같이 씀) |
+| fe `src/styles.css` | 수정 | (없음) | `.draft-body .li-sub { padding-left: 32px; }` |
+
+```
+3 files changed, 21 insertions(+), 10 deletions(-)
+```
+
+- **비고**: 처음 댓글에 공장 ID가 들어가 실행 전 막혀 빼고 다시 올림. 수정 커밋은 채윤 님 승인 뒤 커밋이라 재리뷰 없이 머지(사용자 지시). 원격 `feat/draft-docx-button` 브랜치 남아 있음. A안 fe 로컬(`wt/fe-aplan`)에도 같은 3개 파일 복사됨
+
+## 2026-12-14 — be #58 리뷰 반영(보고서 고정 문장 공문체) 후 머지
+
+- **브랜치**: be `fix/report-formal-tone` → main
+- **버전**: 기준 `71c75e8` → 리뷰 반영 `ee7a87f` → be main `0cb44f6` (#58 squash, #55·#57 닫힘)
+- **요청 내용**: be58 의견 반영해서 수정하고 머지
+- **진행 사항**: 채윤 님 리뷰 의견 1(보고서에 남은 합니다체 고정 문장) 반영, 의견 2(A13 키)는 그대로. pytest 84 passed·2 skipped(#163 데이터), 템플릿 보고서 111곳 표 밖 합니다체 줄 0. PR 댓글로 반영 내용 알림 후 머지
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| be `app/llm.py` | 수정 | 2절·5절·6절 안내, '확인할 것이 없다는 뜻은 아닙니다' 합니다체 | 모두 '~다' (SYSTEM_PROMPT 11번·FACTS 없음 문구 2곳 포함) |
+
+```diff
+- "확인 우선군은 확인 순서이며, 위험도 또는 승인 여부를 뜻하지 않습니다."
++ "확인 우선군은 확인 순서이며, 위험도 또는 승인 여부를 뜻하지 않는다."
+- 담당자가 채우는 칸입니다. 이 도구는 적합 여부나 계속 사용 여부를 판정하지 않습니다.
++ 담당자가 채우는 칸이다. 이 도구는 적합 여부나 계속 사용 여부를 판정하지 않는다.
+- …규칙으로 찾은 것입니다. … 최종 판단 때 함께 확인해야 합니다.
++ …규칙으로 찾은 것이다. … 최종 판단 때 함께 확인해야 한다.
+- (확인할 것이 없다는 뜻은 아닙니다)
++ (확인할 것이 없다는 뜻은 아니다)
+```
+
+- **비고**: 데이터 없이 돌리면 `test_template_draft_has_no_banned_terms` 503 실패는 기존과 같음. Docker be 다시 빌드 필요(#56·#58). 원격 `fix/report-formal-tone` 브랜치 남아 있음
+
+## 2026-12-14 — pipeline #164 보도자료 원료 조건 구현 (로컬, 브랜치·PR 전)
+
+- **브랜치**: 없음 (scratchpad `wt/pr-pipe`를 origin/main `95773fd`에 detached로 두고 작업)
+- **버전**: 기준 `95773fd` → 미커밋
+- **요청 내용**: pipeline 164 이슈 작업
+- **진행 사항**: `action_basis_api`(근거별 원료 조건) 추가, `action_basis_for()`로 할 일 근거를 공장 사르탄 원료명 기준으로 거름, quote 발췌가 조건 근거면 빌드 오류. 시험 2개 추가. pytest 219 passed·1 skipped. sartan_mart 다시 만들어 main 결과와 비교: 111곳, 근거 말고 차이 0, 근거 바뀐 곳 81(두 보도자료가 빠진 것뿐), 원료 안 맞는 보도자료 0곳, 붙은 곳 로사르탄 15·발사르탄 52, S0508 N01에 발사르탄 보도자료 빠지고 로사르탄 아지도는 남음
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `rules/sartan_scoring.yaml` | 수정 | 할 일 근거 고정 | `action_basis_api: {MFDS_LOSARTAN_AZIDO_2021: [로사르탄], MFDS_VALSARTAN_2018: [발사르탄]}` |
+| `src/transform/sartan_mart.py` | 수정 | `cfg["action_basis"].get(aid, [])` | `action_basis_for(aid, cfg, apis)`, quote 검사에 원료 조건 확인 |
+| `tests/test_sartan_mart.py` | 수정 | | 원료별 근거·quote 조건 시험 2개 |
+| `data/processed/sartan_sites.json` | 수정 (커밋 대상 아님) | N01 보도자료 88곳 모두 | 로사르탄 15·발사르탄 52곳만 |
+
+```
+3 files changed, 42 insertions(+), 2 deletions(-)
+```
+
+- **비고**: NDMA·NDEA 2018 빼기(#163 의견 1)는 #164에 채윤 님 답 없어 넣지 않음. 브랜치·PR은 사용자 확인 후
+
+## 2026-12-14 — pipeline PR #165 올림 (#164 보도자료 원료 조건)
+
+- **브랜치**: pipeline `rule/164-press-release-api` (main `95773fd`에서)
+- **버전**: 기준 `95773fd` → 결과 `dd22514`
+- **요청 내용**: 브랜치 만들고 올려
+- **진행 사항**: 위 #164 구현을 커밋·push, https://github.com/AI-Campus-1st/final_ptj_bio_pipeline/pull/165 (Closes #164, 리뷰 요청 10010197, 담당 dtt-dtdt). 본문은 로컬 `pr164_draft.md`(커밋 안 함)
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `rules/sartan_scoring.yaml`, `src/transform/sartan_mart.py`, `tests/test_sartan_mart.py` | 수정 | 위 항목과 같음 | 커밋 `dd22514` (3 files, +42 −2) |
+| `pr164_draft.md` | 추가 (로컬 초안) | (없음) | PR 본문 |
+
+- **비고**: 머지 뒤 `run_all --from mart --load` 필요. NDMA·NDEA 2018 빼기는 채윤 님 답 대기
+
+## 2026-12-14 — pipeline #164 댓글 반영 (N01 근거에서 NDMA·NDEA 2018 빼기, PR #165에 더함)
+
+- **브랜치**: pipeline `rule/164-press-release-api`
+- **버전**: `dd22514` → `a5c4fb0` (push)
+- **요청 내용**: 164 댓글 확인하고 작업 마무리
+- **진행 사항**: 채윤 님 #164 댓글(같은 PR에서 N01 근거에서 `MFDS_NDEA_2018` 빼기, 규정 목록엔 남김) 반영. pytest 219 passed·1 skipped. main 대비 111곳: 근거 밖 차이 0, N01 88곳 근거만 바뀜(두 보도자료·2018 잠정기준 빠짐), NDEA 0곳, S0508 N01 근거 6개가 댓글 기대값과 같음. PR #165 제목·본문 고치고 반영 댓글. 채윤 님 승인 전이라 머지 안 함
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `rules/sartan_scoring.yaml` | 수정 | N01 근거 8개 (MFDS_NDEA_2018 포함) | 7개, 날짜 주석 추가 |
+| `tests/test_sartan_mart.py` | 수정 | | N01에 MFDS_NDEA_2018 없음 확인 한 줄 |
+| `pr164_draft.md` | 수정 (로컬 초안) | 의견 1 미반영 | 제목·본문에 반영 |
+
+```diff
+- N01: [FDA_NITRO_API, MFDS_NITRO, ICH_Q7_11.2, MFDS_NDEA_2018, MFDS_IMPURITY_METHODS_2026, ...]
++ N01: [FDA_NITRO_API, MFDS_NITRO, ICH_Q7_11.2, MFDS_IMPURITY_METHODS_2026, ...]
+```
+
+- **비고**: 승인 뒤 머지하면 #164 자동 닫힘. 그 뒤 `run_all --from mart --load` 필요
+
+## 2026-12-14 — pipeline PR #165 머지 (#164 닫힘)
+
+- **브랜치**: pipeline `rule/164-press-release-api` → main
+- **버전**: `a5c4fb0` → pipeline main `7e703a8` (squash)
+- **요청 내용**: 그냥 머지해 (채윤 님 승인 없이 사용자 지시로 머지)
+- **진행 사항**: 충돌 없음 확인 후 squash 머지, #164 자동 닫힘
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| pipeline main | 수정 | `95773fd` | `7e703a8` (보도자료 원료 조건, N01에서 NDEA 2018 빼기) |
+
+- **비고**: 리뷰 승인 없이 머지됨. `run_all --from mart --load` 해야 화면 반영. 원격 `rule/164-press-release-api` 브랜치 남아 있음
+
+## 2026-12-15 — 로컬 pipeline을 main으로 맞추고 run_all --from mart (사용자가 VS Code에서 실행)
+
+- **브랜치**: 로컬 pipeline 체크아웃 (detached)
+- **버전**: pipeline `d3b0d44` → `7e703a8` (origin/main), 미커밋
+- **요청 내용**: VS Code에서 돌릴 run_all 명령 안내 → 사용자가 실행
+- **진행 사항**: 채윤 님이 12/14 수집을 main(#157)에 이미 올린 것 확인. 로컬 12/14 수집 결과는 지우지 않고 보관(stash `hanju-1214-collect-backup`, `..\raw_1214_backup\` 원자료 7개, `..\snapshot_1214_backup\` 스냅샷 4개) 후 main으로 이동. `run_all --from mart` 4단계 완료, load는 건너뜀(DATABASE_URL 없음). 8080 API 확인: 기준일 2026-12-14, S0508 1군, 점수 이유 해요체, 국내 규정 칩, N01 근거 6개(#165)
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `data/processed/sartan_sites.json` (커밋 대상 아님) | 수정 | d3b0d44 코드 결과 | main 코드 결과, 111곳·군 4/27/9/71 그대로 |
+| `data/manual/regulatory_signals.csv` | 수정 (미커밋) | main | 줄 순서만 다름 (정렬하면 같음) |
+
+- **비고**: DB(변경 사항·정기 재평가 화면)는 12/09 묶음까지라 `--load` 필요. Docker be 다시 빌드(#56·#58) 아직. 보관한 stash·백업 폴더는 확인 뒤 정리
+
+## 2026-12-15 — 5186 화면(8014 be)을 최신 main 코드·데이터로 바꿈 (로컬)
+
+- **브랜치**: 없음 (scratchpad 로컬 실행 설정만)
+- **버전**: be `0cb44f6`(wt/pr-be, main) · pipeline `7e703a8` 결과 · fe `wt/fe-aplan`(fe #62 + 리뷰 수정)
+- **요청 내용**: 5186 최신화
+- **진행 사항**: 8014 실행 스크립트를 be-sample(예전 A안) → pr-be(be main), 데이터 wt/preg → 로컬 pipeline `data/processed`로 바꾸고 다시 켬(404 탭 닫음). 5186 S0508 확인: 기준일 2026-12-14, 점수 이유 해요체, 국내 규정 칩, N01 근거 6개, LLM 보고서 머리글·Word 버튼, 보고서 해요체 줄 0, 6절 '칸이다', 발사르탄 보도자료 없음
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| scratchpad `run_be_aplan.py` (저장소 밖) | 수정 | `wt/be-sample` + `wt/preg` 데이터 | `wt/pr-be` + pipeline `data/processed/sartan_sites.json` |
+
+- **비고**: Docker 8080은 그대로(be·fe 다시 빌드 전). 8014의 DB는 로컬 DB(12/09 묶음까지)
+
+## 2026-12-15 — 화면 문장 해요체 통일, 보고서만 공문체 (로컬 버전, 브랜치·PR 전)
+
+- **브랜치**: 없음 (scratchpad `wt/fe-aplan` = fe main `58d2315` detached, `wt/pr-be` = be main `0cb44f6` detached)
+- **버전**: fe `58d2315` · be `0cb44f6` → 미커밋 (패치 scratchpad `fe_haeyo_1215.patch`, `be_haeyo_1215.patch`)
+- **요청 내용**: 화면 문장을 모두 해요체로, 보고서만 공문체로 나오는 버전
+- **진행 사항**: fe-aplan을 main으로 옮김(이전 차이는 `fe_aplan_before_main_1215.patch`로 보관). fe 화면 문구 합니다체 70여 곳 → 해요체(16개 파일). 재평가 보고서 미리보기(ReevalReport)는 고정 문장을 공문체로 바꾸고, pipeline 해요체 문장(추가 확인·변경 사항·483 안내)은 새 `src/formal.ts`(be formal()과 같은 표)로 공문체 변환. be 화면 안내·오류 문구(초안 안내, 실시간 조회, 404·503 메시지) 해요체. 확인: be pytest 84 passed·2 skipped, fe tsc·vite build 통과, fe·be formal 결과 54문장 일치, 5186 S0508 탭별 합니다체 0(질의 문장 인용만 남김), 재평가 보고서 해요체 0·공문체 18문장
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| fe `src/**` 16개 (App, api 3, components 8, pages 5) | 수정 | '~습니다/~입니다' | '~어요/~예요' |
+| fe `src/components/ReevalReport.tsx` | 수정 | 합니다체 + pipeline 해요체 섞임 | 공문체 '~다', `formal()` 적용 |
+| fe `src/formal.ts` | 추가 | (없음) | 해요체 → 공문체 변환 (be와 같은 표 + '확인하세요→확인한다') |
+| be `app/llm.py`, `live.py`, `sartan_store.py`, `api/sartan.py`, `api/sites.py` | 수정 | 화면 안내·오류 합니다체 | 해요체 (SYSTEM_PROMPT·질의서 문장은 그대로) |
+
+```
+fe: 17 files changed (+1 새 파일), be: 5 files changed, 15 insertions(+), 15 deletions(-)
+```
+
+- **비고**: 질의서(공급업체에 보내는 문서)와 화면의 '질의 문장' 미리보기, 규정 원문 인용은 그대로 둠. 8014 다시 켬(404 탭 닫음). 브랜치·PR은 사용자 확인 후
+
+## 2026-12-15 — 화면 해요체 통일 PR 올림 (fe #63, be #59)
+
+- **브랜치**: fe `style/screen-haeyo` (main `58d2315`에서), be `style/screen-notice-haeyo` (main `0cb44f6`에서)
+- **버전**: fe `58d2315` → `1eba530`, be `0cb44f6` → `8d22e7a` (push)
+- **요청 내용**: 브랜치 만들고 올려
+- **진행 사항**: 위 로컬 버전을 커밋·push. https://github.com/AI-Campus-1st/final_ptj_bio_fe/pull/63 (18 files +110 −81, `src/formal.ts` 추가), https://github.com/AI-Campus-1st/final_ptj_bio_be/pull/59 (5 files +15 −15). 둘 다 리뷰 요청 10010197, 담당 dtt-dtdt. fe 본문 공장 ID 0 확인. 본문은 로컬 `pr_haeyo_draft.md`(커밋 안 함)
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| fe 17개 + `src/formal.ts` | 수정·추가 | 위 항목과 같음 | 커밋 `1eba530` |
+| be 5개 | 수정 | 위 항목과 같음 | 커밋 `8d22e7a` |
+| `pr_haeyo_draft.md` | 추가 (로컬 초안) | (없음) | PR 본문 2개 |
+
+- **비고**: `vite.aplan.config.ts`(로컬 5186 설정)는 커밋 안 함. 5186·8014는 이 두 브랜치 코드로 계속 떠 있음
+
+## 2026-12-15 — fe #63·be #59 리뷰 의견 반영
+
+- **브랜치**: fe `style/screen-haeyo`, be `style/screen-notice-haeyo`
+- **버전**: fe `1eba530` → `c8bb1e5`, be `8d22e7a` → `9565d6a` (push)
+- **요청 내용**: 채윤 님 fe #63 리뷰 의견 반영 (1: 확인하세요 대응·be와 표 맞추기, 3: '자료다'). 2번(대응표 한 곳으로)은 시연 뒤 후속
+- **진행 사항**: fe·be 공문체 대응표를 같게 맞춤. 확인: be pytest 84 passed·2 skipped, fe tsc·vite build 통과, 124문장 fe·be 결과 같음·해요체 0, 483 안내 fe·be 모두 "확인해야 한다"
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| fe `src/formal.ts` | 수정 | `["확인하세요", "확인한다"]` | `["확인하세요", "확인해야 한다"]` |
+| fe `src/components/ReevalReport.tsx` | 수정 | 회사 안 자료이다. | 회사 안 자료다. |
+| be `app/llm.py` | 수정 | `FORMAL_PHRASES = [("해 주세요", "해야 한다")]` | `+ ("확인하세요", "확인해야 한다")` (fe와 같은 표) |
+| `pr_haeyo_reply_draft.md` | 추가 (로컬 초안) | (없음) | 두 PR 답글 초안 |
+
+- **비고**: 답글 게시·머지는 사용자 확인 후
+
+## 2026-12-15 — fe #63·be #59 답글 달고 머지
+
+- **브랜치**: fe `style/screen-haeyo`, be `style/screen-notice-haeyo` → 각 main
+- **버전**: fe `c8bb1e5` → main squash `217d956`, be `9565d6a` → main squash `c679a51`
+- **요청 내용**: 답글 달고 머지해
+- **진행 사항**: `pr_haeyo_reply_draft.md` 내용으로 두 PR에 답글(공장 ID 0 확인) 단 뒤 squash 머지. 원격 브랜치는 지우지 않음
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| (저장소 파일 변경 없음) | - | fe #63·be #59 열림 | 둘 다 MERGED |
+
+- **비고**: 남은 일 — 대응표를 한 곳(be API)으로 모으는 것은 시연 뒤 후속, Docker 8080 다시 빌드 안 함
+
+## 2026-12-15 — pipeline #166 이슈 올림 (규정 칩 한글 이름 `label`)
+
+- **브랜치**: `claude/dmf-fda-pii-removal-14bf97` (코드 변경 없음)
+- **버전**: 기준 `7ed2dc8` → 미커밋
+- **요청 내용**: 칩 이름 바꾸는 이슈 초안대로 업로드
+- **진행 사항**: `issue_reg_label_draft.md` 제목·본문 그대로 https://github.com/AI-Campus-1st/final_ptj_bio_pipeline/issues/166 생성 (담당 dtt-dtdt, 본문에서 10010197 언급)
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `issue_reg_label_draft.md` | 추가 (로컬 초안) | (없음) | 이슈 본문 (규정 목록 `label` 칸, 국내 15건 이름 초안) |
+
+- **비고**: 채윤 님 의견(약칭·해외 규정 이름) 받은 뒤 작업
+
+## 2026-12-15 — 규정 칩 짧은 이름 작업 (pipeline #166, 로컬·브랜치 전)
+
+- **브랜치**: 없음 (pipeline 로컬 checkout detached `7e703a8`, scratchpad `wt/fe-aplan` detached `217d956`, `wt/pr-be` detached `c679a51`)
+- **버전**: 미커밋 (패치 scratchpad `fe_label_1215.patch`, `be_label_1215.patch`)
+- **요청 내용**: #166 채윤 님 댓글(이름 4개 조정, 해외 4개 추가) 반영해서 작업
+- **진행 사항**: 규정 28건에 label, fe 칩·인용 출처·목록 점수 표가 label 사용, be 목록 API에 regulation_labels. 확인: pipeline pytest 220 passed·1 skipped, 다시 만든 sartan_sites.json은 label 말고 main과 같음, be pytest 85 passed·2 skipped, fe tsc·vite build 통과, 5186 상세 칩 19종·목록 점수 표 칩 모두 짧은 이름, 1280 폭 칩 줄 모두 한 줄
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| pipeline `rules/regulations_collected.json` | 수정 | 발췌에 이름 칸 없음 | 28건 `label` (예: 완제 GMP 고시 [별표17] 5.4) |
+| pipeline `tests/test_sartan_mart.py` | 수정 | - | label 있음·20자 이하·안 겹침 시험 |
+| pipeline `data/processed/sartan_sites.json` | 다시 만듦 (gitignore) | regulations에 label 없음 | label 28건, 나머지 같음 |
+| fe `components/Regulation.tsx`·`Todo.tsx`·`pages/SartanPage.tsx`·`api/sartan.ts` | 수정 | 칩 = ID | 칩 = label (없으면 ID), 목록 점수 표도 이름·연도 |
+| be `app/api/sartan.py`, `tests/test_sartan.py` | 수정 | 목록 응답에 규정 정보 없음 | `regulation_labels` (label·issued·issued_type) |
+| `pr_reg_label_draft.md` | 추가 (로컬 초안) | (없음) | PR 본문 3개 |
+
+```diff
+# fe components/Regulation.tsx
+-      {id.replace(/_/g, " ")}
++      {name}   // useRegName(id): label 있으면 그것, 없으면 ID
+```
+
+- **비고**: FDA_NITRO_ROOT는 댓글에 없어 'FDA 니트로사민 지침 III.B'로 짝 맞춤(PR에 적음). 브랜치·PR은 사용자 확인 후. pipeline 로컬의 `regulatory_signals.csv` 차이(행 순서만)는 이 작업과 무관, 커밋 안 함
+
+## 2026-12-15 — 규정 칩 짧은 이름 PR 3개 올림 (pipeline #167, be #60, fe #64)
+
+- **브랜치**: pipeline `rule/166-reg-label` (main `7e703a8`에서), be `feat/list-reg-labels` (`c679a51`에서), fe `feat/reg-chip-label` (`217d956`에서)
+- **버전**: pipeline → `3781236`, be → `047837c`, fe → `b29b6ee` (push)
+- **요청 내용**: 브랜치 만들고 올려
+- **진행 사항**: 위 로컬 작업을 커밋·push하고 PR 생성. https://github.com/AI-Campus-1st/final_ptj_bio_pipeline/pull/167 (Closes #166), https://github.com/AI-Campus-1st/final_ptj_bio_be/pull/60, https://github.com/AI-Campus-1st/final_ptj_bio_fe/pull/64. 모두 리뷰 요청 10010197, 담당 dtt-dtdt. 본문 공장 ID 0 확인. 본문은 로컬 `pr_reg_label_draft.md`
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| pipeline 2개, be 2개, fe 4개 | 수정 | 위 항목과 같음 | 각 커밋 |
+
+- **비고**: pipeline 로컬 checkout은 이제 `rule/166-reg-label` 브랜치 (`regulatory_signals.csv` 행 순서 차이는 커밋 안 함). fe `vite.aplan.config.ts` 커밋 안 함
+
+## 2026-12-15 — pipeline #167 댓글 반영: 예행연습 전 반영으로 3개 머지
+
+- **브랜치**: pipeline `rule/166-reg-label`, be `feat/list-reg-labels`, fe `feat/reg-chip-label` → 각 main
+- **버전**: pipeline main `2cc5ba4`, be main `eec74b3`, fe main `fb467a5` (squash)
+- **요청 내용**: #167 댓글(예행연습 전에 fe·be까지 넣을지) 반영 → 사용자 선택 "3개 다 머지"
+- **진행 사항**: #167에 답글(예행연습 전 반영, DB 적재 불필요, Word 전체 이름 유지, fe #64 의견 1·2는 시연 뒤 후속) 후 pipeline → be → fe 순서로 squash 머지. #166 자동 닫힘. 로컬 pipeline checkout·scratchpad fe-aplan·pr-be를 각 main(detached)으로 옮김
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| (저장소 파일 변경 없음) | - | #167·be #60·fe #64 열림 | 모두 MERGED, #166 CLOSED |
+
+- **비고**: 후속 — fe 칩 마우스 올림에 전체 문서명·조항, 초안 칩 연도 두 번 표시 (fe #64 의견 1·2). 8080 Docker 다시 빌드 안 함
+
+## 2026-12-15 — DB 적재 확인과 Docker(8080) 최신화
+
+- **브랜치**: 로컬 be `main` `e264c5c` → `eec74b3`, fe `main` `6a7916c` → `fb467a5` (fast-forward), pipeline detached `2cc5ba4`
+- **버전**: 저장소 커밋 없음
+- **요청 내용**: DB 적재 결과 누락 확인, Docker 최신화
+- **진행 사항**: 사용자가 pipeline `.env`에 DATABASE_URL을 직접 넣고 `run_all --from mart --load` 실행. DB 조회로 2026-12-14 묶음이 결과 파일과 같음을 확인(평가 111·점수 항목 262·할 일 369·변경 사항 445, 군 4/27/9/71). be·fe 로컬 checkout을 origin/main으로 앞당기고 `docker compose up -d --build be fe`, nginx 재시작. 8080 S0508: 칩 19종 짧은 이름·ID 모양 0, 합니다체 줄 0, 자료 기준일 2026-12-14, 변경 사항 API 200 (기준 2026-11-25 → 2026-12-14)
+
+| 대상 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| DB mart (2026-12-14) | 추가 | 11-25·12-09 묶음만 | 12-14 묶음 (111·262·369·445) |
+| Docker be·fe 이미지 | 다시 빌드 | be 12/14, fe 12/11 이미지 | be `eec74b3`, fe `fb467a5` |
+
+- **비고**: core.sites 116곳(upsert, 11-25에만 있던 5곳 유지), core.regulatory_signals·citation_texts·mart.regulation_passages는 적재 대상 아님(0건). db·nginx 이미지는 그대로
+
+## 2026-12-15 — 머지된 내 원격 브랜치 정리
+
+- **브랜치**: 4개 저장소 원격 (코드 변경 없음)
+- **버전**: 저장소 커밋 없음
+- **요청 내용**: 작업 끝난 브랜치 닫기 → 사용자 선택 '내 브랜치만'
+- **진행 사항**: dtt-dtdt가 올린 PR이 MERGED이고 브랜치 끝 커밋이 PR 끝 커밋과 같은 것만 원격에서 삭제 56개 (pipeline 29·be 16·fe 7·pjt 4). 각 PR 화면 'Restore branch'로 복구 가능. 목록은 scratchpad `deleted_branches.txt`
+
+| 대상 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| 원격 브랜치 | 삭제 | 111개 (main 제외) | 55개 남음 (채윤 님 브랜치, 머지 뒤 커밋 있는 data/29·data/37·docs/31, 닫힌 #44·fe #15, PR 없는 fe assets/14-screenshots) |
+
+- **비고**: 로컬 브랜치·이 세션 브랜치는 건드리지 않음
+
+## 2026-12-15 — 확인 필요도 점수 채점 기준 다시 짜기 (초안, 배점 빈칸)
+
+- **브랜치**: `claude/dmf-fda-pii-removal-14bf97` (코드 변경 없음)
+- **버전**: 기준 `7ed2dc8` → 미커밋
+- **요청 내용**: 채점 기준을 다시 짜기 (배점은 사용자가 정함). 이번 주 식약처 규정이 점수에 반영되지 않은 점에서 출발
+- **진행 사항**: pipeline main `2cc5ba4` 결과(111곳)로 신호·식약처 데이터 분포 집계(국내 29곳 중 L1 20, 식약처 실사 3년 27곳, '중요' 지적 3·'기타' 131건/16곳·비공개 15건, CEP 철회 확정 5·유효 확정 16, 니트로사민 사건 8곳 중 확정 2, 행정처분 4곳은 모두 GMP 무관). 국내 공급자 평가 규정([별표17] 5.4, Vendor Audit 지침)에 맞춘 A~G 묶음 초안 작성: 유지 15, 변경 1(B4 외부 실사 경과를 FDA·EU·식약처로), 신규 9(A6·B5·C6·C7·C8·D2·E2·F3·F4)
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `scoring_redesign_draft.md` | 추가 (로컬 초안) | (없음) | 항목·조건·공장 수·근거 규정·지금 배점·빈 배점 칸, 정할 것 5개 |
+
+- **비고**: 규칙 변경은 채윤 님 승인 필요. 배점 정해지면 111곳 비교표 → pipeline 이슈
+
+## 2026-12-15 — 채점 기준 초안: B4 3년 확정, B5 데이터 확인
+
+- **브랜치**: `claude/dmf-fda-pii-removal-14bf97` (코드 변경 없음)
+- **버전**: 기준 `7ed2dc8` → 미커밋
+- **요청 내용**: B4 3년·5년 비교 → 3년으로 정함, B5(서면 평가만) 설명. 품질 이력 불량 제조소 조회(20곳)
+- **진행 사항**: B4 3년 15곳·5년 2곳(지금 S11 6곳 중 4곳은 EU·식약처 최근 실사로 빠짐). S11 5년 근거는 기록에 없음(#22, 다른 FDA 항목 5년과 맞춘 것으로 추정). 식약처 실사 방식 표기 확인: 비대면·현장 외 조사 4건, 이 중 외부 근거가 그것뿐인 공장 2곳. FDA 자료에는 현장·원격 구분 칸 없음
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `scoring_redesign_draft.md` | 수정 (로컬 초안) | B4 N년 미정, B5 계산 필요 | B4 3년·15곳, B5 조건 구체화·2곳, 정할 것 2번 완료 표시 |
+
+- **비고**: B5 넣을지는 미정
+
+## 2026-12-15 — 확인 그룹 분류 기준 다시 짜기 (초안, 이름 그룹)
+
+- **브랜치**: `claude/dmf-fda-pii-removal-14bf97` (코드 변경 없음)
+- **버전**: 기준 `7ed2dc8` → 미커밋
+- **요청 내용**: 1~4군 대신 국내 규정·Vendor Audit 틀로 분류 기준 다시 짜고 직관적인 그룹 이름 붙이기
+- **진행 사항**: 군 기준 이력 확인(11/26 FDA·EU 기준으로 시작, 12/11 식약처 데이터 추가, Vendor Audit·[별표17]은 12/14 근거로만). 5그룹 초안(중대 조치 4 · 품질 이력 18 · 근거 없음 27 · 근거 오래됨 12 · 특이 신호 없음 50)을 111곳으로 시험 분류하고 지금 군과 대조(4군 71 → 50, 21곳 앞으로). 계산 결과 scratchpad `regroup_1215.json`
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `group_redesign_draft.md` | 추가 (로컬 초안) | (없음) | 그룹 5개 이름·화면 설명·조건·공장 수, 지금 군 대조표, 정할 것 4개, 손댈 곳 |
+
+- **비고**: fe#11·pjt#23 결정을 고치는 것이라 채윤 님 합의 필요, 시연 뒤 적용 추천
+
+## 2026-12-15 — fe #66(사이드바 메뉴) 리뷰 확인
+
+- **브랜치**: 리뷰 대상 fe `feat/sidebar-nav` `e9b8e14` (채윤 님). scratchpad `wt/fe-aplan`(5186)을 이 커밋(detached)으로 옮겨 확인
+- **버전**: 저장소 커밋 없음
+- **요청 내용**: fe #66 확인
+- **진행 사항**: diff 읽기, tsc·vite build 통과, 5186+8014(DB)에서 메뉴·주소·새로고침·뒤로 가기·예전 `#site=`·375 폭 확인. 군 탭 `?grade=`가 메뉴 이동 뒤에도 남아 '내 공급처'가 일부만 보이는 문제 발견
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `fe66_review_draft.md` | 추가 (로컬 초안) | (없음) | 승인 + 의견 2개(군 탭 남음, 안 쓰는 CSS) |
+
+- **비고**: 리뷰 게시는 사용자 확인 후. 5186은 지금 PR #66 코드
+
+- **추가 (게시)**: 승인 리뷰 게시 (fe #66, 본문 = `fe66_review_draft.md`, 공장 ID 0)
+
+## 2026-12-15 — fe #66 머지 확인 (아직 열림), 리뷰 반영 커밋 확인
+
+- **브랜치**: 리뷰 대상 fe `feat/sidebar-nav` `2a87541` (채윤 님 리뷰 반영). scratchpad `wt/fe-aplan`(5186)을 이 커밋으로 옮김
+- **버전**: 저장소 커밋 없음
+- **요청 내용**: fe 머지 확인하고 로컬 React(fe) 최신화
+- **진행 사항**: #66은 아직 OPEN(머지 안 됨) → 로컬 fe main(`fb467a5`)은 원격 main과 같아 최신화할 것 없음. 리뷰 반영 커밋 `2a87541`(메뉴 이동 시 `?grade=`·`?filter=` 지움, 안 쓰는 CSS 삭제)을 5186에서 확인: 1군 선택 → 내 공급처 3곳 전부, 뒤로 가기 → 1군 4곳 유지. tsc 통과
+- **비고**: 머지되면 로컬 fe `git pull`, 5186 main 복귀, docker 8080 fe 다시 빌드
+
+## 2026-12-15 — fe #66 머지 뒤 로컬 fe·5186·docker 8080 최신화
+
+- **브랜치**: 로컬 fe `main` `fb467a5` → `7ebe1da` (fe #66 squash, 12/15 13:02 머지)
+- **버전**: 저장소 커밋 없음
+- **요청 내용**: fe #66 머지되면 로컬 React(fe) 최신화
+- **진행 사항**: 머지 대기(1분 간격 확인) → `FE/final_ptj_bio_fe` fast-forward, scratchpad `wt/fe-aplan`(5186) `origin/main` `7ebe1da`로, `docker compose up -d --build fe` + nginx 재시작
+- **확인**: 8080·5186 모두 왼쪽 메뉴 3개(내 공급처 배지 3), 8080 목록 111곳, 5186 `#site=S0508` 상세 열림
+
+## 2026-12-15 — 확인 그룹 개편 PR 초안 (pipeline)
+
+- **브랜치**: `claude/dmf-fda-pii-removal-14bf97` (코드 변경 없음)
+- **버전**: 기준 `7ed2dc8` → 미커밋 (pipeline main `2cc5ba4` 기준으로 작성)
+- **요청 내용**: 5개 이름 그룹 분류안을 PR 초안으로
+- **진행 사항**: `next_actions.yaml` priority·`sartan_mart.py` na_sig·`snapshot.py` by_grade 등 손댈 곳 확인, 새로 필요한 신호 4개(mfds_gmp_fail, cep_withdrawn, nitrosamine_event_unconfirmed, onsite_within_3y) 정리
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `pr_group_redesign_draft.md` | 추가 (로컬 초안) | (없음) | 제목·본문(왜, 그룹 표, 지금 군 대조, 바꾼 것, 확인, 정할 것 5, 따라오는 PR, 시연 영향) |
+
+- **비고**: 규칙 변경이라 이슈로 채윤 님 합의 먼저, 시연 뒤 머지 추천. 구현·게시는 안 함
+
+## 2026-12-15 — 확인 그룹 개편 이슈 초안 (pipeline)
+
+- **브랜치**: `claude/dmf-fda-pii-removal-14bf97` (코드 변경 없음)
+- **버전**: 기준 `7ed2dc8` → 미커밋
+- **요청 내용**: 그룹 개편 PR 앞에 올릴 이슈 초안
+- **진행 사항**: 배경(11/26 기준, 12/14 국내 규정은 근거로만), 5그룹 제안 표, 지금 군 대조, 의견 받을 것 5개, 정해지면 할 일 정리
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `issue_group_redesign_draft.md` | 추가 (로컬 초안) | (없음) | 이슈 제목·본문 |
+
+- **비고**: 게시 안 함. 올라가면 PR 초안의 `#<이슈번호>` 채우기
+
+- **추가 (게시)**: pipeline 이슈 #168로 올림 (담당 dtt-dtdt, 공장 ID·회사명 0). PR 초안의 이슈 번호를 #168로 채움
+
+## 2026-12-15 — pipeline #168 확인 그룹 v2 구현 (브랜치 없음, 미커밋)
+
+- **브랜치**: 없음. pipeline main `2cc5ba4`에서 scratchpad `wt/pipe-168`(detached)에 작업. 자료는 로컬 pipeline `data/`를 덮어쓰지 않고 복사
+- **버전**: 기준 pipeline `2cc5ba4` → 미커밋 (이 저장소 기준 `7ed2dc8`)
+- **요청 내용**: #168 작업. 결정: 채윤 님 의견 5개(모두 초안 안), 재평가 기록에 기준 버전 + 그룹 이름 둘 다, EU도 실사일 3년
+- **진행 사항**: 그룹 5개(grade_version 2)와 새 신호 6개 구현, 추가 확인 문구 그룹 이름으로, 스냅샷 비교에 '기준 변경' 구분, 시험 추가. 자료 확인 중 CEP '철회'가 모두 보유자 자진 철회·만료임을 발견해 C-CEPS 기준(정지·EDQM 철회만)으로 → 분포 4/16/28/11/52 (이슈 4/18/27/12/50)
+
+| 파일 (pipeline) | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `rules/next_actions.yaml` | 수정 | priority 4단계(숫자만) | grade_version 2, 5단계 name·meaning, R-MFF, '중대 조치 사유' |
+| `rules/sartan_scoring.yaml` | 수정 | windows 5개 | onsite_years 3, 신호 설명 6개 (점수 그대로) |
+| `rules/missed_checks.yaml` | 수정 | v3, '{grade}군' 문구, M08 grade==4 | v4, '{grade_name}' 그룹, M08 grade>=3 |
+| `src/transform/sartan_mart.py` | 수정 | 군 숫자만 | 새 신호, grade_name·grade_version, meta.grades, EU 실사 종료일 |
+| `src/snapshot.py` | 수정 | 군 변경 = 값 바뀜 | 기준 버전 다르면 change 'criteria', criteria_changed, grade_version |
+| `tests/test_sartan_mart.py`, `tests/test_snapshot.py` | 수정 | v1 기준 | v2 경계·분포·기준 변경 시험 |
+| `pr_group_redesign_draft.md` (이 저장소, 로컬 초안) | 수정 | 구현 전 초안 | 실제 숫자·구현 내용 |
+
+```
+     rules/missed_checks.yaml     |  24 +++++-----
+     rules/next_actions.yaml      |  72 +++++++++++++++++++++++-------
+     rules/sartan_scoring.yaml    |   8 ++++
+     src/snapshot.py              |  55 +++++++++++++++++++----
+     src/transform/sartan_mart.py |  82 +++++++++++++++++++++++++++--------
+     tests/test_sartan_mart.py    | 101 ++++++++++++++++++++++++++++++++-----------
+     tests/test_snapshot.py       |  28 ++++++++++++
+     7 files changed, 289 insertions(+), 81 deletions(-)
+```
+
+```diff
+# rules/next_actions.yaml (발췌)
+-  - level: 2
+-    when: "evidence_tier in ['L3', 'L 확인불가']"
++grade_version: 2
++  - level: 2
++    name: 품질 이력
++    when: fda_oai_ever or warning_letter_date is not None or import_alert_past or (VAI and repeat) or has_data_integrity
++          or mfds_major_finding or cep_quality_action or nitrosamine_same_company
++  - level: 4
++    name: 근거 오래됨
++    when: "not onsite_within_3y"
+```
+
+- **확인**: pytest 224 passed, 1 skipped. main 결과 대비 점수·할 일 목록 111곳 같음, M08 2곳 빠짐
+- **비고**: be `mart.site_assessments` CHECK(grade 1~4) 때문에 be 스키마 변경 전에는 `--load` 불가. be·fe·pjt 후속 PR 필요. 브랜치 생성·push는 사용자 확인 후
+
+- **추가 (게시)**: 브랜치 `rule/168-group-names` 커밋 `efe5cbd`(파일 7) push, pipeline PR #169 (검토 10010197, 본문 = `pr_group_redesign_draft.md` 본문, 공장 ID 0)
+
+## 2026-12-15 — be: 확인 그룹 숫자(grade) 범위 제한 없애기 (pipeline #169 대비)
+
+- **브랜치**: 없음. be main `eec74b3`에서 scratchpad `wt/be-grade`(detached)에 작업
+- **버전**: 기준 be `eec74b3` → 미커밋
+- **요청 내용**: be에서 grade 제한 없애기 (그룹 5 '특이 신호 없음' 적재 가능하게)
+- **진행 사항**: 004처럼 새 init 파일 005로 `CHECK (grade BETWEEN 1 AND 4)` 삭제(여러 번 실행해도 같음), 열 설명에 버전별 뜻. 로컬 docker DB에 적용(두 번 실행 확인, CHECK 0개), grade 5 넣기 되는지 트랜잭션으로 시험 후 되돌림. be pytest: main 폴더 84 passed·3 skipped (작업 폴더는 pipeline 결과 파일이 없어 1건 503, 변경과 무관)
+
+| 파일 (be) | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `db/init/005_grade_any.sql` | 추가 | (없음) | `ALTER TABLE mart.site_assessments DROP CONSTRAINT IF EXISTS site_assessments_grade_check` + 열 설명 |
+| `docs/schema.md` | 수정 | 6절까지 | 7절 '확인 그룹 숫자 범위 제한 없애기', 관련에 pipeline #168·#169 |
+
+| 로컬 DB | 전 | 후 |
+|---|---|---|
+| `mart.site_assessments` CHECK 제한 | 1개 (1~4) | 0개 |
+| 행 grade 분포 | 1:7 · 2:118 · 3:25 · 4:188 | 같음 (데이터 변경 없음) |
+
+- **비고**: 브랜치·push는 사용자 확인 후. 재평가 기록 grade_version 칸, 'N군' 문구는 별도
+
+- **추가 (게시)**: be 브랜치 `feat/grade-any` 커밋 `0470521`(파일 2) push, be PR #61 (검토 10010197)
+
+## 2026-12-15 — be: 확인 그룹 이름·재평가 기록 기준 버전 (be #61 리뷰 후속)
+
+- **브랜치**: 없음. be `origin/feat/grade-any`(`0470521`, #61)에서 scratchpad `wt/be-grade2`(detached)에 작업
+- **버전**: 기준 be `0470521` → 미커밋
+- **요청 내용**: be #61 리뷰 의견 반영 (재평가 기록에 grade_version). 범위 질문에 'N군 문구도 한 PR로' 선택
+- **진행 사항**: 006으로 재평가 기록 grade_version 칸(예전 기록 1), saved_state.grade_name, 바뀐 것 API 확인 그룹 이름·기준 변경(criteria) 표시, 보고서 '확인 우선군/N군' → '확인 그룹/그룹 이름'(meta.grades, 공문체). pytest 87 passed·2 skipped, 임시 DB(001~006 + pipeline #169 적재) DB 시험 10 passed·기준 변경 표시 확인 뒤 임시 DB 삭제. 로컬 docker DB에는 006 적용 안 함 (지금 be 코드와 같이 들어가야 함). PR 초안 `be_grade_names_pr_draft.md`
+
+| 파일 (be) | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `db/init/006_reeval_grade_version.sql` | 추가 | (없음) | `app.reevaluations.grade_version integer NOT NULL` (예전 기록 1, 기본값 없앰) |
+| `app/reeval_store.py` | 수정 | saved_state {signals, evidence_tier, grade, score, rank} | + grade_name, 칸 grade_version, 목록 API에 grade_version |
+| `app/changes_store.py` | 수정 | 확인 우선군 before/after 숫자 | 확인 그룹 이름, 버전 다르면 '확인 그룹 (기준 변경)'·criteria·versions |
+| `app/llm.py` | 수정 | `{grade}군: GRADE_MEANING` | `grade_parts/grade_label/grade_terms` (v2 이름·뜻, v1은 N군), 7절 '확인 그룹 기준 vN' |
+| `tests/test_sartan.py`, `tests/test_reeval.py` | 수정 | 군 문구 기대 | 확인 그룹 문구 + v2 보고서·기준 변경 시험 2개 |
+| `docs/schema.md` | 수정 | 7절까지 | 8절 006 |
+
+```diff
+# app/llm.py (score_section)
+-            f"| 확인 우선군 | 확인 우선 {site['grade']}군: {GRADE_MEANING.get(site['grade'], '')} |",
++            f"| 확인 그룹 | {grade_label(site, meta)} |",
+```
+
+- **비고**: 브랜치·push는 사용자 확인 후. fe 표시(ConclusionCard `{grade}군`, 기준 변경 한 줄)는 채윤 님 fe PR
+
+- **추가 (게시)**: be 브랜치 `feat/grade-names` 커밋 `9cf7ac8`(파일 7) push, be PR #62 (base `feat/grade-any`, 검토 10010197)
+
+## 2026-12-15 — fe #67 확인 (확인 그룹 5개 이름)
+
+- **브랜치**: 저장소 변경 없음. fe PR 헤드 `7fd8fbb`를 scratchpad `wt/fe-67`(detached)에서 확인
+- **버전**: fe main `7ebe1da` 기준 PR / 미커밋
+- **요청 내용**: fe #67 확인
+- **진행 사항**: diff 14개 파일 검토, tsc·vite build 통과. be #62 코드(8015) + pipeline #169 결과로 5187에 띄워 목록 탭 5개(4/16/28/11/52)·S0508 중대 조치 사유·S0145 특이 신호 없음 확인. 재평가·바뀐 것 API 500은 로컬 DB에 006이 없어서 (예상). 리뷰 초안 `fe67_review_draft.md` (승인 + 작은 것 3)
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `fe67_review_draft.md` | 추가 (로컬 초안) | (없음) | fe #67 승인 리뷰 초안 |
+| `.claude/launch.json` | 수정 (로컬) | aplan 설정까지 | pr67-be(8015), pr67-fe(5187) 추가 |
+
+- **비고**: 리뷰는 사용자 확인 뒤 게시
+
+- **추가 (게시)**: fe #67 승인 리뷰 게시 (헤드 `7fd8fbb`, 초안 그대로)
+
+## 2026-12-15 — be #62 리뷰 반영: 그룹 설명 '받아요' 공문체
+
+- **브랜치**: be `feat/grade-names` (scratchpad `wt/be-grade2`)
+- **버전**: 기준 `9cf7ac8` → 미커밋 (사용자 확인 뒤 커밋·push)
+- **요청 내용**: be #62 확인 → 채윤 님 수정 요청 1건 (보고서에 해요체 '받아요')
+- **진행 사항**: '근거 없음' 설명만 공문체로 안 바뀌는 것 재현. FORMAL_WORDS에 받아요→받는다, 다섯 그룹 설명 공문체 시험 추가. pytest 88 passed·2 skipped, 템플릿 보고서 S0449·S0508·S0145 경고 0. 답글 초안 `be62_reply_draft.md`
+
+```diff
+# app/llm.py FORMAL_WORDS
+     ("없어요", "없다"), ... ("메워요", "메운다"), ("봐요", "본다"),
++    ("받아요", "받는다"),                             # 확인 그룹 '근거 없음' 설명 (pipeline #169, be #62 리뷰)
+```
+
+| 파일 (be) | 구분 | 원본 | 변경 후 |
+|---|---|---|---|
+| `app/llm.py` | 수정 | '받아요' 대응 없음 | `("받아요", "받는다")` |
+| `tests/test_sartan.py` | 수정 | v2 예시 2개 그룹 | 다섯 그룹 설명 공문체 시험 추가 |
+
+- **추가 (게시)**: 커밋 `02db10a` push (be `feat/grade-names`), be #62에 반영 답글
+
+## 2026-12-15 — be #62 승인 확인과 충돌 정리
+
+- **브랜치**: be `feat/grade-names` (scratchpad `wt/be-grade2`)
+- **버전**: `02db10a` → 원격 `717a52d` (채윤 님 merge 커밋). 내 커밋·push 없음
+- **요청 내용**: be #62 댓글 확인하고 다음 작업
+- **진행 사항**: 채윤 님 승인(14:52). pipeline #169(`47624ff`)·be #61(squash `02ed0e5`) 14:52 머지 → #62 base가 main으로 바뀌며 `docs/schema.md` 충돌. main을 합쳐 충돌을 풀었으나(#62의 8절 유지) push 전에 채윤 님이 같은 내용으로 먼저 풀어 올림(`717a52d`, 차이 0) → 내 합치기 커밋 버리고 원격에 맞춤. pytest 88 passed·2 skipped. PR MERGEABLE CLEAN, 머지는 채윤 님이 진행 예정
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|---|---|---|---|
+| (be) `docs/schema.md` | 충돌 정리 | #61 squash와 #62 브랜치의 7절 중복 | 채윤 님 `717a52d`와 같음 (7절 005 + 8절 006) |
+
+- **비고**: 남은 것 — be #62 머지 뒤 DB 001~006 재구축·docker 8080 재빌드, 로컬 fe·5186 업데이트(사용자 '나중에'), 시연 대본 숫자
+
+## 2026-12-15 — be: 이미 만든 DB 스키마 올리기·적재 스크립트
+
+- **브랜치**: 없음. be main `dc125b4`(#62 머지 뒤)에서 scratchpad `wt/be-load`(detached)에 작업
+- **버전**: 기준 be `dc125b4` → 미커밋
+- **요청 내용**: 머지 끝났으니 DB 적재하는 코드 → 범위 질문에 'be에 스크립트 추가' 선택
+- **진행 사항**: `scripts/update_db.sh` (백업 → 빠진 db/init 파일만 적용, 003~006은 DB를 보고 판단 → pipeline 컨테이너로 sartan_db 적재 → 그룹 분포). pipeline 이미지에 rules/가 없어 적재가 실패해 src·rules·data를 연결하도록 함. 로컬 docker 안 임시 DB(001~004)로 1회(005·006 적용, 4/16/28/11/52, v2)·2회(모두 이미 있음) 확인 뒤 임시 DB·시험 복사본 삭제. 실제 로컬 DB에는 미적용. PR 초안 `be_update_db_pr_draft.md`
+
+| 파일 (be) | 구분 | 원본 | 변경 후 |
+|---|---|---|---|
+| `scripts/update_db.sh` | 추가 | (없음) | 95줄, --dry-run·--no-load, DB_NAME·PIPELINE_DIR |
+| `README.md` | 수정 | db/init은 빈 볼륨에서만 안내 | update_db.sh 사용법, 새 00N 파일 때 applied() 한 줄 규칙 |
+
+- **비고**: 브랜치·PR은 사용자 확인 뒤. pipeline Dockerfile `COPY rules` 필요 (pipeline 쪽)
+
+## 2026-12-15 — pipeline: Docker 이미지에 rules/ 넣기
+
+- **브랜치**: 없음. pipeline main `47624ff`에서 scratchpad `wt/pipe-docker`(detached)에 작업
+- **버전**: 기준 pipeline `47624ff` → 미커밋
+- **요청 내용**: be 적재 스크립트 작업 중 찾은 'pipeline Dockerfile에 COPY rules' 지금 하기
+- **진행 사항**: Dockerfile에 `COPY rules ./rules`(줄 끝 주석은 Dockerfile에서 안 돼 윗줄로). 빌드 성공, 이미지 rules 9개·match_rules v3. 이 이미지만으로 임시 DB(001~006)에 #169 결과 적재 111곳·4/16/28/11/52 확인 뒤 임시 DB·이미지 삭제. PR 초안 `pipe_dockerfile_rules_pr_draft.md`
+
+```diff
+# Dockerfile
+ COPY src ./src
++# 규칙·규정 파일. 적재(src.load.sartan_db)가 rules/match_rules.yaml을 읽는다 (be scripts/update_db.sh)
++COPY rules ./rules
+ COPY data/manual ./data/manual
+```
+
+- **비고**: 브랜치·PR은 사용자 확인 뒤. be update_db.sh는 rules 연결을 그대로 둬도 됨 (결과·규칙 버전 맞춤용)
+
+- **추가 (게시)**: pipeline 브랜치 `fix/docker-rules` 커밋 `2d0c3f4` push, pipeline PR #170 / be 브랜치 `chore/update-db-script` 커밋 `9333133`(update_db.sh 실행 권한 포함) push, be PR #63 (본문에 pipeline#170 전체 이름으로 연결, 검토 10010197)
+
+## 2026-12-15 — be #63 리뷰 반영 (update_db.sh) · pipeline #170 승인 확인
+
+- **브랜치**: be `chore/update-db-script` (scratchpad `wt/be-load`)
+- **버전**: 기준 `9333133` → 미커밋 (사용자 확인 뒤 커밋·push)
+- **요청 내용**: pipeline #170·be #63 확인 → #170 채윤 님 승인, #63 수정 요청 2건
+- **진행 사항**: ① 005 판단에 표 존재 조건 추가(001·002만 있는 DB에서 005를 건너뛰어 적재 CheckViolation) ② .env에 DATABASE_URL 없으면 메시지·종료 1. 임시 DB(001·002만)로 003~006 순서 적용·적재 4/16/28/11/52, DATABASE_URL 없는 폴더로 메시지 확인 뒤 정리. 답글 초안 `be63_reply_draft.md`
+
+```diff
+# scripts/update_db.sh
+-    005_*) ask "SELECT NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'site_assessments_grade_check')" ;;
++    005_*) ask "SELECT to_regclass('mart.site_assessments') IS NOT NULL
++                 AND NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'site_assessments_grade_check')" ;;
+...
+-          | sed -E 's#@(localhost|127\.0\.0\.1)(:[0-9]+)?/#@db:5432/#')
++          | sed -E 's#@(localhost|127\.0\.0\.1)(:[0-9]+)?/#@db:5432/#' || true)
++    [ -n "$url" ] || { echo "[적재] $PIPE/.env에 DATABASE_URL이 없어요 (app_writer)" >&2; exit 1; }
+```
+
+- **비고**: 커밋·push·답글은 사용자 확인 뒤
+
+- **추가 (게시)**: 커밋 `861c338` push (be `chore/update-db-script`), be #63에 반영 답글
+
+- **추가 (머지)**: 사용자 요청으로 pipeline #170 squash 머지 `8322bb9`, be #63 squash 머지 `2e1f63b` (원격 브랜치 삭제)
+
+## 2026-12-15 — 로컬 DB에 확인 그룹 v2 적재
+
+- **진행 사항**: 로컬 pipeline이 #169 이전(`2cc5ba4`)이라 처음 두 번은 1~4군(4/27/9/71)이 적재됨. 원인은 scratchpad `wt/pr84`가 main 브랜치를 잡고 있어 `git switch main` 거절. `git switch --detach origin/main`(`8322bb9`, regulatory_signals.csv 수정 유지) → `run_all --from mart` → be `scripts/update_db.sh` (백업 `apisri_20261215_1551.sql.gz`) → 중대 조치 4 · 품질 이력 16 · 근거 없음 28 · 근거 오래됨 11 · 특이 신호 없음 52, 기준 버전 2. be `2e1f63b`·fe `75c8aec`로 8080 다시 빌드(사용자 실행)
+- **버전**: 저장소 파일 변경 없음 (DB·data/processed만)
+
+## 2026-12-15 — be #64 · pipeline #171 검토·승인
+
+- **진행 사항**: 채윤 님 용어 정리 PR(확인 등급 → 확인 그룹) 두 건 diff 확인, S0508 초안 문구가 v2 결과(중대 조치·85점)와 맞음, 남은 옛 표현은 스냅샷·003 주석·규칙 yaml·사례 문서·measure_prompt 주석. 두 PR 승인 리뷰 게시
+- **버전**: 저장소 파일 변경 없음
+
+## 2026-12-15 — 로컬 pipeline을 main 브랜치로
+
+- **진행 사항**: scratchpad `wt/pr84`가 main 브랜치를 잡고 있어 `git switch main` 거절 → pr84는 브랜치만 놓음(`switch --detach`, 커밋 안 한 수정 7·새 파일 3 그대로). 로컬 main `5954fb3`을 origin으로 빨리감기(`fetch origin main:main`) 뒤 `switch main` → `6994930`(#171 머지 포함), regulatory_signals.csv 수정 유지. 다른 임시 폴더(146개)는 정리하지 않음 (커밋 안 한 수정·안 올린 커밋 있는 곳 다수)
+- **버전**: 저장소 파일 변경 없음
+- **추가**: 사용자 요청으로 scratchpad `wt/pr84` 삭제 (`worktree remove --force`, 12/07 #76·#78 시험본, main `2bba24d`·`76a8132`에 반영됨)
+
+## 2026-12-15 — 미리보기 5186·8014 최신화
+
+- **진행 사항**: 5186(scratchpad `wt/fe-aplan` `7ebe1da`)·8014(`wt/pr-be` `eec74b3`)가 예전 코드라 그룹 이름이 안 보임 → 두 폴더를 origin/main(fe `e1a03ce`, be `5e3e88e`)으로 옮기고 8014 재시작. 5186에 새 제목·5개 그룹 탭(4/16/28/11/52) 확인
+- **버전**: 저장소 파일 변경 없음
+- **추가**: 사용자 결정으로 미리보기를 docker 8080으로 (`.claude/launch.json`에 `docker-8080` url 설정 추가, 로컬 파일·커밋 안 함). 5186·8014 서버 끔. 8080 화면에 새 제목·5개 그룹 확인
+
+## 2026-12-16 — fe #71 디자인 변경 확인·샘플
+
+- **진행 사항**: 채윤 님 fe #71(DESIGN.md 기준 리디자인, styles.css+DESIGN.md) 검토. scratchpad `wt/fe-71`(PR `9fcc52a`, node_modules는 fe-aplan 연결)에 `vite.pr71.config.ts`(5187, /api → docker 8080) 두고 `.claude/launch.json`에 `pr71-fe` 추가해 샘플 띄움. 목록·상세(S0508)·재평가 탭·좁은 화면을 8080 main과 비교, 글꼴 적용·콘솔 오류 없음 확인. 리뷰 초안 `fe71_review_draft.md`(시연장 CDN 글꼴, keep-all, 안 쓰는 굵기, 이름 주석, 상세 첫 화면). 게시 안 함
+- **버전**: 저장소 파일 변경 없음
+- **추가**: 발표가 PPT 캡처라 리뷰 초안 1번을 "캡처를 새 디자인으로 찍을지·캡처 전 머지"로 바꿈
+- **추가 (게시)**: fe #71에 코멘트 리뷰 게시 (fe71_review_draft.md)
+
+## 2026-12-16 — 할 일 순서·점수 기준 정리 (지금 / 국내 기준 반영안)
+
+- **진행 사항**: pipeline main `6994930`의 next_actions.yaml(그룹 v2·할 일 15개 order·grade1_lead_actions)과 sartan_scoring.yaml v3(18항목)을 표로 정리하고, 주성분 평가 지침·[별표17] 5.4·[별표1]/[별표1의2] 기준으로 할 일 순서(지침 평가 흐름 7단계, A16·A17 신설, A01·A10 조건 변경)와 점수(S19~S26 신규 8개, S11 3년·전 기관) 반영안을 제안값으로 작성. 로컬 초안 `ordering_scoring_draft.md`. 규칙 파일은 안 바꿈
+- **버전**: 저장소 파일 변경 없음
+
+## 2026-12-16 — pipeline #172 리뷰 (예전 EU GMP 인증서·만료 표시)
+
+- **진행 사항**: 채윤 PR #172(head `1439637`) 코드·CSV(개인정보 없음)·pytest(PR 212/main 211 통과, 같은 7개 환경 실패) 확인 후 승인 리뷰 게시. 초안 `pr172_review_draft.md`(로컬). S0082 지명 일치 확인 요청, be `eu_cert_text` expired 문구·머지 뒤 DB 적재는 내 할 일로 남김
+- **버전**: 저장소 파일 변경 없음
+
+## 2026-12-16 — 할 일 3단계 묶음 화면 샘플
+
+- **진행 사항**: 임시 fe(`scratchpad/wt/fe-aplan`, fe `e1a03ce`)의 `Todo.tsx`에 3단계 묶음(① 먼저 확인 ② 한 번에 요청 ③ 받은 뒤 결정)과 단계 안 중요도 순 정렬을 화면에서만 넣고, `styles.css`에 단계 제목 스타일, `vite.stage.config.ts`(5188, /api→8080)를 추가. 로컬 `.claude/launch.json`에 `stage-sample` 추가. S0449(8080 전·5188 후), S0508(5188) 캡처. 저장소 파일 변경 없음, 목록 화면 첫 할 일 칸은 be 값이라 샘플에 반영 안 됨
+
+## 2026-12-16 — pipeline #173 확인 (WHO PQ → 사르탄 대상 아님)
+
+- **진행 사항**: 채윤 PR #173(head `1251004`) 코드·테스트(바뀐 3개 통과, 전체 main과 같음) 확인. #172와 `sartan_mart.py` not_collected 줄 충돌 확인(로컬 시험 머지 후 취소). 승인 리뷰 초안 `pr173_review_draft.md`(로컬, 미게시)
+- **버전**: 저장소 파일 변경 없음
+- **추가**: 같은 날 승인 리뷰 게시
+
+## 2026-12-16 — pipeline 점수 규칙 v4 + 할 일 3단계 (PR 초안, 미게시)
+
+- **브랜치**: pipeline `feat/scoring-v4-action-stages` (임시 폴더 `scratchpad/wt/scoring-v4`, #172 `1439637` 위에 #173 `1251004` 병합 `7d58f0c`)
+- **버전**: 기준 `7d58f0c` → 결과 `0620c0d` (로컬 커밋, push 안 함)
+- **요청 내용**: 규칙 목록과 배점을 정하는 PR 만들기 (점수 v4 + 할 일 3단계, '기타' 3건 +5, 배점 초안대로, #172·#173 위에 쌓기)
+- **진행 사항**: #173 병합 충돌(`sartan_mart.py` not_collected) 해결 — #172의 예전 인증서 줄은 남기고 WHO PQ는 뺌. 규칙·코드·테스트 수정, `run_all --from match` 전후 비교, pytest 227 통과. PR 본문 초안 `scoring_v4_pr_draft.md`
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `rules/sartan_scoring.yaml` | 수정 | v3, 18항목, S11 FDA 5년, N01 order 4.5 | v4, S19~S26 추가, S11 모든 기관 현장 3년, S03 국내 근거 먼저, N01 order 4·stage 2 |
+| `rules/next_actions.yaml` | 수정 | 할 일 order 0~14 | `action_stages` 3단계, 할 일마다 stage, order 0~15(중요도 순) |
+| `src/transform/sartan_mart.py` | 수정 | 정렬 (사유, order) | 새 신호 4개, 할 일 stage 출력, 정렬 (사유, 단계, order), meta.action_stages |
+| `tests/test_sartan_mart.py` | 수정 | CEP 점수 없음 테스트, order 기준 정렬 테스트 | CEP는 확인 신호로만, 단계 기준 정렬, v4 항목·단계 테스트 추가 |
+
+- 결과: 그룹 4·16·26·13·52 그대로, 할 일 369 그대로, 순위 바뀐 공장 84, 먼저 할 일 바뀐 공장 31
+- **비고**: push·PR 미게시. 작업 폴더의 `data/manual/regulatory_signals.csv`·`site_registry.csv`는 실행 중 바뀐 것이라 커밋하지 않음
+- **추가**: push 후 Draft PR #174 게시 (https://github.com/AI-Campus-1st/final_ptj_bio_pipeline/pull/174)
+
+## 2026-12-16 — pipeline PR #174 리뷰 반영 (점수 배점·기간 조건·근거 없음 A07 먼저)
+
+- **브랜치**: pipeline `feat/scoring-v4-action-stages` (임시 작업 폴더 `scratchpad/wt/scoring-v4`)
+- **버전**: 기준 `0620c0d` → #172 `bcff960` 병합 `b8621a9` → 결과 `5f2fb98` (아직 push 안 함)
+- **요청 내용**: 채윤 님 리뷰(기간 조건, '근거 없음' A07 먼저, 바탕 커밋 갱신)와 정한 배점표('국내 판정 한 단계 무겁게', 유효기간 기준)를 PR #174에 반영
+- **진행 사항**: 실제 유효기간 확인(식약처 적합판정 3년·EU 인증서 3년·CEP 5년 갱신·FDA 등급은 없음) 후 코드·규칙·테스트 수정, 바탕과 전후 비교, PR 본문·답글 초안 작성
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `rules/sartan_scoring.yaml` | 수정 | S19 +40(부적합 있으면), S21 +10·S22·S25 −10 기간 없음, S11 +10, S08·S09·S10 기간 없음 | S19 +45(가장 최근 결과), S19b +15 신규, S21 +15·S22·S25 −15 3년 안, S11 +15, S08·S09·S10 5년 안(`fda_signal_years`), 원칙 주석 |
+| `rules/next_actions.yaml` | 수정 | 식약처 부적합 기간 없음, A07 순서 일반 | 예전 부적합 → 품질 이력, R-MFF 이력에도 붙음, `group_lead_actions: {3: [A07]}`, '위험 크기'→'영향 크기' |
+| `src/transform/sartan_mart.py` | 수정 | — | 새 신호 6개(`mfds_gmp_fail_past`·`mfds_major_finding_3y`·`mfds_minor_max_3y`·`fda_vai_within_5y`·`data_integrity_within_5y`·`repeat_cfr_within_5y`), 그룹 앞자리 정렬 |
+| `tests/test_sartan_mart.py` | 수정 | v4 배점 테스트 | 새 배점·기간 테스트, A07 맨 앞 테스트 |
+| `scoring_v4_pr_draft.md`, `scoring_v4_reply_draft.md` | 수정/추가 | — | PR 본문·답글 초안 (로컬, 커밋 안 함) |
+
+```diff
+# rules/sartan_scoring.yaml (발췌)
+-    points: 40
+-    when: "mfds_gmp_fail"
++    points: 45   # 국내 판정 한 단계 무겁게
++    when: "mfds_gmp_fail"   # 상태 기준: 가장 최근 식약처 실사 결과가 부적합
+-    when: "fda_last_class == 'VAI'"
++    when: "fda_vai_within_5y"
+```
+
+- 결과 (12/14 자료, #172 대비): 그룹 4·16·27·12·52 그대로, 할 일 370, 순위 바뀜 84곳, 할 일 순서 69곳, 먼저 할 일 36곳(A01→A07 23), 음수 점수 6→12곳, S0449 먼저 할 일 A01→A07
+- **비고**: pytest 228 passed, 1 skipped. 12/16 push(`5f2fb98`), PR #174 본문 수정, 채윤 님 답글 올림 (issuecomment-7762725866). Draft 유지
+
+## 2026-12-16 — pipeline PR #174 리뷰 반영 2 (S11 근거 없음 제외, S21b, S25 −10)
+
+- **브랜치**: pipeline `feat/scoring-v4-action-stages`
+- **버전**: 기준 `5f2fb98` → 결과 `6e45d22` (아직 push 안 함)
+- **요청 내용**: 채윤 님 07:40 리뷰의 세 가지 제안대로 고치기
+- **진행 사항**: 규칙·테스트 수정, `run_all --from match` 후 #172 대비 비교, PR 본문 초안 갱신, 답글 초안 `scoring_v4_reply_draft2.md` 작성
+
+### 원본 대비 변경사항
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `rules/sartan_scoring.yaml` | 수정 | S11 근거 수준 무관, S25 −15, 원칙 2 '국내 판정 한 단계 무겁게' | S11 L3·확인불가 제외, S21b +5 신규(3년 넘은 '중요' 지적), S25 −10, 원칙 2 '문제 판정만 무겁게, 감점은 같게' |
+| `tests/test_sartan_mart.py` | 수정 | v4 배점 테스트 | S21b·S25 −10·S11 제외 조건 테스트 |
+
+```diff
+# rules/sartan_scoring.yaml (발췌)
+-    when: "onsite_last_date is not None and not onsite_within_3y"
++    when: "onsite_last_date is not None and not onsite_within_3y and evidence_tier not in ('L3', 'L 확인불가')"
+-    points: -15
++    points: -10
+```
+
+- 결과 (12/14 자료, #172 대비): 그룹 그대로, 순위 바뀜 77곳, 먼저 할 일 36곳, S11 14곳, S21b 1곳(S2689), 음수 11곳, 국내 평균 +1.1칸·해외 −0.4칸
+- **비고**: pytest 228 passed, 1 skipped. 12/16 push(`6e45d22`), PR #174 본문 수정, 답글 올림 (issuecomment-7763345245)
+
+## 2026-12-16 — pipeline PR #176 (배점 민감도 계산) 확인
+
+- **브랜치**: 리뷰 대상 `feat/score-sensitivity` (`ea7e9ea`, 채윤), 임시 폴더 `scratchpad/wt/pr172`에서 detached로 확인
+- **버전**: 기준 origin/main `9f82dff`, 이 세션 브랜치 미커밋
+- **요청 내용**: pipeline #176 확인
+- **진행 사항**: 변경 3파일 확인, 테스트 4 passed, #174 `6e45d22` 결과로 스크립트 실행(품질 이력 1위 유지 48%, 본문 91%와 다름), 리뷰 초안 작성
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `pr176_review_draft.md` | 추가 | (없음) | #176 승인 리뷰 초안 (로컬) |
+
+- **비고**: 12/16 승인 리뷰 올림 (`ea7e9ea`)
+
+## 2026-12-16 — pipeline #172 머지, EU 인증서 '만료' 문구 (be 초안, fe #72 확인)
+
+- **브랜치**: pipeline main / be `fix/eu-cert-expired-text` (임시 폴더 `scratchpad/wt/be-eu-expired`)
+- **버전**: pipeline `9f82dff` → #172 squash 머지 `3b393f0` (로컬 main ff 갱신) / be 기준 origin/main `5e3e88e` → 결과 `3b57a49` (push 안 함)
+- **요청 내용**: 발표용으로 #172 머지 후 새로 뽑기. 만료 표시가 fe·be에 없어 같이 고치기로 함 (적재는 사용자가 vscode에서)
+- **진행 사항**: #172 머지, 로컬 pipeline main 갱신, fe·be 다른 브랜치 점검(fe #72 채윤 '만료 문구' 발견 → 새 fe PR 안 만들고 #72 확인), be 수정·테스트, PR 초안 작성
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| be `app/llm.py` | 수정 | expired → '공개 기록 없음 (EudraGMDP에서 찾지 못함…)' | '만료 (발급일, 실사 종료일부터 3년 지남)' |
+| be `tests/test_sartan.py` | 수정 | — | 만료 문구 테스트 1줄 |
+| `be_eu_expired_pr_draft.md` | 추가 | (없음) | be PR 본문 초안 (로컬) |
+
+- **비고**: be pytest 86 passed, 1 failed(로컬에 pipeline 결과 파일 없음, 503). 12/16 be #65 생성·머지(`049b05a`), fe #72 승인·머지(`7ca9a37`), 로컬 be·fe main 갱신, be 임시 폴더 정리
+
+## 2026-12-16 — pipeline PR #174 머지 (발표 전, 사용자 결정)
+
+- **브랜치**: pipeline `feat/scoring-v4-action-stages` → main
+- **버전**: `6e45d22`(채윤 승인 08:12) + origin/main(`3b393f0`) 병합 → squash 머지 `a8223cc`, 로컬 pipeline main ff 갱신
+- **요청 내용**: #174를 오늘 머지 (리뷰에는 '중간평가 뒤 머지'였으나 사용자가 오늘 하기로 함). 발표용 회사가 바뀌면 새로 고름
+- **진행 사항**: main 병합(충돌 없음, rules·src·tests는 `6e45d22`와 같음), pytest 228 passed·1 skipped, push, Draft 해제, squash 머지
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| (pipeline main) | 머지 | 점수 v3, 할 일 order 순 | 점수 v4, 할 일 3단계 (#174 본문 표) |
+
+- **비고**: 로컬 pipeline의 `data/manual/regulatory_signals.csv`·`site_registry.csv` 변경은 run_all 결과(커밋 안 함). 다음: run_all → update_db.sh → docker 빌드 → 발표 회사 재선정. 12/16 채윤 님께 오늘 머지 알림 댓글 올림
+
+## 2026-12-16 — 메모에 따라 보고서 초안 내용이 바뀌는지 시험 (be 지시문 수정 시험)
+
+- **브랜치**: be origin/main `049b05a` 기준 임시 폴더 `scratchpad/wt/be-memo` (detached, 커밋 안 함)
+- **버전**: 미커밋
+- **요청 내용**: 메모로 보고서 초안 내용이 바뀌는 걸 보여 주고 싶음 → 실제 내용 변화 비교
+- **진행 사항**: 현재 be로 S0508 보고서 4·질의서 3개 생성 → 메모 무관(유사도 0.99, 질의서 0.91 첫 문장만). 임시 폴더에서 `app/llm.py` 지시문 수정(메모 있으면 '검토 요약' 절, 4절 강조 항목 풀어 쓰기, 질의서 서두·맺음·강조 이유) 후 다시 생성 → 검토 요약이 메모별로 다름, 니트로사민 메모 유사도 0.82
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| be `app/llm.py` (임시 폴더) | 수정 | 메모 = '문장 방향 참고용' | 메모 = 목적·관점·분량, 보고서 '검토 요약' 절·4절 풀어 쓰기, 질의서 어조·강조 이유 (할 일 수·순서·인용 그대로) |
+| `memo_compare_draft.md` | 추가 | (없음) | 메모 4가지 비교 결과 (로컬) |
+
+- **비고**: 7+4건 모두 금지어 0, 잘못된 인용 0. PR은 사용자 확인 뒤. '경영진 짧게' 메모는 4절 길이 변화가 작음
+
+## 2026-12-16 — 메모 맞춤 '메모 관점 검토' 절 시험 (be 지시문 2차 수정, 임시 폴더)
+
+- **브랜치**: be origin/main `049b05a` 기준 임시 폴더 `scratchpad/wt/be-memo` (커밋 안 함)
+- **버전**: 미커밋
+- **요청 내용**: LLM이 메모에 맞춰 데이터를 더 유연하게 골라 쓰게 할 수 있는지
+- **진행 사항**: 보고서 지시문의 '검토 요약'을 '메모 관점 검토'로 바꿈(FACTS 전체에서 메모 관련 데이터를 표로 모으고, 먼저 받을 자료 목록). S0508 메모 4개 생성 → 절 길이 4~30줄로 메모마다 다름, 금지어·잘못된 인용·날짜 문제 0. 초안 파일을 `memo_report_drafts/`에 저장하고 보냄
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| be `app/llm.py` (임시 폴더) | 수정 | '검토 요약' 3~6문장 | '메모 관점 검토': 관련 데이터 표 + 먼저 받을 자료, 짧게면 3줄 |
+| `memo_report_drafts/*.md` | 추가 | (없음) | S0508 보고서 초안 5개 (메모 없음 + 4개, 로컬) |
+
+- **비고**: 표의 '자료 없음(확인 필요)' 날짜 칸처럼 다듬을 곳 있음. be 반영(PR)은 사용자 확인 뒤
+
+## 2026-12-17 — 메모에 따라 보고서 2~6절이 달라지게 (be 메모 초점, 임시 폴더)
+
+- **브랜치**: be origin/main `049b05a` 기준 임시 폴더 `scratchpad/wt/be-memo` (커밋 안 함)
+- **버전**: 미커밋
+- **요청 내용**: 메모 내용에 따라 보고서 초안 2·3·4·5·6절 내용이 달라지게 구현해서 뽑기
+- **진행 사항**: 2·3·6절은 코드가 고정 양식으로 쓰므로 "LLM은 고르고, 코드는 쓴다" 방식으로 구현. 메모가 있으면 LLM을 한 번 더 불러 메모와 관련된 점수 항목·이력·할 일·추가 확인·6절 칸 이름을 목록 안에서만 고르게 하고(JSON, 목록 밖 값은 버림), 코드가 그 선택으로 순서·[메모] 표시·분량을 바꿈. 사실·점수·인용은 그대로. S0508 메모 없음 + 4개 생성, 금지어·잘못된 인용·날짜 문제 0, be 테스트 86 통과(로컬 데이터 없는 1건은 기존 환경 문제로 제외)
+
+| 절 | 원본 | 변경 후 (메모 있을 때) |
+|------|------|---------|
+| 2절 점수 표 | 규칙 순서 | 메모 관련 점수 항목 [메모] 표시 후 맨 위 (점수·순위 그대로) |
+| 3절 이력 | 고정 순서 | 관련 이력 [메모] 먼저, 나머지 '기타 이력' 아래 (짧게면 이름만) |
+| 4절 할 일 | 규칙 순서, 같은 분량 | 관련 할 일 먼저 + 2~3줄 풀어 쓰기, 규칙 순서는 안내 줄로 남김 |
+| 5절 | 그대로 옮김 | [메모] 항목 먼저, 나머지 '기타' |
+| 6절 평가 칸 | 고정 칸 | 메모 주제 칸 0~3개 추가 (예: 니트로사민 관리 검토 의견) |
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| be `app/llm.py` (임시 폴더) | 수정 | 메모 관점 검토 절만 메모 반영 | `focus_prompt`·`parse_focus`·`apply_focus` 추가, `score_section`·`history_section`·`form_section`·`with_form`·`facts_for`·`draft` 메모 초점 반영 |
+| `memo_report_drafts/v2_본문반영/*.md` | 추가 | (없음) | S0508 보고서 초안 5개 (로컬) |
+
+- **비고**: be 반영(브랜치·PR)은 사용자 확인 뒤. 테스트 추가 필요. 4절 순서가 규칙 순서와 달라지는 점은 안내 줄로 표시. 짧게 메모는 LLM이 고르지 않으면 규칙 값(점수 큰 2개·기록 있는 이력·첫 할 일)으로 채움
+
+## 2026-12-17 — 메모 초점 보고서에서 2·3·4절 안내 줄 빼기 (임시 폴더)
+
+- **브랜치**: be origin/main `049b05a` 기준 임시 폴더 `scratchpad/wt/be-memo` (커밋 안 함)
+- **버전**: 미커밋
+- **요청 내용**: 4절 첫 줄 "메모 관련 할 일([메모])을 먼저 적었다. 규칙이 정한 순서: …"와 2·3절 안내 줄은 보고서에서 빼기
+- **진행 사항**: `app/llm.py`에서 세 줄을 만드는 코드 삭제, 저장해 둔 초안 4개에서도 같은 줄 삭제. be 테스트 86 통과
+
+```diff
+# be app/llm.py (임시 폴더)
+-    note = ["메모 관련 점수 항목([메모])을 먼저 적었다. 점수·순위는 규칙 값 그대로다."] if fo else []
+-        out.append("메모 관련 이력([메모])을 먼저 적었다.")
+-        lines.insert(sp[0] + 1, "메모 관련 할 일([메모])을 먼저 적었다. 규칙이 정한 순서: " + " → ".join(site["_rule_order"]) + ".")
+```
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| `memo_report_drafts/v2_본문반영/*.md` (메모 있는 4개) | 수정 | 안내 줄 2~3개 | 안내 줄 없음 ([메모] 표시만) |
+
+- **비고**: 규칙 순서는 초안 결과의 `memo_focus`·`_rule_order`와 화면에 남음. be PR은 사용자 확인 뒤
+
+## 2026-12-17 — 메모 초점: 규칙 순서는 응답 데이터에만 남기기 (임시 폴더)
+
+- **브랜치**: be origin/main `049b05a` 기준 임시 폴더 `scratchpad/wt/be-memo` (커밋 안 함)
+- **버전**: 미커밋
+- **요청 내용**: 규칙 순서 등은 시스템·코드에는 남겨도 되고, 보고서 초안 본문에만 직접 표기하지 않으면 됨
+- **진행 사항**: 바로 앞 기록 비고의 "규칙 순서는 초안 결과에 남음"은 실제로 안 남고 있었음 → `draft` 응답의 `memo_focus`에 `rule_order`(규칙 순서)·`memo_order`(메모 반영 순서)를 추가. 보고서 본문은 그대로. be 테스트 86 통과
+
+```diff
+# be app/llm.py (임시 폴더) draft()
+         site = apply_focus(site, focus)
++        focus = focus | {"rule_order": site["_rule_order"], "memo_order": [a["id"] for a in site["actions"]]}
+```
+
+- **비고**: 화면에서 보여 줄지는 fe 쪽 결정. be PR은 사용자 확인 뒤
+
+## 2026-12-17 — 메모 초점 테스트 추가와 be PR 초안 (임시 폴더)
+
+- **브랜치**: be origin/main `049b05a` 기준 임시 폴더 `scratchpad/wt/be-memo` (커밋 안 함, be 브랜치 아직 안 만듦)
+- **버전**: 미커밋
+- **요청 내용**: 메모 초점 기능을 이대로 be PR 초안으로 짜서 보여 주기
+- **진행 사항**: be 원격 확인(main 그대로 `049b05a`, 열린 PR 없음, 팀원 기록에 겹치는 작업 없음). fe는 이미 메모를 `draft(id, kind, note)`로 보내 수정 불필요. 테스트 3개 추가 → be 89 통과(로컬 데이터 없는 1건 제외). PR 본문 초안 작성
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| be `tests/test_sartan.py` (임시 폴더) | 수정 | 메모 초점 테스트 없음 | `test_parse_focus_…`, `test_memo_focus_changes_sections_…`, `test_draft_with_memo_calls_llm_…` 추가 |
+| `be_memo_focus_pr_draft.md` | 추가 | (없음) | be PR 제목·본문 초안 (로컬, 커밋 안 함) |
+
+- **비고**: be 변경 규모 `app/llm.py` +139·`tests/test_sartan.py` +70 (총 +183 / −26). 브랜치 생성·PR 올리기는 사용자 확인 뒤
+
+## 2026-12-17 — be PR #66 올림 (메모 초점)
+
+- **브랜치**: be `feat/report-memo-focus` (임시 폴더 `scratchpad/wt/be-memo`에서 만듦)
+- **버전**: 기준 be main `049b05a` → 결과 `b689b2f` (push 완료)
+- **요청 내용**: 브랜치 만들고 PR 올리기
+- **진행 사항**: 원격 main 그대로임을 확인하고 브랜치 생성, `app/llm.py`·`tests/test_sartan.py` 커밋·push, PR 본문은 `be_memo_focus_pr_draft.md`의 '## 본문' 아래 그대로 사용 → https://github.com/AI-Campus-1st/final_ptj_bio_be/pull/66
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| be `app/llm.py` | 수정 | 메모는 문장 방향 참고용 | 메모 초점 고르기(LLM 1회 추가) + 2~6절 순서·[메모] 표시·분량·6절 칸, `memo_focus` 응답 |
+| be `tests/test_sartan.py` | 수정 | — | 메모 초점 테스트 3개 |
+
+- **비고**: `git diff --stat` 2 files, +183 / −26. 리뷰·머지(채윤) 뒤 docker 다시 빌드해야 8080에 보임. PR 감시는 켜지 않음
+
+## 2026-12-17 — be #66 리뷰 반영과 답글
+
+- **브랜치**: be `feat/report-memo-focus`
+- **버전**: 기준 `b689b2f` → 결과 `b4384b0` (push 완료)
+- **요청 내용**: 채윤 님 리뷰 1번은 "규칙 순서는 규칙 ID 나열이라 작업자에게 의미 없어 뺐다"고 답하고, 머지는 오늘 하자고 하고, 나머지 의견은 반영
+- **진행 사항**: 2절 점수 표 재정렬 취소([메모] 표시만), 초점 호출 토큰·프롬프트 길이 `usage.focus` 기록, 초점 호출 실패 시 메모 없는 배치로 이어 쓰고 notice 안내. 테스트 고침(2절 순서 유지, usage.focus, 실패 시 이어 쓰기) → 89 통과. PR 본문의 틀린 문장("원래 순서는 2절 점수 표에서") 고침. 답글 https://github.com/AI-Campus-1st/final_ptj_bio_be/pull/66#issuecomment-7791469966
+
+| 파일 | 구분 | 원본 | 변경 후 |
+|------|------|------|---------|
+| be `app/llm.py` | 수정 | 2절 관련 항목 맨 위로, 초점 토큰 미기록, 초점 실패 시 초안 실패 | 2절 순서 유지, `usage.focus`, 실패 시 이어 쓰기 |
+| be `tests/test_sartan.py` | 수정 | 2절 재정렬 확인 | 2절 순서 유지·usage.focus·실패 시 이어 쓰기 확인 |
+| be PR #66 본문 | 수정 | 2절 맨 위로, "2절 점수 표에서 순서 확인" | 2절 표시만, 규칙 순서를 본문에 안 쓰는 이유 |
+| `be_memo_focus_pr_draft.md` | 수정 | 첫 본문 | 위와 같게 (로컬) |
+
+- **비고**: `git diff --stat` +27 / −11. 머지는 채윤 님 승인 뒤, 머지하면 8080 docker 다시 빌드
+
+## 2026-12-17 — be #66 2차 리뷰 반영 ((나) 4절 [메모] 시스템 표시)
+
+- **브랜치**: be `feat/report-memo-focus`
+- **버전**: 기준 `b4384b0` → 결과 `6063953` (push 완료, 첫 push는 네트워크 오류로 실패해 다시 보냄)
+- **요청 내용**: 채윤 님 2차 리뷰 1번은 (나) 안내 문장 없이 [메모] 표시를 코드가 붙이는 방식으로, 2번 지시문 문구 수정, 답글
+- **진행 사항**: `with_form`에서 4절 할 일 항목의 [메모]를 메모 초점과 맞춰 붙이거나 뺌(할 일 수가 FACTS와 같을 때). SYSTEM_PROMPT 2번 "(순서는 규칙이 정합니다)" → "(순서는 시스템이 정합니다)". 테스트에 LLM이 엉뚱한 항목에 붙인 [메모]를 바로잡는 확인 추가 → 89 통과. 답글 https://github.com/AI-Campus-1st/final_ptj_bio_be/pull/66#issuecomment-7791692293
+
+```diff
+# be app/llm.py with_form()
++        rel = (site.get("_focus") or {}).get("actions", [])
++        if matched:                                          # 4절 [메모] 표시는 LLM에 맡기지 않고 시스템이 맞춘다 (be#66 리뷰)
++            for k, i in enumerate(starts):
++                ...
++                lines[i] = head + ("[메모] " if acts[k]["id"] in rel else "") + rest
+```
+
+- **비고**: +12 / −1. 할 일 수가 어긋나면 표시를 맞추지 못하는 한계는 답글에 적음. 채윤 님 승인 뒤 머지, 8080 docker 다시 빌드
+
+## 2026-12-17 — be #66 머지, 로컬 be main 맞춤
+
+- **브랜치**: be `main`
+- **버전**: 기준 be main `049b05a` → 결과 `af51f12` (#66 squash 머지)
+- **요청 내용**: 채윤 님 승인 뒤 be #66 squash 머지하고 로컬 be 폴더를 main으로 맞추기
+- **진행 사항**: `gh pr merge 66 --squash` → `af51f12`. 로컬 `BE/final_ptj_bio_be`에서 `git pull --ff-only`로 main 맞춤(로컬 변경 없었음, `parse_focus` 있음 확인). 원격 브랜치 `feat/report-memo-focus`는 지우지 않음
+
+| 대상 | 원본 | 변경 후 |
+|------|------|---------|
+| be main | `049b05a` | `af51f12` (메모 초점, +190 / −26 정도) |
+| 로컬 be 폴더 | `049b05a` | `af51f12` |
+
+- **비고**: 8080 반영은 be 폴더에서 `docker compose up -d --build` 필요 (아직 안 함). 임시 폴더 `scratchpad/wt/be-memo`는 이제 정리해도 됨
